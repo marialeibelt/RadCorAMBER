@@ -58,3 +58,13 @@ Differenz 0.0017 ± 0.0019 µb (0.9 σ, relativ 7·10⁻⁸): NLO0 + R hängt ni
 
 Neue Histogramme in `userfile.f95`, `userfile_AMBER_kinematic.f95`, `userfile_Ronly_Ecut1MeV.f95`: `logEph` (−4…5.1, MeV), `logth5` (−7…−1, rad), `logth35` (−7…−1, rad), `logQsq` (0…5.3, MeV²); jeweils log10, 500 Bins. Events ohne Photon bekommen −99 (unterhalb jedes Histogramms). Gilt für künftige gen4vecs-Läufe; alte Versionen in `userfiles/Archiv/*_before_30_11_logvars.f95`.
 
+## McMule-Eventgenerierung stürzt bei nenter = 2000 ab (30.11.)
+
+Mit nenter = 2000 (2 M Calls pro Iteration) bricht der McMule-Eventgenerator (event-generator-Build cda91c8) nach 0.2 s mit SIGFPE (Gleitkommafehler) ab, in allen Modi (N, C, CU) und noch vor der ersten Iteration. Mit nenter = 5000 und denselben Integrationsdateien läuft er (lokal reproduziert). Vermutlich eine Division durch null bei zu wenigen Calls pro VEGAS-Zelle. **Regel: nenter ≥ 5000 verwenden.** Frage an Marco/Entwickler, ob das bekannt ist.
+
+## Neuer Modus C und gewichteter Konverter (30.11.)
+
+- Submit-Skripte: Modus `C` = nur Cell Resampling (McMule-Features `VC`, dmax = 1), Events bleiben gewichtet.
+- `Code/lhe_to_root.cpp --weighted`: behält jedes Event mit seinem McMule-Gewicht (auch negative), kein zweites Unweighting. Getestet an 428,568 N-Events: Gewichtssumme im ROOT = Summe in der LHE (28.71). Ohne Schalter würde das Unweighting beim Parsen die meisten Events und alle negativen wegwerfen.
+- Parsing: `mode=CU|N|C` in `inputs/input_mcmule_lhe_to_root.conf`, bei N/C automatisch `--weighted`.
+
