@@ -82,3 +82,16 @@ Die Strahlverteilung ist annähernd gaußförmig, aber etwas flacher (Exzess-Kur
 Umsetzung: `userfiles/userfile_beamspread.f95` (Gauß, σ/E0 = 3.8 %, `userdim = 2`, neues Histogramm `Ebeam`). Funktionstest (kleine LO-Integration): Ebeam-Mittel 99.6 GeV, σ 3.8 GeV, LO im Rahmen.
 Die Datei ist vermutlich auch ein Kandidat für die TGEANT-Pile-up-Strahldatei (Kollegen fragen, ob das die richtige ist).
 
+## Boost ins Laborsystem pro Event (30.11.)
+
+Mit Beamspread hat jedes Event eine andere Schwerpunktsenergie. `Code/lhe_to_root.cpp` berechnet die Boost-Geschwindigkeit deshalb jetzt pro Event: Im Schwerpunktsystem fliegt das Proton mit −p*, also bewegt sich das Laborsystem (Proton in Ruhe) mit β = |p*| / √(p*² + m_p²). Ohne Beamspread ist das exakt der alte feste Wert (β = 0.990704); Test an `evtgen_CU_13x5000_seed75448/part_1`: dieselben 975,938 Events, Abweichungen < 10⁻⁷ GeV.
+
+## Laufende Tests und Produktion (Stand 30.11. abends)
+
+| Job | Zweck | Ordner (`/nfs/momos/user/mleibelt/`) |
+| --- | --- | --- |
+| 4879927 | nur R, E_γ > 1 MeV | `evtgen_30_11_Ronly_Ecut1MeV` |
+| 4879928 | nur R, ohne Cut, log-Histogramme | `evtgen_30_11_Ronly_nocut` |
+| 4879932 / 33 / 34 | Eventgenerierung N / C / CU (nenter 5000) | `evtgen_24_11_NLO0corrected/evtgen_{N,C,CU}_1x5000_seed7546{4,5,6}` |
+| 4879935 | Integration NLO0 + R **mit Beamspread** | `evtgen_30_11_beamspread_NLO0R` |
+

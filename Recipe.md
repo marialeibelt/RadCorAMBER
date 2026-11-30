@@ -19,6 +19,9 @@
   * cd /nfs/freenas/tuph/e18/project/prm/mleibelt/AMBER_Repo/AMBER_RadCor/commands/mcmule_eventgen
   * bash submit_nlo_jobs.sh CU 5000 20 auto 10   (nur CU; N wird fuer CU NICHT gebraucht)
     * alter Ablauf N + CU: bash submit_nlo_jobs.sh NCU 5000 20 auto 10 (Dieser Fall dauert: 45 min + 30 min; 50 GB)
+    * nur N (gewichtet, ~55 GB pro Job): bash submit_nlo_jobs.sh N 5000 20 auto 1
+    * nur C (Cell Resampling ohne Unweighting, gewichtet, ~55 GB pro Job): bash submit_nlo_jobs.sh C 5000 20 auto 1
+  !!! nenter >= 5000 verwenden: mit nenter = 2000 stuerzt McMule sofort ab (SIGFPE), siehe Erkenntnisse KW49
 
   * output anschauen:
     * head -n 200 yyy.lhe 
@@ -26,6 +29,9 @@
   
 * Parse .lhe to .root: (< 5 min)
   * Change input: vim /nfs/freenas/tuph/e18/project/prm/mleibelt/AMBER_Repo/AMBER_RadCor/inputs/input_mcmule_lhe_to_root.conf
+    * mode="CU" fuer CU-Events; mode="N" bzw. "C" fuer gewichtete Events (Konverter laeuft dann mit --weighted:
+      alle Events behalten ihr McMule-Gewicht, auch negative, kein zweites Unweighting)
+    * Boost ins Laborsystem wird pro Event berechnet (funktioniert auch mit Beamspread)
   * time bash /nfs/freenas/tuph/e18/project/prm/mleibelt/AMBER_Repo/AMBER_RadCor/commands/mcmule_eventgen/command_mcmule_lhe_to_root.sh
   
 * Analyze: (2 min)
@@ -90,6 +96,13 @@
 
 ## Generate 4-Vectors with McMule
 * If you want to Generate Events afterwards, only do 1 seed, but 2 xi cuts
+* Userfiles (in userfiles/, Name in input_mcmule_gen4vecs.conf eintragen):
+  * userfile.f95: volle Kinematik 0.0316-4 mrad, ohne Beamspread
+  * userfile_AMBER_kinematic.f95: 0.316-2 mrad
+  * userfile_beamspread.f95: wie userfile.f95, plus Gauss-Beamspread sigma/E0 = 3.8 % (Produktion ab 30.11.)
+  * userfile_Ronly_Ecut1MeV.f95: Test mit Photon-Cut E_gamma > 1 MeV (nur R)
+* pymule muss im PATH sein: export PATH=$HOME/.local/bin:$PATH
+* inputstrings, Zeile fuer Zeile: Prozess (mp2mp) / Anzahl Seeds / xi-Cut / Ausgabeordner / Pieces (z.B. NLO0,R) / je Piece eine Statistik-Zeile (20000,25,80000,50)
 * Change inputstrings: nano /nfs/freenas/tuph/e18/project/prm/mleibelt/AMBER_Repo/AMBER_RadCor/inputstrings
 * /nfs/freenas/tuph/e18/project/prm/mleibelt/AMBER_Repo/AMBER_RadCor/commands/command_create.sh
 * !!! Go into the newly created folder: nano mp2mp.toml
@@ -100,6 +113,7 @@
 * correct xi cut in .menu file for NLO0 (automatically set to 1.0)
 * Change input: vim /nfs/freenas/tuph/e18/project/prm/mleibelt/AMBER_Repo/AMBER_RadCor/inputs/input_mcmule_gen4vecs.conf
 * qsub /nfs/freenas/tuph/e18/project/prm/mleibelt/AMBER_Repo/AMBER_RadCor/commands/submit_mcmule_gen4vecs.sh
+  !!! Der Job liest input_mcmule_gen4vecs.conf erst beim Start: vor dem naechsten qsub warten, bis user.so im Ausgabeordner liegt
 
 ## Q2 Exact vs. Ultrarel. Limit
 * Change input: vim /nfs/freenas/tuph/e18/project/prm/mleibelt/AMBER_Repo/AMBER_RadCor/inputs/input_Q2approx_test.conf
