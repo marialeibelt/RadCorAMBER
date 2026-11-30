@@ -350,10 +350,14 @@ int main(int argc, char **argv) {
             pbeam / (Ebeam + mp);
 
 
-        if (argc != 3) {
+        if (argc != 3 && argc != 4) {
 
             std::cout
-                << "Usage: ./lhe_to_root input.lhe output.root\n";
+                << "Usage: ./lhe_to_root input.lhe output.root [--weighted]\n"
+                << "  default     : CU input; accept/reject unweighting, weight = 1,\n"
+                << "                negative-weight events dropped\n"
+                << "  --weighted  : N or C input; every event kept with its McMule\n"
+                << "                weight (also negative), no second unweighting\n";
 
             return 1;
         }
@@ -361,6 +365,20 @@ int main(int argc, char **argv) {
 
         const std::string inputFile = argv[1];
         const std::string outputFile = argv[2];
+
+        const bool weightedMode =
+            (argc == 4 && std::string(argv[3]) == "--weighted");
+
+        if (argc == 4 && !weightedMode) {
+            std::cerr << "Unknown option: " << argv[3] << "\n";
+            return 1;
+        }
+
+        std::cout
+            << "Mode: "
+            << (weightedMode ? "weighted (keep McMule weights)"
+                             : "unweighted (accept/reject, weight = 1)")
+            << "\n";
 
 
         // ==================================================
@@ -423,7 +441,7 @@ int main(int argc, char **argv) {
             << "\n";
 
 
-        if (maxWeight <= 0.0) {
+        if (!weightedMode && maxWeight <= 0.0) {
 
             std::cerr
                 << "Error: no positive event weights found.\n";
@@ -709,6 +727,14 @@ int main(int argc, char **argv) {
 
 
             // ------------------------------------------------
+            // Weighted mode: keep every event with its weight
+            // ------------------------------------------------
+
+            if (weightedMode) {
+                weight = generatorWeight;
+            } else {
+
+            // ------------------------------------------------
             // Current treatment of negative NLO events
             // ------------------------------------------------
 
@@ -738,6 +764,8 @@ int main(int argc, char **argv) {
 
             // Output event is unweighted
             weight = 1.0;
+
+            }  // end unweighted mode
 
 
             // ==================================================
@@ -916,6 +944,8 @@ int main(int argc, char **argv) {
 
         logFile
             << "Finished.\n"
+            << "Mode: "
+            << (weightedMode ? "weighted" : "unweighted") << "\n"
             << "Random seed: "
             << seed << "\n"
             << "CMS -> lab beta: "
@@ -926,7 +956,8 @@ int main(int argc, char **argv) {
             << negativeEvents << "\n"
             << "Maximum positive weight: "
             << maxWeight << "\n"
-            << "Unweighted events written: "
+            << (weightedMode ? "Weighted events written: "
+                             : "Unweighted events written: ")
             << acceptedEvents << "\n";
 
 

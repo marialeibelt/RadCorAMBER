@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Submit one McMule NLO SGE job.
-# Usage: bash submit_nlo_sge.sh [CU|NCU|N] [nenter] [itmx] [seed]
+# Usage: bash submit_nlo_sge.sh [CU|NCU|N|C] [nenter] [itmx] [seed]
 #   CU  : only CU (cellular resampling + unweighting)  <- default, what we need
+#   C   : only C (cellular resampling, NO unweighting -> weighted events)
 #   NCU : weighted N run first, then CU (old behaviour; N is NOT needed for CU)
 #   N   : only the weighted N run
 # Example: bash submit_nlo_sge.sh CU 5000 20 10010
@@ -30,8 +31,8 @@ MODE="${1:-CU}"
 NENTER="${2:-50000}"
 ITMX="${3:-20}"
 SEED="${4:-}"
-[[ "$MODE" == "CU" || "$MODE" == "NCU" || "$MODE" == "N" ]] || {
-    echo "ERROR: Mode must be CU, NCU or N." >&2; exit 1;
+[[ "$MODE" == "CU" || "$MODE" == "NCU" || "$MODE" == "N" || "$MODE" == "C" ]] || {
+    echo "ERROR: Mode must be CU, NCU, N or C." >&2; exit 1;
 }
 [[ -n "$SEED" ]] || { echo "ERROR: Seed is required (see $SEED_REGISTRY for used seeds)." >&2; exit 1; }
 [[ "$NENTER" =~ ^[1-9][0-9]*$ && "$ITMX" =~ ^[1-9][0-9]*$ && "$SEED" =~ ^[1-9][0-9]*$ ]] || {
@@ -40,16 +41,17 @@ SEED="${4:-}"
 [[ "$xi" == "01" || "$xi" == "10" ]] || { echo "ERROR: Unsupported xi='$xi'" >&2; exit 1; }
 
 # Stages and their seeds. In NCU mode the N seed is offset to stay unique.
-RUN_N=0; RUN_CU=0
+RUN_N=0; RUN_CU=0; RUN_C=0
 case "$MODE" in
     CU)  RUN_CU=1; N_SEED=0 ;;
+    C)   RUN_C=1; N_SEED=0 ;;
     NCU) RUN_N=1; RUN_CU=1; N_SEED=$((SEED + 1000000)) ;;
     N)   RUN_N=1; N_SEED="$SEED" ;;
 esac
 
 seed_used() { awk -v s="$1" '!/^#/ && $1 == s {found=1} END {exit !found}' "$SEED_REGISTRY"; }
 check_seeds=()
-[[ "$RUN_CU" -eq 1 ]] && check_seeds+=("$SEED")
+[[ "$RUN_CU" -eq 1 || "$RUN_C" -eq 1 ]] && check_seeds+=("$SEED")
 [[ "$RUN_N" -eq 1 ]] && check_seeds+=("$N_SEED")
 for s in "${check_seeds[@]}"; do
     if seed_used "$s"; then
@@ -94,9 +96,11 @@ done
 
 OUT_REL_N="out/gen-N-1-${xi}-${N_SEED}.lhe"
 OUT_REL_CU="out/gen-CU-1-${xi}-${SEED}.lhe"
+OUT_REL_C="out/gen-C-1-${xi}-${SEED}.lhe"
 LOG_FILE_N="$RUN_DIR/log/gen-N-1-${xi}-${N_SEED}.log"
 LOG_FILE_CU="$RUN_DIR/log/gen-CU-1-${xi}-${SEED}.log"
-for existing in "$RUN_DIR/$OUT_REL_N" "$RUN_DIR/$OUT_REL_CU"; do
+LOG_FILE_C="$RUN_DIR/log/gen-C-1-${xi}-${SEED}.log"
+for existing in "$RUN_DIR/$OUT_REL_N" "$RUN_DIR/$OUT_REL_CU" "$RUN_DIR/$OUT_REL_C"; do
     if [[ -e "$existing" ]]; then
         echo "ERROR: Output LHE already exists: $existing" >&2
         echo "Use a new seed or ANA_FOLDER to protect existing data." >&2
@@ -122,12 +126,13 @@ if [[ -n "${SGE_MEMORY_REQUEST:-}" ]]; then
     qsub_args+=(-l "$SGE_MEMORY_REQUEST")
 fi
 
-export RUN_DIR MODE RUN_N RUN_CU NENTER ITMX SEED N_SEED OUT_REL_N OUT_REL_CU LOG_FILE_N LOG_FILE_CU GENERATOR INPUT_NLO0 INPUT_R xi
+export RUN_DIR MODE RUN_N RUN_CU RUN_C NENTER ITMX SEED N_SEED OUT_REL_N OUT_REL_CU OUT_REL_C LOG_FILE_N LOG_FILE_CU LOG_FILE_C GENERATOR INPUT_NLO0 INPUT_R xi
 # qsub -V passes these variables from the submission shell to the job.
 echo "Submitting NLO job: mode=$MODE, nenter=$NENTER, itmx=$ITMX, seed=$SEED, xi=$xi"
 echo "Integration: $SRC_DIR/input/{$INPUT_NLO0,$INPUT_R}"
 [[ "$RUN_N" -eq 1 ]] && echo "STAGE N : seed=$N_SEED, LHE=$RUN_DIR/$OUT_REL_N"
 [[ "$RUN_CU" -eq 1 ]] && echo "STAGE CU: seed=$SEED, LHE=$RUN_DIR/$OUT_REL_CU"
+[[ "$RUN_C" -eq 1 ]] && echo "STAGE C : seed=$SEED, LHE=$RUN_DIR/$OUT_REL_C (weighted, parse with mode=C)"
 echo "Scheduler logs: $RUN_DIR/log/sge/"
 echo "Requested SGE slots: $SLOTS"
 qsub "${qsub_args[@]}" "$JOB_SCRIPT"
@@ -135,5 +140,6 @@ qsub "${qsub_args[@]}" "$JOB_SCRIPT"
 # Record the seeds only after a successful submission.
 now="$(date -Is)"
 [[ "$RUN_CU" -eq 1 ]] && printf '%s\tCU\t%s\t%s\n' "$SEED" "$now" "$RUN_DIR" >> "$SEED_REGISTRY"
+[[ "$RUN_C" -eq 1 ]] && printf '%s\tC\t%s\t%s\n' "$SEED" "$now" "$RUN_DIR" >> "$SEED_REGISTRY"
 [[ "$RUN_N" -eq 1 ]] && printf '%s\tN\t%s\t%s\n' "$N_SEED" "$now" "$RUN_DIR" >> "$SEED_REGISTRY"
 exit 0

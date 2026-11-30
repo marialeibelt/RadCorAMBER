@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # Submit independent SGE jobs with unique seeds, LHE outputs and logs.
-# Usage: bash submit_nlo_jobs.sh [CU|NCU|N] [nenter per job] [itmx] [first seed|auto] [number of jobs]
+# Usage: bash submit_nlo_jobs.sh [CU|NCU|N|C] [nenter per job] [itmx] [first seed|auto] [number of jobs]
 # Example: SGE_QUEUE=long_epyc bash submit_nlo_jobs.sh CU 5000 20 auto 10
 #   CU  : only CU (resampling + unweighting) per job   <- default
 #   NCU : weighted N, then CU per job (N is NOT required for CU)
 #   N   : only the weighted N stage
+#   C   : only cell resampling (weighted events, parse with mode=C)
 #   auto: first seed = highest seed in inputs/used_seeds_evtgen.txt + 1
 # Output: $basefolder/$anafolder/<BATCH_LABEL>/part_<i>, i.e. next to the
 #         integration given in inputs/input_evtgen_mcmule.conf.
@@ -28,7 +29,7 @@ ITMX="${3:-20}"
 BASE_SEED="${4:-auto}"
 N_RUNS="${5:-${N_RUNS:-10}}"
 
-[[ "$MODE" == "CU" || "$MODE" == "NCU" || "$MODE" == "N" ]] || { echo "MODE must be CU, NCU or N" >&2; exit 1; }
+[[ "$MODE" == "CU" || "$MODE" == "NCU" || "$MODE" == "N" || "$MODE" == "C" ]] || { echo "MODE must be CU, NCU, N or C" >&2; exit 1; }
 if [[ "$BASE_SEED" == "auto" ]]; then
     # Only regular seeds (< 1000000); offset N seeds of NCU runs are ignored.
     last="$(awk '!/^#/ && $1 < 1000000 && $1 > m {m=$1} END {print m+0}' "$SEED_REGISTRY")"

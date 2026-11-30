@@ -19,6 +19,7 @@ Langfristige Liste. Stand: 2026-11-26. Claude behaelt diese Liste im Blick und m
       Bedeutung mit `eventID` (Chain-Eintrag) in `analyze_mcmule_evtgen.py` zu vermeiden.
 
 - [ ] **Arbeit:** kurzes Nebenkapitel (Sidetrack) zum Beamspread.
+- [ ] **Arbeit + Abschlusspraesentation:** Formel Ladungsdichte -> Formfaktor (Fourier) -> Ladungsradius r_E^2 = −6 dG_E/dQ^2|_0 einbauen.
 
 ## Erledigt (25./26.11.)
 - [x] NLO0-Integration `evtgen_24_11_NLO0corrected` (NLO0 chi2 0.68, R chi2 0.91), Eventgenerierung 13 x CU

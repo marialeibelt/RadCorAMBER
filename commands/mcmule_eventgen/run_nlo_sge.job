@@ -9,7 +9,7 @@
 # CU does NOT need the N output: both only read the .mcmule integration files.
 set -euo pipefail
 
-for key in RUN_DIR MODE RUN_N RUN_CU NENTER ITMX SEED N_SEED OUT_REL_N OUT_REL_CU LOG_FILE_N LOG_FILE_CU GENERATOR INPUT_NLO0 INPUT_R xi; do
+for key in RUN_DIR MODE RUN_N RUN_CU RUN_C NENTER ITMX SEED N_SEED OUT_REL_N OUT_REL_CU OUT_REL_C LOG_FILE_N LOG_FILE_CU LOG_FILE_C GENERATOR INPUT_NLO0 INPUT_R xi; do
     [[ -n "${!key:-}" ]] || { echo "ERROR: Missing job parameter $key" >&2; exit 1; }
 done
 [[ -d "$RUN_DIR" && -x "$GENERATOR" && -f "$RUN_DIR/user.so" ]] || {
@@ -29,6 +29,7 @@ echo "Directory: $RUN_DIR"
 echo "Mode=$MODE nenter=$NENTER itmx=$ITMX xi=$xi MCMULE_JOBS=$MCMULE_JOBS"
 [[ "$RUN_N" -eq 1 ]] && echo "N seed=$N_SEED"
 [[ "$RUN_CU" -eq 1 ]] && echo "CU seed=$SEED"
+[[ "$RUN_C" -eq 1 ]] && echo "C seed=$SEED"
 
 run_stage() {
     local stage="$1" stage_seed="$2" stage_out="$3" stage_log="$4"
@@ -44,6 +45,9 @@ run_stage() {
     runcard=("$NENTER" "$ITMX" "$stage_seed" "2" "$stage_out")
     if [[ "$stage" == "N" ]]; then
         runcard+=("V")
+    elif [[ "$stage" == "C" ]]; then
+        # VC, dmax=1. : cell resampling only, events stay weighted
+        runcard+=("VC" "1.")
     elif [[ "$stage" == "CU" ]]; then
         # VCU, dmax=1., tgteff=-1
         runcard+=("VCU" "1." "-1")
@@ -74,6 +78,10 @@ fi
 
 if [[ "$RUN_CU" -eq 1 ]]; then
     run_stage CU "$SEED" "$OUT_REL_CU" "$LOG_FILE_CU"
+fi
+
+if [[ "$RUN_C" -eq 1 ]]; then
+    run_stage C "$SEED" "$OUT_REL_C" "$LOG_FILE_C"
 fi
 
 echo "SUCCESS $(date -Is) $MODE job finished"

@@ -17,6 +17,14 @@ source "$CONFIG"
 : "${base_seed:?Missing base_seed}"
 : "${xi:?Missing xi}"
 : "${output_prefix:?Missing output_prefix}"
+# Generator mode of the LHE files: CU (default, unweighted), N or C (weighted -> keep McMule weights)
+mode="${mode:-CU}"
+case "$mode" in
+    CU) conv_flag=() ;;
+    N|C) conv_flag=(--weighted) ;;
+    *) echo "ERROR: mode must be CU, N or C (got $mode)" >&2; exit 1 ;;
+esac
+echo "Mode: $mode ${conv_flag[*]:-(unweighted)}"
 [[ "$n_runs" =~ ^[1-9][0-9]*$ && "$base_seed" =~ ^[1-9][0-9]*$ ]] || {
     echo "ERROR: n_runs and base_seed must be positive integers" >&2; exit 1;
 }
@@ -52,12 +60,12 @@ skipped_existing=0
 for ((i=1; i<=n_runs; i++)); do
     seed=$((base_seed + i - 1))
     part="$RUN_ROOT/part_$i"
-    lhe="$part/out/gen-CU-1-${xi}-${seed}.lhe"
+    lhe="$part/out/gen-${mode}-1-${xi}-${seed}.lhe"
     root="$part/out/${output_prefix}_part_${i}_seed${seed}.root"
     tmp_root="$part/out/.${output_prefix}_part_${i}_seed${seed}.partial.root"
     logdir="$part/log/lhe_to_root"
-    logfile="$logdir/parse-CU-1-${xi}-${seed}.log"
-    complete="$part/log/COMPLETE_CU_${seed}.ok"
+    logfile="$logdir/parse-${mode}-1-${xi}-${seed}.log"
+    complete="$part/log/COMPLETE_${mode}_${seed}.ok"
     parsed_marker="$root.parse_complete.ok"
 
     printf '\n=== part %d/%d (seed %d) ===\n' "$i" "$n_runs" "$seed"
@@ -85,7 +93,7 @@ for ((i=1; i<=n_runs; i++)); do
     echo "OUTPUT: $root"
     echo "LOG:    $logfile"
     # pipefail is set: a nonzero converter exit status is not hidden by tee.
-    if "$BIN" "$lhe" "$tmp_root" 2>&1 | tee "$logfile"; then
+    if "$BIN" "$lhe" "$tmp_root" "${conv_flag[@]}" 2>&1 | tee "$logfile"; then
         if [[ ! -s "$tmp_root" ]]; then
             echo "ERROR: Converter exited 0 but produced no ROOT file: $tmp_root" >&2
             exit 1
