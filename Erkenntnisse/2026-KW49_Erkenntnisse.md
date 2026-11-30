@@ -68,3 +68,17 @@ Mit nenter = 2000 (2 M Calls pro Iteration) bricht der McMule-Eventgenerator (ev
 - `Code/lhe_to_root.cpp --weighted`: behält jedes Event mit seinem McMule-Gewicht (auch negative), kein zweites Unweighting. Getestet an 428,568 N-Events: Gewichtssumme im ROOT = Summe in der LHE (28.71). Ohne Schalter würde das Unweighting beim Parsen die meisten Events und alle negativen wegwerfen.
 - Parsing: `mode=CU|N|C` in `inputs/input_mcmule_lhe_to_root.conf`, bei N/C automatisch `--weighted`.
 
+## Beamspread des 100-GeV-M2-Myonstrahls (30.11.)
+
+Aus der Strahldatei `/nfs/freenas/tuph/e18/project/prm/nretza/old/Input/output_compass_mu100new.root` (Tree `BeamFile`, 525,629 Teilchen; Spalten X, Y, Z, dX/dZ, dY/dZ, P):
+
+| Teilchen | Anzahl | Mittel P | Breite |
+| --- | --- | --- | --- |
+| Strahlmyonen (`particleFlag == 2`) | 396,873 | 99.99 GeV | Gauß-Fit σ = 3.79 GeV (**3.8 %**), rms 3.98 GeV |
+| Halo (`particleFlag == 3`) | 128,756 | 83.5 GeV | rms 20.5 GeV |
+
+Die Strahlverteilung ist annähernd gaußförmig, aber etwas flacher (Exzess-Kurtosis −0.41) und durch die Strahloptik auf ~88–112 GeV begrenzt. Zum Vergleich: 3.7 % für die 160-GeV/c-Einstellung (IPAC 2021, THPAB143); ältere COMPASS-Angabe ±3–5 % RMS.
+
+Umsetzung: `userfiles/userfile_beamspread.f95` (Gauß, σ/E0 = 3.8 %, `userdim = 2`, neues Histogramm `Ebeam`). Funktionstest (kleine LO-Integration): Ebeam-Mittel 99.6 GeV, σ 3.8 GeV, LO im Rahmen.
+Die Datei ist vermutlich auch ein Kandidat für die TGEANT-Pile-up-Strahldatei (Kollegen fragen, ob das die richtige ist).
+
