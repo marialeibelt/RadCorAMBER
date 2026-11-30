@@ -709,6 +709,9 @@ int main(int argc, char **argv) {
 
         long long acceptedEvents = 0;
 
+        double minLabBeamEnergy = 1e300;
+        double maxLabBeamEnergy = -1e300;
+
 
         while (readEvent(
             lhe,
@@ -774,7 +777,22 @@ int main(int argc, char **argv) {
             // IMPORTANT:
             // CMS moving in +z relative to lab.
             // Therefore CMS -> lab uses +beta.
+            //
+            // beta is computed PER EVENT (needed with beam energy
+            // spread, where s changes from event to event): in the
+            // CMS the target proton moves with -p*, so the lab
+            // (proton rest frame) moves with beta = |p*| / E_p*.
+            // For a fixed 100 GeV beam this equals the old constant
+            // beta = p_beam / (E_beam + m_p).
             // ==================================================
+
+            const double pStar = std::sqrt(
+                beamMomentumX * beamMomentumX
+                + beamMomentumY * beamMomentumY
+                + beamMomentumZ * beamMomentumZ
+            );
+            const double betaEvent =
+                pStar / std::sqrt(pStar * pStar + mp * mp);
 
             TLorentzVector beam;
 
@@ -789,7 +807,7 @@ int main(int argc, char **argv) {
             beam.Boost(
                 0.0,
                 0.0,
-                +beta
+                +betaEvent
             );
 
 
@@ -797,6 +815,9 @@ int main(int argc, char **argv) {
             beamMomentumY = beam.Py();
             beamMomentumZ = beam.Pz();
             beamEnergy     = beam.E();
+
+            minLabBeamEnergy = std::min(minLabBeamEnergy, beamEnergy);
+            maxLabBeamEnergy = std::max(maxLabBeamEnergy, beamEnergy);
 
 
             // ------------------------------------------------
@@ -820,7 +841,7 @@ int main(int argc, char **argv) {
                 p.Boost(
                     0.0,
                     0.0,
-                    +beta
+                    +betaEvent
                 );
 
 
@@ -948,8 +969,10 @@ int main(int argc, char **argv) {
             << (weightedMode ? "weighted" : "unweighted") << "\n"
             << "Random seed: "
             << seed << "\n"
-            << "CMS -> lab beta: "
+            << "CMS -> lab beta (nominal 100 GeV; boost is computed per event): "
             << beta << "\n"
+            << "Lab beam energy range of written events: "
+            << minLabBeamEnergy << " - " << maxLabBeamEnergy << " GeV\n"
             << "Total events processed: "
             << totalEvents << "\n"
             << "Negative events: "
