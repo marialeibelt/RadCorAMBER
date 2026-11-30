@@ -2,8 +2,8 @@
 
 Radiative corrections for mu-p scattering at AMBER (McMule -> TGEANT -> Coral/Phast).
 The step-by-step workflow is in `Recipe.md`; planned improvements in `TODO_future.md`;
-current tasks + results in the newest file in `meetings/` (now `meetings/2026-KW48-49_ToDo.md`; keep status,
-results and result paths updated there). Findings for the thesis: one file per week in `Erkenntnisse/` (now `Erkenntnisse/2026-KW48_Erkenntnisse.md`);
+current tasks + results in the newest file in `meetings/` (now `meetings/2026-KW49_ToDo.md`, meeting Wed 2026-12-02 16:00; keep status,
+results and result paths updated there). Findings for the thesis: one file per week in `Erkenntnisse/` (now `Erkenntnisse/2026-KW49_Erkenntnisse.md`);
 add every important finding there while working. New week -> new ToDo file in `meetings/` and new Erkenntnisse file.
 
 @ASK_BEFORE_ACTING.md

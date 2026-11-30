@@ -63,4 +63,4 @@ Schritte; nur die reduzierten Trees/Histogramme bleiben, grosse Zwischendateien 
       (command_create.sh koennte das direkt setzen).
 
 ## Meeting-ToDos
-Aktuelle Liste: `meetings/2026-KW48-49_ToDo.md` (vorher `meetings/2026-11-26_ToDo.md`). Erkenntnisse: `Erkenntnisse/2026-KW48_Erkenntnisse.md`
+Aktuelle Liste: `meetings/2026-KW49_ToDo.md` (Meeting Mi 02.12.). Erkenntnisse: `Erkenntnisse/2026-KW49_Erkenntnisse.md` (vorher KW48)
