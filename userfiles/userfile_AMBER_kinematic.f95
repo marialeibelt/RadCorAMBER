@@ -2,7 +2,7 @@ module user
   use mcmule
   implicit none
 
-  integer, parameter :: nrq = 13
+  integer, parameter :: nrq = 17
   integer, parameter :: nrbins = 500
   
   real(kind=prec), parameter :: min_val(nrq) = (/ &
@@ -12,7 +12,8 @@ module user
     -0.5_prec,-0.5_prec, &                                        ! x5[m], y5[m]  (|th5| <~ 13.7 mrad at d = 36.452 m)
     -0.95_prec,-0.5_prec, &                                       ! x5rel[m], y5rel[m] (relative to ECAL2 centre)
     1._prec, &                                                    ! Qsqp in MeV^2 (from proton)
-    0._prec /)                                                    ! th35[rad] (photon - outgoing muon)
+    0._prec, &                                                    ! th35[rad] (photon - outgoing muon)
+    -4._prec, -7._prec, -7._prec, 0._prec /)                      ! log10: Eph[MeV], th5[rad], th35[rad], Qsq[MeV^2]
   real(kind=prec), parameter :: max_val(nrq) = (/ &
     4.005e-3_prec, 101.e3_prec,  13.e-3_prec, 101.e3_prec,  pi, &   ! th3[rad], Emu[MeV], th5[rad], Eph[MeV], phi5[rad]
     1._prec, &                                                    	! costh3[]
@@ -20,7 +21,8 @@ module user
     0.5_prec,0.5_prec, &                                          ! x5[m], y5[m]
     0.05_prec,0.5_prec, &                                         ! x5rel[m], y5rel[m]
     18.e4_prec, &                                                 ! Qsqp in MeV^2
-    20.e-3_prec /)                                                ! th35[rad]
+    20.e-3_prec, &                                                ! th35[rad]
+    5.1_prec, -1._prec, -1._prec, 5.3_prec /)                     ! log10: Eph, th5, th35, Qsq
     
   integer :: userdim = 0
   integer :: namesLen = 12
@@ -55,6 +57,8 @@ module user
     real(kind=prec) :: Qsq
     real(kind=prec) :: d_detec,x5,y5,x5rel,y5rel
     real(kind=prec) :: Qsqp,th35,cross35(3)
+    real(kind=prec) :: logEph,logth5,logth35,logQsq
+    real(kind=prec), parameter :: nolog = -99._prec  ! no photon (E=0): below every log histogram
     real(kind=prec) :: quant(nr_q)
     
     integer :: n_bands,i,offset_x,offset_y,last_hist_nr
@@ -101,6 +105,16 @@ module user
     cross35(2) = ql5(3)*ql3(1) - ql5(1)*ql3(3)
     cross35(3) = ql5(1)*ql3(2) - ql5(2)*ql3(1)
     th35 = atan2(sqrt(sum(cross35**2)), sum(ql5(1:3)*ql3(1:3)))
+
+    ! log10 variables (Eph, th5, th35 in the lab frame)
+    if (Eph > 0._prec) then
+      logEph  = log10(Eph)
+      logth5  = log10(max(th5, 1.e-30_prec))
+      logth35 = log10(max(th35, 1.e-30_prec))
+    else
+      logEph = nolog; logth5 = nolog; logth35 = nolog
+    endif
+    logQsq = log10(max(Qsq, 1.e-30_prec))
   
     ! --- CUTS AUSWERTEN ---
     pass_cut = .true.
@@ -139,6 +153,14 @@ module user
     quant(12) = Qsqp
     names(13) = 'th35'
     quant(13) = th35
+    names(14) = 'logEph'
+    quant(14) = logEph
+    names(15) = 'logth5'
+    quant(15) = logth5
+    names(16) = 'logth35'
+    quant(16) = logth35
+    names(17) = 'logQsq'
+    quant(17) = logQsq
     
 
   end function QUANT

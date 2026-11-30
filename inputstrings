@@ -1,7 +1,6 @@
 mp2mp
 1
-0.1
-/nfs/momos/user/mleibelt/evtgen_25_11_xi01_NLO0corrected
-NLO0,R
-20000,25,80000,50
-20000,25,80000,50
+1
+/nfs/momos/user/mleibelt/evtgen_30_11_Ronly_nocut
+R
+10000,25,40000,50

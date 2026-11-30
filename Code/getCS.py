@@ -65,12 +65,16 @@ def get_cross_sections(homedir, outfolder, savename):
 
         # Fortran's run_mcmule/generator sets physical alpha before integration.
         # Do NOT multiply these results by additional powers of alpha.
-        lo = mergefks(sigma("mp2mp0")) * conv
+        import glob
+        have_lo = bool(glob.glob(os.path.join(mcmule_outdir, "mp2mp0_*")))
+        if not have_lo:
+            print("NOTE: no LO piece (mp2mp0) in this run -> LO, Delta NLO and K-factor are skipped.")
+        lo = mergefks(sigma("mp2mp0")) * conv if have_lo else None
         nlo0 = mergefks(sigma("mp2mpNLO0")) * conv
         real_fks = mergefks(sigma("mp2mpR")) * conv
         full = mergefks(sigma("mp2mpNLO0"), sigma("mp2mpR")) * conv
 
-        s_lo, e_lo = mb_value_and_error(lo)
+        s_lo, e_lo = mb_value_and_error(lo) if have_lo else (float("nan"), float("nan"))
         s_nlo0, e_nlo0 = mb_value_and_error(nlo0)
         s_r, e_r = mb_value_and_error(real_fks)
         s_full, _ = mb_value_and_error(full)
@@ -92,17 +96,18 @@ def get_cross_sections(homedir, outfolder, savename):
 
         print("All values in mb; errors are statistical (1 sigma).")
         for label, val, err in [
-            ("LO", s_lo, e_lo),
+            *([("LO", s_lo, e_lo)] if have_lo else []),
             ("NLO0 (Born + virtual + integrated FKS)", s_nlo0, e_nlo0),
             ("R (FKS-subtracted; xi-dependent)", s_r, e_r),
             ("Full NLO = NLO0 + R", s_full, e_full),
-            ("Delta NLO = Full - LO", s_delta, e_delta),
+            *([("Delta NLO = Full - LO", s_delta, e_delta)] if have_lo else []),
         ]:
             print(f"{label:43s}: {val:.12g} +/- {err:.3g} mb")
 
-        print(f"Relative correction Delta/LO: {delta_percent:.9g} +/- "
-              f"{delta_percent_error:.3g} %")
-        print(f"Standard total K-factor Full/LO: {k_factor:.12g} +/- {k_error:.3g}")
+        if have_lo:
+            print(f"Relative correction Delta/LO: {delta_percent:.9g} +/- "
+                  f"{delta_percent_error:.3g} %")
+            print(f"Standard total K-factor Full/LO: {k_factor:.12g} +/- {k_error:.3g}")
         print("NOTE: R is FKS-subtracted and generally depends on xi; it is NOT")
         print("      a standalone physical hard-photon cross section.")
         print("NOTE: Delta NLO is signed. It is NOT an event mixing fraction.")

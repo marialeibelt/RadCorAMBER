@@ -30,3 +30,31 @@ Werte in McMule-Einheiten, aus den Worker-Logs (6 Stellen).
 ## Soft-Photon-Cut in R
 
 Ein Cut E_γ > 1 MeV in einem reinen R-Lauf verwirft auch alle FKS-Gegen-Events (diese haben E_γ = 0). Übrig bleibt die reelle Abstrahlung oberhalb von 1 MeV, also genau die physikalische 1/k-Verteilung – eine saubere Referenz für das Photonspektrum der Eventgenerierung.
+
+## ξ_c-Unabhängigkeit bestätigt (30.11.)
+
+Mit pymule (volle Genauigkeit, volle Kinematik 0.0316–4 mrad):
+
+| | NLO0 [µb] | R [µb] | NLO0 + R [µb] |
+| --- | --- | --- | --- |
+| ξ_c = 1.0 | 26206.70110 ± 0.00043 | 0.56094 ± 0.00128 | 26207.26203 ± 0.00135 |
+| ξ_c = 0.1 | 26206.00923 ± 0.00049 | 1.25453 ± 0.00129 | 26207.26376 ± 0.00138 |
+
+Differenz 0.0017 ± 0.0019 µb (0.9 σ, relativ 7·10⁻⁸): NLO0 + R hängt nicht von ξ_c ab, wie von FKS erwartet. Nur die Aufteilung zwischen NLO0 und R verschiebt sich.
+
+## Wirkungsquerschnitt AMBER-Kinematik (0.316 < θ_μ < 2 mrad) (30.11.)
+
+| Lauf | NLO0 [mb] | R [mb] | NLO0 + R [mb] |
+| --- | --- | --- | --- |
+| neu, NLO0 mit A (`evtgen_25_11_AMBER_kinematic_NLO0corrected`) | 0.253959772 | 0.000176045 ± 2.4·10⁻⁷ | **0.254135817 ± 2.4·10⁻⁷** |
+| alt, NLO0 ohne A (`evtgen_14_11_xi1_AMBER_kinematic`) | 0.251013681 | 0.000176537 ± 2.3·10⁻⁷ | 0.251190217 ± 2.3·10⁻⁷ |
+
+- A macht in AMBER-Kinematik +1.17 % aus (A_alt = 2.9455 µb). NLO0_neu − (NLO0_alt + A_alt) = 5.8·10⁻⁴ µb, relativ 2.3·10⁻⁶ → Fix konsistent.
+- **Kein LO-Piece** in diesen Läufen → Δ/LO und K-Faktor fehlen. `Code/getCS.py` überspringt LO jetzt, wenn es fehlt.
+- ⚠️ **VEGAS-χ² in AMBER-Kinematik riesig:** NLO0 alt 40,000, A alt 33,000, NLO0 neu 64,000 (volle Kinematik: 0.7–1.1). Die Iterationen sind untereinander nicht verträglich; die angegebenen Fehler (~10⁻⁸ relativ) sind deshalb stark unterschätzt. Die realistische Unsicherheit ist eher ~√χ² ≈ 200× größer, also ~10⁻⁶ relativ. Ursache noch offen (Frage an Marco).
+- Ergebnisdateien: `/nfs/momos/user/mleibelt/<Lauf>/30_11_AMBERkin_*_output.txt` und `*_cross_sections_with_errors_corrected.txt`.
+
+## Log-Variablen im Userfile (30.11.)
+
+Neue Histogramme in `userfile.f95`, `userfile_AMBER_kinematic.f95`, `userfile_Ronly_Ecut1MeV.f95`: `logEph` (−4…5.1, MeV), `logth5` (−7…−1, rad), `logth35` (−7…−1, rad), `logQsq` (0…5.3, MeV²); jeweils log10, 500 Bins. Events ohne Photon bekommen −99 (unterhalb jedes Histogramms). Gilt für künftige gen4vecs-Läufe; alte Versionen in `userfiles/Archiv/*_before_30_11_logvars.f95`.
+
