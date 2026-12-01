@@ -145,3 +145,12 @@ Plot: `/nfs/momos/user/mleibelt/McMule_Results/Figures/01_12_photon_N_C_CU/01_12
 - Plots: `/nfs/momos/user/mleibelt/McMule_Results/Figures/01_12_Ronly_photon/01_12_Ronly_photon_logEph.png` (mit altem Lauf), `.../01_12_photon_N_C_CU/01_12_photon_counts_per_bin.png`. Skripte: `Code/plot_Ronly_photon.py`, `Code/plot_photon_counts.py`.
 - Einzel-Analysen mit `analyze_mcmule_evtgen.py`: `.../Figures/01_12_evtgen_{N,C,CU}_analysis/`.
 
+## Pile-up in TGEANT (01.12., Martin Hoffmann)
+
+- Richtige Strahldatei: `output_compass_mu100.dat` aus https://gitlab.cern.ch/amber/configs/beamfiles (CERN-Login nötig). Liegt in `/nfs/momos/user/mleibelt/TGEANT_runs/beamfiles/`, binär, 525,629 Teilchen = dieselbe Strahldatei wie die ROOT-Version, aus der σ = 3.8 % für den Beamspread stammt.
+- Im TGEANT-Code geprüft: Mit dem ROOTFile-Plugin kommt das eigentliche Event aus der McMule-ROOT-Datei (inkl. Photon, PDG 22, falls vorhanden); die Strahldatei liefert nur die Pile-up-Myonen (`useBeamfile` und `usePileUp`).
+- Pile-up erzeugt nur zusätzliche Strahlmyonen. Bei 2 MHz und ±104.28 µs (TPC-Einstellung) sind das ~400 pro Event.
+- **Laufzeit:** Myonen zu simulieren ist schnell; teuer sind die TPC-Signale (`generateEvents`, `generatePadResponse`) und elektromagnetische Schauer von Photonen in den Kalorimetern. Das Pile-up-Zeitfenster geht daher vermutlich wenig in die Laufzeit ein.
+- **Zeitfenster fürs Kalorimeter:** an der Signallänge orientieren, Größenordnung 100–1000 ns (Martins Schätzung).
+- Testlauf mit den bisherigen Einstellungen (±104 µs, TPC an): Job-Array 4879937, 10 Batches, `/nfs/momos/user/mleibelt/TGEANT_runs/output/PILEUPTEST_01_12_18M_10batches`.
+
