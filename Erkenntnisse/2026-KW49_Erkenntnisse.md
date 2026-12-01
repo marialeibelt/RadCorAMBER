@@ -125,5 +125,7 @@ Photondichte pro Dekade (Anteil am Gesamtgewicht), Referenz = Integration / σ_N
 
 **Idee (für Marco):** Photon-Events gezielt aus einem eigenen R-Lauf mit Cut (z. B. E_γ > 1 MeV oder > 100 MeV) erzeugen – dort sind alle Gewichte positiv und die Photonen werden effizient gesampelt – und den Bereich unter dem Cut aus NLO0 + R(unter Cut) nehmen (Slicing auf Event-Ebene). Ob McMule dafür einen vorgesehenen Weg hat, ist die Frage nach dem „bevorzugten Phasenraum“.
 
+Anteil der erwarteten Photonen pro Dekade (Sample / Integration): 1–10 MeV und darunter: 0 % in allen Modi; 10–100 MeV: N 75 %, C 37 %, CU 15 %; 0.1–1 GeV: N 143 %, C 91 %, CU 29 %; 1–10 GeV: 60 / 82 / 79 %; 10–100 GeV: 80 / 92 / 68 % (große Fehler unterhalb 1 GeV: nur einzelne Events). Plot: `01_12_photon_N_C_CU_ratio_per_decade.png` (Skript `Code/plot_photon_ratio_N_C_CU.py`).
+
 Plot: `/nfs/momos/user/mleibelt/McMule_Results/Figures/01_12_photon_N_C_CU/01_12_photon_N_C_CU_logEph.png`, Zahlen: `.../Vals/01_12_photon_N_C_CU/`. Skript: `Code/compare_photon_N_C_CU.py`.
 
