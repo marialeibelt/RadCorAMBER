@@ -80,7 +80,7 @@ def main():
             m = ox > 202.
             conv_f = np.log(10.) * ox[m]
             ax.errorbar(np.log10(ox[m]), oy[m] * conv_f, yerr=oe[m] * conv_f, fmt="o", ms=2.5,
-                        color=COLORS["BAND"], alpha=0.6, zorder=0, elinewidth=0.8,
+                        color=COLORS["F"], alpha=1.0, zorder=0, elinewidth=0.8,
                         label="old run 24_11 (linear Eph bins, converted)")
             np.savetxt(OUTVAL / f"{TAG}_logEph_from_linear_{OLD_RUN}.tsv",
                        np.column_stack((np.log10(ox[m]), oy[m] * conv_f, oe[m] * conv_f)), fmt="%.10e",
