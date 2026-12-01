@@ -95,3 +95,35 @@ Mit Beamspread hat jedes Event eine andere Schwerpunktsenergie. `Code/lhe_to_roo
 | 4879932 / 33 / 34 | Eventgenerierung N / C / CU (nenter 5000) | `evtgen_24_11_NLO0corrected/evtgen_{N,C,CU}_1x5000_seed7546{4,5,6}` |
 | 4879935 | Integration NLO0 + R **mit Beamspread** | `evtgen_30_11_beamspread_NLO0R` |
 
+## Photonspektrum: Integration korrekt, Verlust in der Eventgenerierung (01.12.)
+
+**Ansatz A / B(a) – Integration (nur R, ξ_c = 1):** Das Photonspektrum der Integration ist **flach in log E_γ** (~1/k), wie physikalisch erwartet: dσ/dlog₁₀E_γ ≈ 0.69 µb pro Dekade von 1 MeV bis ~300 MeV, darüber ein Maximum um ~10 GeV (harte, kollineare Photonen, durch den Boost ins Labor verschoben), Abfall am kinematischen Limit ~100 GeV. Unter 1 MeV im Mittel gleiches Niveau, aber verrauscht (einzelne Punkte mit großem Gewicht). Mit Cut E_γ > 1 MeV ist das Spektrum oberhalb 1 MeV identisch; σ_R(Cut) = 4.023 µb vs. σ_R(ohne Cut) = 0.560 µb, weil der Cut die negativen Gegen-Events entfernt.
+Plots: `/nfs/momos/user/mleibelt/McMule_Results/Figures/01_12_Ronly_photon/` (logEph, logth5, logth35). Skript: `Code/plot_Ronly_photon.py`.
+
+**Ansatz B(b) – Eventgenerierung N / C / CU** (gleiche Integration, nenter 5000, itmx 20):
+
+| Modus | Events | Photon-Events | Photon-Anteil am Gesamtgewicht |
+| --- | --- | --- | --- |
+| N (gewichtet) | 87,090,647 | 1,791 | 0.0109 % |
+| C (Resampling) | 87,085,074 | 1,790 | 0.0098 % |
+| CU (Resampling + Unweighting) | 1,270,202 | 84 | 0.0066 % |
+
+Photondichte pro Dekade (Anteil am Gesamtgewicht), Referenz = Integration / σ_NLO:
+
+| log₁₀(E_γ/MeV) | Integration | N | C | CU |
+| --- | --- | --- | --- | --- |
+| 0–1 (1–10 MeV) | 2.7·10⁻⁵ | 0 | 0 | 0 |
+| 1–2 (10–100 MeV) | 2.6·10⁻⁵ | 2.0·10⁻⁵ | 1.0·10⁻⁵ | 3.9·10⁻⁶ |
+| 2–3 (0.1–1 GeV) | 2.8·10⁻⁵ | 3.9·10⁻⁵ | 2.5·10⁻⁵ | 7.9·10⁻⁶ |
+| 3–4 (1–10 GeV) | 4.2·10⁻⁵ | 2.5·10⁻⁵ | 3.4·10⁻⁵ | 3.3·10⁻⁵ |
+
+**Schlussfolgerungen:**
+1. Die Integration (McMule-Physik) ist korrekt; das Problem entsteht erst bei der Eventgenerierung.
+2. **Schon N hat unterhalb ~10 MeV keine Photonen** – der Verlust beginnt also vor C und U. Vermutung: Der Generator sampelt nach dem VEGAS-Gitter der Integration. Im weichen Bereich ist das R-Integrand nach der FKS-Subtraktion klein, dort liegen wenige Gitterpunkte; weiche Photonen kommen nur als seltene Events mit großem Gewicht vor. Mit 87 M Events (vs. 9·10⁹ Calls in der Integration) erwischt man sie praktisch nie.
+3. C verliert zusätzlich ~10 % des Photon-Gewichts, U weitere ~30 % (vor allem 10 MeV–1 GeV). Oberhalb ~1 GeV stimmen alle Modi grob mit der Integration überein.
+4. Für 200-MeV-Photonen (Ziel) ist das CU-Sample damit um einen Faktor ~3 zu niedrig und statistisch sehr dünn (84 Photonen in 1.27 M Events).
+
+**Idee (für Marco):** Photon-Events gezielt aus einem eigenen R-Lauf mit Cut (z. B. E_γ > 1 MeV oder > 100 MeV) erzeugen – dort sind alle Gewichte positiv und die Photonen werden effizient gesampelt – und den Bereich unter dem Cut aus NLO0 + R(unter Cut) nehmen (Slicing auf Event-Ebene). Ob McMule dafür einen vorgesehenen Weg hat, ist die Frage nach dem „bevorzugten Phasenraum“.
+
+Plot: `/nfs/momos/user/mleibelt/McMule_Results/Figures/01_12_photon_N_C_CU/01_12_photon_N_C_CU_logEph.png`, Zahlen: `.../Vals/01_12_photon_N_C_CU/`. Skript: `Code/compare_photon_N_C_CU.py`.
+
