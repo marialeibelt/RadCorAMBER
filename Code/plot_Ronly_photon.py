@@ -63,7 +63,7 @@ def main():
         for run, label, color in RUNS:
             h = np.asarray(recs[run][key], dtype=float)[1:-1, :3]
             x, y, err = h[:, 0], h[:, 1], h[:, 2]
-            ax.step(x, y, where="mid", color=color, label=label)
+            ax.step(x, y, where="mid", color=color, label=label, zorder=3)
             ax.fill_between(x, y - err, y + err, step="mid", color=color, alpha=0.25)
             np.savetxt(OUTVAL / f"{TAG}_{key}_{run}.tsv", h, fmt="%.10e",
                        header=f"{key}  dsigma/dx[ub]  error[ub]   ({label})")
@@ -79,8 +79,9 @@ def main():
             ox, oy, oe = old[:, 0], old[:, 1], old[:, 2]
             m = ox > 202.
             conv_f = np.log(10.) * ox[m]
-            ax.errorbar(np.log10(ox[m]), oy[m] * conv_f, yerr=oe[m] * conv_f, fmt="o", ms=3,
-                        color=COLORS["F"], alpha=0.8, label="old run 24_11 (linear Eph bins, converted)")
+            ax.errorbar(np.log10(ox[m]), oy[m] * conv_f, yerr=oe[m] * conv_f, fmt="o", ms=2.5,
+                        color=COLORS["BAND"], alpha=0.6, zorder=0, elinewidth=0.8,
+                        label="old run 24_11 (linear Eph bins, converted)")
             np.savetxt(OUTVAL / f"{TAG}_logEph_from_linear_{OLD_RUN}.tsv",
                        np.column_stack((np.log10(ox[m]), oy[m] * conv_f, oe[m] * conv_f)), fmt="%.10e",
                        header="log10(E/MeV)  dsigma/dlog10E[ub]  error[ub]  (converted from linear Eph, 24_11 R)")
