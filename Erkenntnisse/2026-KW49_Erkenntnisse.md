@@ -129,3 +129,19 @@ Anteil der erwarteten Photonen pro Dekade (Sample / Integration): 1–10 MeV und
 
 Plot: `/nfs/momos/user/mleibelt/McMule_Results/Figures/01_12_photon_N_C_CU/01_12_photon_N_C_CU_logEph.png`, Zahlen: `.../Vals/01_12_photon_N_C_CU/`. Skript: `Code/compare_photon_N_C_CU.py`.
 
+## Photon-Events pro Bin und Vergleich mit dem alten linearen Histogramm (01.12.)
+
+- **Alter Lauf ohne log-Variablen** (R aus `evtgen_24_11_NLO0corrected`, lineares `Eph` mit 202-MeV-Bins, umgerechnet mit dσ/dlog₁₀E = ln(10)·E·dσ/dE): stimmt oberhalb ~300 MeV genau mit den neuen log-Histogrammen überein. Unterhalb ist er blind, weil der erste Bin (0–202 MeV) alle weichen Photonen und die Gegen-Events (E_γ = 0) enthält. → Das flache Spektrum war schon immer da, man konnte es nur nicht sehen.
+- **Photon-Events pro Bin (ungewichtet)** in log₁₀E-Bins der Breite 0.1:
+
+| Sample | Events | Photon-Events | kleinstes E_γ | < 10 MeV | 10 MeV–1 GeV | 100–300 MeV |
+| --- | --- | --- | --- | --- | --- | --- |
+| N (1 Job) | 87.1 M (gewichtet) | 1,791 | 26.5 MeV | 0 | 57 | 18 |
+| C (1 Job) | 87.1 M (gewichtet) | 1,790 | 14.1 MeV | 0 | 39 | 7 |
+| CU (1 Job) | 1.27 M | 84 | 11.5 MeV | 0 | 15 | 3 |
+| CU 18.3 M (13 Jobs) | 18.3 M | 1,083 | 2.4 MeV | 2 | 256 | 77 |
+
+  N und C sampeln Photonen vor allem bei hohen Energien (dort mit kleinen Gewichten). Für eine Photon-Studie bei 200 MeV liefert selbst das 18-M-Sample nur 77 Photonen zwischen 100 und 300 MeV.
+- Plots: `/nfs/momos/user/mleibelt/McMule_Results/Figures/01_12_Ronly_photon/01_12_Ronly_photon_logEph.png` (mit altem Lauf), `.../01_12_photon_N_C_CU/01_12_photon_counts_per_bin.png`. Skripte: `Code/plot_Ronly_photon.py`, `Code/plot_photon_counts.py`.
+- Einzel-Analysen mit `analyze_mcmule_evtgen.py`: `.../Figures/01_12_evtgen_{N,C,CU}_analysis/`.
+
