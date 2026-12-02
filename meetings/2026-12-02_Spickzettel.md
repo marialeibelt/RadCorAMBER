@@ -14,6 +14,11 @@ Plots: `/nfs/momos/user/mleibelt/McMule_Results/Figures/` und `/nfs/momos/user/m
 - Vermutung: Generator sampelt nach dem VEGAS-Gitter; im weichen Bereich ist R nach der FKS-Subtraktion klein ->
   weiche Photonen nur als seltene Events mit grossem Gewicht. C und U verlieren zusaetzlich.
 - 18.3-M-CU-Sample: nur 1,083 Photonen, 77 davon bei 100–300 MeV.
+- N bei 0.1–1 GeV "140 %": nur ~40 gewichtete Photon-Events mit grossen Gewichten -> Fehler ~+-70 %, mit 100 % vertraeglich.
+- **Hoecker im Spektrum bei ~3–30 GeV** (log10(E/MeV) ~ 3.5–4.5, auch in der Integration): 80 % dieser Photonen fliegen
+  naeher an der Strahlrichtung (ISR-artig); bei diesen Events ist Q2 aus dem Myon im Median 2x so gross wie das echte Q2 aus
+  dem Proton. Deutung: harte ISR senkt die effektive Strahlenergie -> echtes Q2 kleiner -> Wirkungsquerschnitt (~1/Q4) groesser
+  -> harte ISR-Photonen werden verstaerkt (Strahlungsschwanz). Bei 30–100 GeV 94 % ISR-artig, Q2mu/Q2p ~ 19.
 
 ## 2. Weitere Ergebnisse
 - **xi_c-Test:** NLO0 + R bei xi_c = 0.1 und 1.0 gleich (0.9 sigma, rel. 7e-8).
@@ -22,9 +27,15 @@ Plots: `/nfs/momos/user/mleibelt/McMule_Results/Figures/` und `/nfs/momos/user/m
 - **AMBER-Kinematik** (0.316–2 mrad): sigma_NLO = 0.25414 mb, A-Fix +1.17 %, **aber VEGAS-chi2 ~40,000–64,000** (voll: ~1).
 - **Beamspread:** sigma/E0 = **3.8 %** aus der 100-GeV-Strahldatei (`output_compass_mu100`); Integration
   sigma_NLO = 26.32142 mb (+0.44 % ggue. ohne); 2.8 M Events: E_beam = 99.7 +- 3.8 GeV, Kinematik nach Boost pro Event exakt.
-- **Pile-up:** Strahldatei von Martin; Test 10 Batches: **16 min CPU, 144 MB pro Batch** (ohne: 27 min, 127 MB).
+  -> Plots: `McMule_Results/Figures/02_12_evtgen_beamspread_2.8M/`
+- **Pile-up = Ueberlagerung mit weiteren Strahlmyonen:** Bei 2 MHz Strahlrate fliegen waehrend eines Events weitere
+  Myonen durch den Detektor (in +-1 us ~4, in +-104 us ~400). TGEANT simuliert das Streu-Event aus McMule und ueberlagert
+  zusaetzliche Strahlmyonen aus der Strahldatei (Position, Winkel, Impuls des echten Strahls). Wichtig fuer realistische
+  Detektor-Hits, Untergrund und Rekonstruktion; die Pile-up-Myonen haben keine Streuung.
+- **Pile-up-Simulation:** Strahldatei von Martin; Test 10 Batches: **16 min CPU, 144 MB pro Batch** (ohne: 27 min, 127 MB).
   **18.3 M Events komplett durch TGEANT** (2.4 TB, alle Jobs fehlerfrei). TGEANT-Analyse auf 2.4 M Events:
-  -> `AMBER_Results/Figures/02_12_NLO_CU_24_11_pileup_part1-2_truth/`
+  -> `AMBER_Results/Figures/02_12_NLO_CU_24_11_pileup_part1-2_truth/` (Zoom E_mu um 100 GeV: `h_muon_energy_zoom.png`:
+  elastische Kante 99.91–100 GeV = Rueckstoss Q2/2M_p bis 85 MeV, darunter der Strahlungsschwanz)
 - Kleinkram: McMule-Generator stuerzt bei nenter = 2000 ab (SIGFPE) -> nenter >= 5000. 20 von 2.4 M Events in TGEANT
   durch Geant4-Geometrie-Warnung (`mirror_sphere`) verloren (0.0008 %).
 
