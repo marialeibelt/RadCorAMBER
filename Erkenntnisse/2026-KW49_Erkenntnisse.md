@@ -154,3 +154,9 @@ Plot: `/nfs/momos/user/mleibelt/McMule_Results/Figures/01_12_photon_N_C_CU/01_12
 - **Zeitfenster fürs Kalorimeter:** an der Signallänge orientieren, Größenordnung 100–1000 ns (Martins Schätzung).
 - Testlauf mit den bisherigen Einstellungen (±104 µs, TPC an): Job-Array 4879937, 10 Batches, `/nfs/momos/user/mleibelt/TGEANT_runs/output/PILEUPTEST_01_12_18M_10batches`.
 
+## Beamspread-Integration und TGEANT mit Pile-up (02.12.)
+
+- **Integration mit Beamspread** (`evtgen_30_11_beamspread_NLO0R`, σ/E₀ = 3.8 %, ξ_c = 1): NLO0 χ² = 0.96, R χ² = 1.47.
+  σ_NLO = NLO0 + R = **26.32142 ± 0.00003 mb** (volle Kinematik 0.0316–4 mrad), ohne Beamspread 26.20726 mb → **+0.44 %**.
+- **TGEANT mit Pile-up für das 18.3-M-Sample** (ohne Beamspread): 18,299 + 10 Test-Batches, alle fehlerfrei, im Mittel 19.7 min CPU pro Batch, 2.4 TB (`/nfs/momos/user/mleibelt/TGEANT_runs/output/NLO_CU_24_11_18M_pileup`). Laufzeit 17:02–05:52 mit bis zu 500 Jobs gleichzeitig.
+
