@@ -159,4 +159,5 @@ Plot: `/nfs/momos/user/mleibelt/McMule_Results/Figures/01_12_photon_N_C_CU/01_12
 - **Integration mit Beamspread** (`evtgen_30_11_beamspread_NLO0R`, σ/E₀ = 3.8 %, ξ_c = 1): NLO0 χ² = 0.96, R χ² = 1.47.
   σ_NLO = NLO0 + R = **26.32142 ± 0.00003 mb** (volle Kinematik 0.0316–4 mrad), ohne Beamspread 26.20726 mb → **+0.44 %**.
 - **TGEANT mit Pile-up für das 18.3-M-Sample** (ohne Beamspread): 18,299 + 10 Test-Batches, alle fehlerfrei, im Mittel 19.7 min CPU pro Batch, 2.4 TB (`/nfs/momos/user/mleibelt/TGEANT_runs/output/NLO_CU_24_11_18M_pileup`). Laufzeit 17:02–05:52 mit bis zu 500 Jobs gleichzeitig.
+- **Eventgenerierung mit Beamspread** (2 CU-Jobs, nenter 5000): 2,804,116 Events, 161 mit Photon (0.0057 %, wie ohne Beamspread). Strahlenergie im Labor Mittel 99.71 GeV, rms 3.80 GeV (3.82 %) → der Beamspread kommt korrekt in den Events an; der Boost pro Event in `lhe_to_root.cpp` funktioniert (elastisch Q²_μ = Q²_p bis 6·10⁻¹⁴). Der Mittelwert liegt leicht unter 100 GeV, weil die Verteilung mit dem Wirkungsquerschnitt gewichtet ist.
 
