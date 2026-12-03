@@ -609,7 +609,25 @@ int main(int argc, char **argv) {
         const double ecal2Y = -3.968;
         const double ecal2Z = 33252.0;
 
-        Long64_t eventID = 0;
+        // ECAL2 active area and beam hole, relative to the ECAL2 position
+        // (mm). Derived from the module map in TGEANT
+        // share/dvcs_2016/calorimeter_dvcs2016.xml (the calorimeterInfo used
+        // in settings_Mary_root.xml): 64 x 48 GAMS/RHGAMS/Shashlik modules
+        // (pitch 38.3 mm) minus a 10 x 10 module beam hole. Module centres
+        // x_rel = -1206.45 ... 1206.45, y_rel = -900.05 ... 900.05;
+        // hole: x_rel = 19.15 ... 363.85, y_rel = -172.35 ... 172.35.
+        // The hole sits at x_rel = 0 ... 383 mm (lab x = 450 ... 833 mm), where
+        // the beam deflected by SM1/SM2 passes; TGEANT T4ECAL2.cc places the
+        // inner hole frame at the same spot (+192 mm, +0.5 mm).
+        const double ecal2HalfX = 1206.45 + 19.15;   // 1225.6 mm
+        const double ecal2HalfY = 900.05 + 19.15;    // 919.2 mm
+        const double ecal2HoleXMin = 19.15 - 19.15;  // 0 mm
+        const double ecal2HoleXMax = 363.85 + 19.15; // 383 mm
+        const double ecal2HoleHalfY = 172.35 + 19.15; // 191.5 mm
+
+        // Entry number of the accepted event in THIS output file (not unique
+        // across files). Links "Photons" to "Output" (BuildIndex("entryInFile")).
+        Long64_t entryInFile = 0;
 
         int nPhotons = 0;
         int hasPhoton = 0;
@@ -623,6 +641,8 @@ int main(int argc, char **argv) {
         double photonECAL2Y = NO_VALUE;       // mm, lab
         double photonECAL2XRel = NO_VALUE;    // mm, relative to ECAL2 centre
         double photonECAL2YRel = NO_VALUE;    // mm, relative to ECAL2 centre
+        int photonHitsECAL2 = 0;              // 1: photon line hits active ECAL2 modules
+        int photonInECAL2Hole = 0;            // 1: photon line goes through the ECAL2 beam hole
 
         double muonTheta = NO_VALUE;          // mrad
         double Q2mu = NO_VALUE;               // -(k - k')^2
@@ -631,7 +651,7 @@ int main(int argc, char **argv) {
         double protonTheta = NO_VALUE;        // mrad
         double energyBalance = NO_VALUE;      // E_beam - E_mu' - T_p (= E_gamma)
 
-        tree.Branch("eventID", &eventID);
+        tree.Branch("entryInFile", &entryInFile);
         tree.Branch("nPhotons", &nPhotons);
         tree.Branch("hasPhoton", &hasPhoton);
         tree.Branch("photonEnergy", &photonEnergy);
@@ -643,6 +663,8 @@ int main(int argc, char **argv) {
         tree.Branch("photonECAL2Y", &photonECAL2Y);
         tree.Branch("photonECAL2XRel", &photonECAL2XRel);
         tree.Branch("photonECAL2YRel", &photonECAL2YRel);
+        tree.Branch("photonHitsECAL2", &photonHitsECAL2);
+        tree.Branch("photonInECAL2Hole", &photonInECAL2Hole);
         tree.Branch("muonTheta", &muonTheta);
         tree.Branch("Q2mu", &Q2mu);
         tree.Branch("Q2p", &Q2p);
@@ -652,14 +674,14 @@ int main(int argc, char **argv) {
 
 
         // Separate small tree: one entry per photon.
-        // Link back to "Output" via eventID
-        // (e.g. Output->BuildIndex("eventID")).
+        // Link back to "Output" via entryInFile
+        // (e.g. Output->BuildIndex("entryInFile")).
         TTree photonTree(
             "Photons",
             "McMule photons (one entry per photon)"
         );
 
-        photonTree.Branch("eventID", &eventID);
+        photonTree.Branch("entryInFile", &entryInFile);
         photonTree.Branch("weight", &weight);
         photonTree.Branch("photonEnergy", &photonEnergy);
         photonTree.Branch("photonTheta", &photonTheta);
@@ -670,6 +692,8 @@ int main(int argc, char **argv) {
         photonTree.Branch("photonECAL2Y", &photonECAL2Y);
         photonTree.Branch("photonECAL2XRel", &photonECAL2XRel);
         photonTree.Branch("photonECAL2YRel", &photonECAL2YRel);
+        photonTree.Branch("photonHitsECAL2", &photonHitsECAL2);
+        photonTree.Branch("photonInECAL2Hole", &photonInECAL2Hole);
         photonTree.Branch("muonTheta", &muonTheta);
         photonTree.Branch("Q2mu", &Q2mu);
         photonTree.Branch("Q2p", &Q2p);
@@ -696,9 +720,19 @@ int main(int argc, char **argv) {
                 photonECAL2Y = vertexY + g.Py() / g.Pz() * dz;
                 photonECAL2XRel = photonECAL2X - ecal2X;
                 photonECAL2YRel = photonECAL2Y - ecal2Y;
+                const bool inOuter =
+                    std::abs(photonECAL2XRel) < ecal2HalfX &&
+                    std::abs(photonECAL2YRel) < ecal2HalfY;
+                const bool inHole =
+                    photonECAL2XRel > ecal2HoleXMin &&
+                    photonECAL2XRel < ecal2HoleXMax &&
+                    std::abs(photonECAL2YRel) < ecal2HoleHalfY;
+                photonInECAL2Hole = inHole ? 1 : 0;
+                photonHitsECAL2 = (inOuter && !inHole) ? 1 : 0;
             } else {
                 photonECAL2X = photonECAL2Y = NO_VALUE;
                 photonECAL2XRel = photonECAL2YRel = NO_VALUE;
+                photonHitsECAL2 = photonInECAL2Hole = 0;
             }
         };
 
@@ -863,7 +897,7 @@ int main(int argc, char **argv) {
             // Derived observables (lab frame)
             // ------------------------------------------------
 
-            eventID = acceptedEvents;
+            entryInFile = acceptedEvents;
 
             nPhotons = 0;
             hasPhoton = 0;
@@ -871,6 +905,7 @@ int main(int argc, char **argv) {
             photonAngleToBeam = photonAngleToMuon = NO_VALUE;
             photonECAL2X = photonECAL2Y = NO_VALUE;
             photonECAL2XRel = photonECAL2YRel = NO_VALUE;
+            photonHitsECAL2 = photonInECAL2Hole = 0;
             muonTheta = Q2mu = Q2p = NO_VALUE;
             protonKineticEnergy = protonTheta = energyBalance = NO_VALUE;
 

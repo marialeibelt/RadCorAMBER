@@ -303,7 +303,7 @@ def extract_hist(ROOT, rdf, hist_defs, frame, beam_energy_lab, photon_output=Non
         }
         # Newer lhe_to_root.cpp trees already contain some of these names
         # (eventID, photonTheta, photonPhi, muonTheta). Redefine them so the
-        # snapshot keeps exactly this script's definitions (eventID = chain entry).
+        # snapshot keeps exactly this script's definitions (eventID = chain entry; lhe_to_root now calls its own entry number entryInFile).
         existing = set(str(c) for c in ph.GetColumnNames())
         for name, expr in aliases.items():
             ph = ph.Redefine(name, expr) if name in existing else ph.Define(name, expr)

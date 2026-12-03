@@ -238,3 +238,22 @@ Plot: `/nfs/momos/user/mleibelt/McMule_Results/Figures/01_12_photon_N_C_CU/01_12
 | hochgerechnet auf 700 M | ~1,000 | ~4,000 | ~6,700 | ~19,000 | ~9,200 |
 
 Die Photonzahl wächst nur linear mit der Eventzahl (R bekommt nur 2·10⁻⁵ der Calls, siehe „Absturz bei nenter = 2000“). Unter ~20 MeV kommen auch bei 700 M praktisch keine Photonen.
+
+## ECAL2-Strahlloch und Photon-Akzeptanz (03.12.)
+
+- Modulkarte aus TGEANT (`share/dvcs_2016/calorimeter_dvcs2016.xml`, verwendet in `settings_Mary_root.xml`): ECAL2 besteht aus 64 × 48 Positionen (GAMS, RHGAMS, Shashlik; Raster 38.3 mm), davon fehlen **10 × 10 Module = 383 × 383 mm Strahlloch**.
+- Relativ zur ECAL2-Position (Labor x = 450 mm, y = −3.968 mm, z = 33.252 m): aktive Fläche |x_rel| < 1225.6 mm, |y_rel| < 919.2 mm; **Loch bei x_rel = 0…383 mm, |y_rel| < 191.5 mm**, also Labor x = 450…833 mm. Dort läuft der von SM1/SM2 nach +x abgelenkte Strahl durch. Den Aluminium-Lochrahmen setzt TGEANT (`T4ECAL2.cc`) an dieselbe Stelle (+192 mm).
+- **Photonen werden nicht abgelenkt** und treffen ECAL2 bei Labor x ≈ 0, also x_rel ≈ −450 mm, auf Module. Auch sehr vorwärtsgerichtete ISR-Photonen gehen deshalb **nicht** durchs Loch. Ins Loch kämen nur Photonen mit θ_x ≈ +12…23 mrad. Außerhalb von ECAL2 landen nur Photonen mit |θ| ≳ 21–25 mrad. Test: 81/81 Photonen (Beamspread-Sample) treffen die aktive Fläche.
+- Neue Branches in `lhe_to_root.cpp`: `photonHitsECAL2`, `photonInECAL2Hole`. `eventID` heißt jetzt `entryInFile`.
+
+## Warum Cell Resampling Photonen verliert (03.12.)
+
+- Zu jedem Photon-Event aus R gehört ein Gegen-Event ohne Photon (ξ = 0) mit fast gleich großem negativem Gewicht und fast derselben Myon-Kinematik.
+- Cell Resampling sucht für negative Events Nachbarn über `EVENT_DISTANCE`, und die verwendet nur E_μ und θ_μ. Photon-Event und Gegen-Event landen daher in derselben Zelle. Dort werden die Gewichte gemittelt (w_j → Σw/Σ|w| · |w_j|). Ein Teil des Photon-Gewichts wandert so auf das Event ohne Photon.
+- Für Myon-Observablen ist das korrekt (die Summe in der Zelle bleibt gleich), für Photon-Observablen nicht. Das erklärt den Photonverlust von N → C. Zusammen mit der geringen Zahl an R-Punkten (2·10⁻⁵ der Calls) erklärt es, warum CU nur ~30–50 % der erwarteten Photonen liefert.
+- Übersampeln von R behebt den Statistik-Teil. Für den Resampling-Teil müsste das Photon in `EVENT_DISTANCE` (Frage an Marco).
+
+## Verluste beim Parsing vermeiden (03.12.)
+
+- Die positiven CU-Gewichte haben genau 20 verschiedene Werte, **einen pro Iteration** (5.7789–5.8388·10⁻⁵). Das zweite Accept/Reject in `lhe_to_root.cpp` gleicht also nur die statistisch schwankende Normierung der Iterationen aus. Weil jede Iteration dieselbe Verteilung sampelt, kann man alle positiven Events mit Gewicht 1 behalten, ohne die Form zu verzerren (die Normierung kommt aus σ/N) → keine 0.55 % Verlust.
+- TGEANT liest kein Event-Gewicht (`T4ROOTFileEvent.cc`: nur Vertex und Vierervektoren). Negative Events daher am saubersten als eigenes Sample durch TGEANT schicken und in der Analyse abziehen (bei 700 M mit Beamspread ~18,000 Events).

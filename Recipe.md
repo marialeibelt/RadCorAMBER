@@ -139,6 +139,10 @@
   * Abstand Vertex -> ECAL2: 33252 - (-3200) = 36452 mm = 36.452 m
   * Photon-Hit auf ECAL2 (gerade Linie, kein Feld): x = d*tan(th)*cos(phi), y = d*tan(th)*sin(phi), d = 36.452 m
     relativ zur ECAL2-Mitte: x - 450 mm, y + 3.968 mm
+  * ECAL2-Akzeptanz (Modulkarte TGEANT share/dvcs_2016/calorimeter_dvcs2016.xml): aktive Flaeche x_rel +-1225.6 mm,
+    y_rel +-919.2 mm; Strahlloch 10x10 Module = 383x383 mm bei x_rel = 0...383 mm, y_rel = +-191.5 mm (abgelenkter Strahl).
+    Photonen (geradeaus) treffen bei x_rel ~ -450 mm -> praktisch alle auf Module. Branches: photonHitsECAL2, photonInECAL2Hole.
+  * Tree-Verknuepfung Output <-> Photons ueber `entryInFile` (frueher `eventID`, umbenannt 03.12.2026).
   * Userfile d_detec: bis 25.11.2026 = 30 m, danach 36.452 m.
     Alte 4vec-Laeufe umrechnen: x5, y5 * 36.452/30 = * 1.21507 (Dichte dsigma/dx entsprechend / 1.21507)
 * Connect to Windows: xfreerdp /v:TUPHE18-Pool36.e18.ph.tum.de /u:ge93juy /d:ads /dynamic-resolution
