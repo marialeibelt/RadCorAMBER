@@ -186,3 +186,22 @@ Plot: `/nfs/momos/user/mleibelt/McMule_Results/Figures/01_12_photon_N_C_CU/01_12
 
 - **Bedeutung für das Photonproblem:** Pro Job (87 M Events) werden nur ~2,140 R-Phasenraumpunkte erzeugt. Nur diese Punkte können ein Photon haben. Das N-Sample hatte 1,791 Photon-Events (der Rest fällt aus den Cuts) → passt. Weil R nach dem Netto-Wert verteilt wird (Events und Gegen-Events heben sich fast auf), ist R massiv untersampelt: jedes R-Event trägt ein großes Gewicht, und der weiche Bereich bekommt von den ~2,000 Punkten praktisch nichts ab (keine Photonen < 10 MeV). Cell Resampling und Unweighting verlieren dann zusätzlich Photonen, weil sie diese wenigen schweren Events mit den vielen NLO0-Events in denselben Zellen mitteln.
 - **Konsequenz:** Mehr nenter skaliert die Photonzahl nur linear (für ~100× mehr Photonen bräuchte man ~100× mehr Events). Sinnvoller wäre es, **R in der Generierung zu übersampeln**: einen größeren Anteil `prob` für R setzen; die Gewichte korrigieren das über `xjac = 1/prob` automatisch. Das ist aber eine Änderung am Generator-Code → mit Marco besprechen.
+
+## Negative Events nach CU (03.12.)
+
+- CU (Cell Resampling + Unweighting) lässt einen kleinen Rest an Events mit Gewicht −1 übrig. `lhe_to_root.cpp` verwirft sie bisher.
+  - 18.3 M ohne Beamspread: 25 von 18,318,056 (1.4·10⁻⁶); der Generator musste 18,223 negative gewichtete Events resampeln (1.6·10⁻⁵ aller Events), bei 70 war die Zelle größer als dmax = 1.
+  - 2.8 M mit Beamspread: 72 von 2,819,572 (2.6·10⁻⁵, ~19× mehr); 402 von 2,788 Zellen zu groß. Vermutlich, weil `EVENT_DISTANCE` nur E_μ und θ_μ verwendet, die Strahlenergie aber jetzt variiert.
+- Die negativen Events (Beamspread-LHE geprüft) haben **alle kein Photon**; alle 161 Photon-Events sind positiv. Im LHE hat das Photon PDG-Code 0.
+- Sie liegen **alle bei großem Q²** (Median 3.8·10⁻³ GeV² gegenüber 2·10⁻⁵ GeV² für alle Events), also dort, wo VEGAS dünn sampelt. Anteil pro Q²-Bin:
+
+  | Q² [GeV²] | alle | negativ | Anteil |
+  |---|---|---|---|
+  | < 8·10⁻⁵ | 2,475,546 | 0 | 0 |
+  | 8·10⁻⁵ – 2.9·10⁻⁴ | 247,710 | 1 | 4·10⁻⁶ |
+  | 2.9·10⁻⁴ – 10⁻³ | 69,838 | 9 | 1.3·10⁻⁴ |
+  | 10⁻³ – 3.7·10⁻³ | 19,300 | 26 | 1.3·10⁻³ |
+  | 3.7·10⁻³ – 1.3·10⁻² | 5,472 | 27 | 4.9·10⁻³ |
+  | 1.3·10⁻² – 0.17 | 1,706 | 9 | 5·10⁻³ – 10⁻² |
+
+- **Zählraten:** Gesamtzahl unkritisch (2.6·10⁻⁵). Pro Bin bei großem Q² erhöht das Verwerfen die Rate um bis zu ~0.5–1 %. Bei 2.8 M Events ist das noch ~0.4 σ, bei 700 M Events (statistischer Fehler ~0.09 % in diesen Bins) eine Verzerrung von ~5 σ. → Negative Events müssen mit Gewicht −1 in die Histogramme, statt verworfen zu werden.
