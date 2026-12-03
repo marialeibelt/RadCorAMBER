@@ -212,3 +212,29 @@ Plot: `/nfs/momos/user/mleibelt/McMule_Results/Figures/01_12_photon_N_C_CU/01_12
 - **In McMule ist NLO0 aber unabhängig vom Photon-Cut.** McMule verwendet FKS statt Slicing: Der weiche Gegenterm, der in NLO0 analytisch integriert wird, hängt nur von ξ_c ab, nicht von einem Photon-Energie-Cut im Userfile. Der Photon-Cut im Userfile wirkt nur auf die Events, die durch die Messfunktion laufen, also auf R (Events mit Photon und deren Gegen-Events bei ξ = 0).
   - Konsequenz: σ_R(E_γ > ε) aus den Cut-Läufen ist direkt der physikalische Wirkungsquerschnitt für „ein Photon oberhalb ε“. NLO0 + R(E_γ > ε) ist dagegen keine physikalische Größe. Der Wirkungsquerschnitt für „kein Photon oberhalb ε“ wäre NLO0 + R(E_γ < ε), also R mit umgekehrtem Cut.
   - Achtung: Den Photon-Cut nie zusammen mit NLO0 laufen lassen. NLO0-Events haben kein Photon (E_γ = 0) und würden alle verworfen.
+
+## Beim Parsing (LHE → ROOT) verworfene Events (03.12.)
+
+`lhe_to_root.cpp` verwirft im CU-Modus Events an zwei Stellen:
+1. **Negative Events** (Gewicht < 0): komplett verworfen (siehe „Negative Events nach CU“).
+2. **Zweites Accept/Reject-Unweighting:** Die CU-Gewichte sind nicht exakt gleich. Der Generator skaliert jede der 20 Iterationen mit nevact/ncall um, deshalb liegen die Gewichte im Beamspread-Sample zwischen 5.78·10⁻⁵ und 5.84·10⁻⁵. Der Konverter behält jedes Event nur mit Wahrscheinlichkeit w/w_max. Statistisch ist das korrekt (unverzerrt), kostet aber Events.
+
+| Sample | LHE-Events | negativ | Accept/Reject | ROOT-Events | verworfen gesamt |
+|---|---|---|---|---|---|
+| 18.3 M ohne Beamspread | 18,318,056 | 25 | 13,533 | 18,304,498 | **0.07 %** |
+| 2.8 M mit Beamspread | 2,819,572 | 72 | 15,384 | 2,804,116 | **0.55 %** |
+
+- Mit Beamspread wird ~8× mehr verworfen, weil die Gewichte zwischen den Iterationen stärker schwanken.
+- Der Verlust durch Accept/Reject ist reine Statistik (keine Verzerrung). Alternativ könnte man alle Events mit w/⟨w⟩ als Gewicht behalten (kein Verlust).
+- Die negativen Events verzerren dagegen die Bins bei großem Q² (bis 0.5–1 %) → mit Gewicht −1 behalten.
+
+## Photonen im Beamspread-Sample (03.12.)
+
+2,804,116 Events (2 CU-Jobs, nenter 5000, itmx 20), 161 Photon-Events, kleinste Photonenergie 28 MeV:
+
+| E_γ | 10–100 MeV | 100–300 MeV | 0.3–1 GeV | 1–10 GeV | 10–100 GeV |
+|---|---|---|---|---|---|
+| Photonen (2.8 M) | 4 | 16 | 27 | 77 | 37 |
+| hochgerechnet auf 700 M | ~1,000 | ~4,000 | ~6,700 | ~19,000 | ~9,200 |
+
+Die Photonzahl wächst nur linear mit der Eventzahl (R bekommt nur 2·10⁻⁵ der Calls, siehe „Absturz bei nenter = 2000“). Unter ~20 MeV kommen auch bei 700 M praktisch keine Photonen.
