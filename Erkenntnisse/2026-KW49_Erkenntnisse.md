@@ -205,3 +205,10 @@ Plot: `/nfs/momos/user/mleibelt/McMule_Results/Figures/01_12_photon_N_C_CU/01_12
   | 1.3·10⁻² – 0.17 | 1,706 | 9 | 5·10⁻³ – 10⁻² |
 
 - **Zählraten:** Gesamtzahl unkritisch (2.6·10⁻⁵). Pro Bin bei großem Q² erhöht das Verwerfen die Rate um bis zu ~0.5–1 %. Bei 2.8 M Events ist das noch ~0.4 σ, bei 700 M Events (statistischer Fehler ~0.09 % in diesen Bins) eine Verzerrung von ~5 σ. → Negative Events müssen mit Gewicht −1 in die Histogramme, statt verworfen zu werden.
+
+## Photon-Cut: Erwartung vs. McMule (Maria, 03.12.)
+
+- **Theoretisch (Slicing-Bild):** Mit einem Photon-Energie-Cut ε teilt man die reelle Abstrahlung auf. Photonen oberhalb ε sind in R, der weiche Teil unterhalb ε wird analytisch integriert und zur virtuellen Korrektur geschlagen. Bei **kleinerem ε** erwartet man daher eine **größere σ_R** (wächst ~ ln(1/ε)) und eine **kleinere (negativere) σ_NLO0**. Die Summe bleibt unabhängig von ε.
+- **In McMule ist NLO0 aber unabhängig vom Photon-Cut.** McMule verwendet FKS statt Slicing: Der weiche Gegenterm, der in NLO0 analytisch integriert wird, hängt nur von ξ_c ab, nicht von einem Photon-Energie-Cut im Userfile. Der Photon-Cut im Userfile wirkt nur auf die Events, die durch die Messfunktion laufen, also auf R (Events mit Photon und deren Gegen-Events bei ξ = 0).
+  - Konsequenz: σ_R(E_γ > ε) aus den Cut-Läufen ist direkt der physikalische Wirkungsquerschnitt für „ein Photon oberhalb ε“. NLO0 + R(E_γ > ε) ist dagegen keine physikalische Größe. Der Wirkungsquerschnitt für „kein Photon oberhalb ε“ wäre NLO0 + R(E_γ < ε), also R mit umgekehrtem Cut.
+  - Achtung: Den Photon-Cut nie zusammen mit NLO0 laufen lassen. NLO0-Events haben kein Photon (E_γ = 0) und würden alle verworfen.
