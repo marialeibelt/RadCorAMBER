@@ -255,6 +255,10 @@ Die Photonzahl wächst nur linear mit der Eventzahl (R bekommt nur 2·10⁻⁵ d
 
 ## Warum Cell Resampling Photonen verliert – und warum das Photon in `EVENT_DISTANCE` gehört (03.12.)
 
+> **Korrektur (03.12., später am Tag):** Das Beispiel unten (Photon-Event und Gegen-Event in derselben Zelle) gilt **ohne Beamspread nur für weiche Photonen (≲ 5–10 MeV)**. Wegen der Energiebilanz E_μ' ≈ E_beam − T_p − E_γ hat ein 200-MeV-Photon-Event ~200 MeV weniger Myonenergie als jedes Event ohne Photon bei gleichem θ_μ (die elastische Linie E'(θ) ändert sich über 15 µrad nur um ~0.2 MeV). Bei 5 MeV Skala ist es also ~40 Einheiten entfernt und liegt nie mit photonlosen Events in einer Zelle. Das passt dazu, dass N und C gleich viele Photon-Events haben.
+> **Mit Beamspread** ist das anders: Ein Event ohne Photon mit 200 MeV kleinerer Strahlenergie hat dieselbe Myonenergie → dann kann das unten beschriebene Mischen auch harte Photonen treffen. Das ist die eigentliche Motivation für den `EVENT_DISTANCE`-Vorschlag.
+> Der Hauptgrund für die fehlenden Photonen ohne Beamspread ist vermutlich die Sampling-Dichte (siehe „Warum VEGAS weiche Photonen kaum sampelt“).
+
 **Was Cell Resampling macht:** Nach dem Sampeln gibt es Events mit negativem Gewicht (vor allem die FKS-Gegen-Events von R und Teile von NLO0). Für jedes negative Event sucht der Generator die nächsten Nachbarn, bis die Summe der Gewichte in dieser „Zelle“ positiv ist. Dann bekommt jedes Event der Zelle das Gewicht w_j → (Σw / Σ|w|) · |w_j|. Alle Gewichte haben danach dasselbe Vorzeichen, und die Summe in der Zelle bleibt gleich.
 
 **Warum das erlaubt ist – und wann nicht:** Das Umverteilen ist für eine Observable nur dann harmlos, wenn alle Events einer Zelle für diese Observable (fast) gleich aussehen. Dann ist es egal, welches Event das Gewicht trägt. „Gleich aussehen“ definiert `EVENT_DISTANCE`, und die benutzt nur E_μ und θ_μ. Für alle Myon-Verteilungen ist das Resampling deshalb korrekt.
@@ -362,3 +366,13 @@ Vorschlag: einen Photon-Term dazu, mit dem Photon-Impuls im Labor (Events ohne P
   2. Falls CU damit näher an 100 % kommt: realistisches CU-Sample für TGEANT ohne zusätzliche Rechenzeit.
   3. Gewichtete Photonstudien auf Generator-Ebene mit hoher Statistik.
 - **Ehrlich:** Wenn das Ziel nur ein realistisches CU-Sample ist, ist ein kleines ξ_c (keine Codeänderung) vermutlich der direktere Weg. Übersampeln ist dann vor allem ein Diagnose-Werkzeug.
+
+## Warum VEGAS weiche Photonen kaum sampelt (03.12.)
+
+- VEGAS verteilt die Punkte im R-Piece nach dem Betrag des **subtrahierten** Integranden, also (Photon-Event − Gegen-Event). Unterhalb von ξ_c ist das (f(ξ) − f(0))/ξ, und das bleibt für ξ → 0 endlich.
+- Pro Dekade in ξ (bzw. E_γ) wird dieser Integrand daher ∝ ξ kleiner → **pro Dekade nach unten ~10× weniger Punkte**.
+- Das physikalische Photonspektrum (nur die Photon-Events) ist aber **flach pro Dekade** (0.69 µb). Die wenigen Punkte im weichen Bereich tragen deshalb riesige Gewichte (pro Dekade ~10× größer).
+- **Folge:** Die Photonzahl ist im Mittel richtig, wird aber von seltenen Events mit riesigem Gewicht dominiert. In einem typischen Sample fehlen sie, unter ~10 MeV kommen gar keine vor. Das passt zu N: 0.1–1 GeV „140 ± 70 %“ aus ~40 Events, unter 10 MeV keine.
+- **Abhilfe:**
+  - mehr R-Punkte (Übersampeln, Test läuft), oder
+  - ξ_c kleiner: Oberhalb von ξ_c wird das unsubtrahierte f(ξ)/ξ gesampelt, also gleich viele Punkte pro Dekade und moderate Gewichte. Mit xinormcut = 0.001 betrifft das alle Photonen über ~100 MeV (ξ ≈ E_γ(lab)/100 GeV in Vorwärtsrichtung).
