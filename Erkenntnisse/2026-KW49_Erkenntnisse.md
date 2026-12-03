@@ -171,3 +171,18 @@ Plot: `/nfs/momos/user/mleibelt/McMule_Results/Figures/01_12_photon_N_C_CU/01_12
 - **Photon-Cut-Scan** gestartet: R-only-Integrationen mit E_γ(lab) > 10⁻⁴, 10⁻³, 10⁻², 10⁻¹, 10 MeV (dazu der vorhandene 1-MeV-Lauf). Ziel: Zuwachs von σ_R pro Dekade im Cut. Bei einem 1/k-Spektrum mit 0.69 µb pro Dekade wächst σ_R logarithmisch: erwartet ≈ 3.3 / 4.02 / 4.7 / 5.4 / 6.1 / 6.8 µb für 10 / 1 / 10⁻¹ / 10⁻² / 10⁻³ / 10⁻⁴ MeV.
 - **Ein Photon oder mehrere?** McMule bei NLO: R hat immer genau ein reelles Photon, mehrere erst ab NNLO (RR). Physikalisch ist die Photonzahl poissonverteilt. Pro Dekade E_γ liegt die Wahrscheinlichkeit für ein Photon hier bei 0.69 µb / 26.2 mb ≈ 3·10⁻⁵ pro Event; zwei Photonen sind nochmals um einen Faktor dieser Größenordnung seltener, also vernachlässigbar. Die 1-Photon-Näherung bricht erst zusammen, wenn (Anzahl Dekaden × 3·10⁻⁵) ~ 1 wird (dann Exponentiation/YFS-Resummation), d. h. für realistische Cuts nie.
 - Crash-Logs der nenter-2000-Läufe gesichert in `/nfs/momos/user/mleibelt/McMule_Results/Logs/30_11_nenter2000_crash/` (Testordner gelöscht).
+
+## Absturz bei nenter = 2000 erklärt – und warum die Eventgenerierung kaum Photonen hat (03.12.)
+
+- **Verteilung der Calls auf die Pieces** (`GENERATEMCMULE`, `mcmule_header.f95`): Jedes Piece bekommt pro Iteration `ncall_i = int(ncall · |σ_i| / Σ|σ_j|)` Calls, wobei σ_i der *Netto*-Wert aus der Integration ist (`avgi`). Für `evtgen_24_11_NLO0corrected`: σ_NLO0 = 6.73038·10⁻⁵, σ_R = 1.44059·10⁻⁹ (McMule-Einheiten) → **Anteil R = 2.14·10⁻⁵**.
+- **Absturz:** In `PREPARE_VEGAS` (`vegas_m.f95`) wird im Sampling-Modus `ng = int((ncall_i/50)^(1/ndim))` gesetzt (50 Events pro Zelle), danach `k = ng^ndim` und `npg = ncall_i / k`. Bei nenter = 2000 ist ncall_R = int(2·10⁶ · 2.14·10⁻⁵) = 42 < 50 → ng = 0 → k = 0 → **Integer-Division durch 0 = SIGFPE** (sofort nach dem Laden, 0.24 s). Bei nenter = 5000: ncall_R = 107, ng = 1. Grenze: nenter ≥ 2337.
+
+  | nenter | R-Calls pro Iteration | R-Punkte pro Job (itmx 20) |
+  |---|---|---|
+  | 2000 | 42 → Absturz | – |
+  | 5000 | 107 | 2,140 |
+  | 10000 | 214 | 4,280 |
+  | 20000 | 428 | 8,560 |
+
+- **Bedeutung für das Photonproblem:** Pro Job (87 M Events) werden nur ~2,140 R-Phasenraumpunkte erzeugt. Nur diese Punkte können ein Photon haben. Das N-Sample hatte 1,791 Photon-Events (der Rest fällt aus den Cuts) → passt. Weil R nach dem Netto-Wert verteilt wird (Events und Gegen-Events heben sich fast auf), ist R massiv untersampelt: jedes R-Event trägt ein großes Gewicht, und der weiche Bereich bekommt von den ~2,000 Punkten praktisch nichts ab (keine Photonen < 10 MeV). Cell Resampling und Unweighting verlieren dann zusätzlich Photonen, weil sie diese wenigen schweren Events mit den vielen NLO0-Events in denselben Zellen mitteln.
+- **Konsequenz:** Mehr nenter skaliert die Photonzahl nur linear (für ~100× mehr Photonen bräuchte man ~100× mehr Events). Sinnvoller wäre es, **R in der Generierung zu übersampeln**: einen größeren Anteil `prob` für R setzen; die Gewichte korrigieren das über `xjac = 1/prob` automatisch. Das ist aber eine Änderung am Generator-Code → mit Marco besprechen.

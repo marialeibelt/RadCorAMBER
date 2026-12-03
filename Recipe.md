@@ -22,6 +22,8 @@
     * nur N (gewichtet, ~55 GB pro Job): bash submit_nlo_jobs.sh N 5000 20 auto 1
     * nur C (Cell Resampling ohne Unweighting, gewichtet, ~55 GB pro Job): bash submit_nlo_jobs.sh C 5000 20 auto 1
   !!! nenter >= 5000 verwenden: mit nenter = 2000 stuerzt McMule sofort ab (SIGFPE), siehe Erkenntnisse KW49
+    Grund: R bekommt nur ncall·σ_R/σ_ges Calls; unter 50 Calls/Iteration wird ng = 0 in PREPARE_VEGAS -> Division durch 0.
+    Bedingung: 1000·nenter·σ_R/σ_ges >= 50 (24_11-Integration: nenter >= 2337). Details Erkenntnisse KW49 (03.12.).
 
   * output anschauen:
     * head -n 200 yyy.lhe 
