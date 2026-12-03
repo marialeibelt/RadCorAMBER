@@ -25,6 +25,10 @@
     Grund: R bekommt nur ncall·σ_R/σ_ges Calls; unter 50 Calls/Iteration wird ng = 0 in PREPARE_VEGAS -> Division durch 0.
     Bedingung: 1000·nenter·σ_R/σ_ges >= 50 (24_11-Integration: nenter >= 2337). Details Erkenntnisse KW49 (03.12.).
 
+!!! pymule-Falle bei xi != 1 (03.12.2026): `pymule create -xi X` setzt X nur fuer Pieces mit R, F oder C im Namen.
+    `mp2mpNLO0` bekommt im menu-mp2mp.menu immer 1.0, obwohl NLO0 im event-generator-Build xieik = xinormcut·… benutzt.
+    -> Nach command_create.sh die NLO0-Zeile im Menue von Hand auf dasselbe xi setzen (NLO0 und R muessen gleich sein!).
+
   * output anschauen:
     * head -n 200 yyy.lhe 
     * tail -n 200 yyy.lhe 
