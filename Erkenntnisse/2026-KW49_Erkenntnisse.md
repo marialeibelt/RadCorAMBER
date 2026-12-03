@@ -23,7 +23,7 @@ Werte in McMule-Einheiten, aus den Worker-Logs (6 Stellen).
 
 ## Beamspread in McMule (Marcos Beispiel)
 
-- Der Beamspread wird im Userfile über `USEREVENT` eingebaut: zwei zusätzliche Zufallszahlen (`userdim = 2`) erzeugen per Box-Muller eine gaußverteilte Strahlenergie; danach werden s (`initflavour`), Flussfaktor und ξ-Grenzen neu gesetzt.
+- Der Beamspread wird im Userfile über `USEREVENT` eingebaut: zwei zusätzliche Zufallszahlen (`userdim = 2`) erzeugen per Box-Muller eine gaußverteilte Strahlenergie; danach werden s (`initflavour`), Flussfaktor und ξ-Grenzen neu gesetzt (Erklärung siehe „Begriffe: ξ, ξ_c, xicut, xieik, softcut“ und „Was im Beamspread-USEREVENT pro Event neu gesetzt wird“ weiter unten).
 - Für unseren event-generator-Build muss das Beispiel angepasst werden (`ebeam` selbst deklarieren, `xieik` statt `xieik1/2`).
 - Folge für die Weiterverarbeitung: s ist nicht mehr fest, also muss `lhe_to_root.cpp` den Boost ins Laborsystem pro Event berechnen.
 
@@ -40,7 +40,7 @@ Mit pymule (volle Genauigkeit, volle Kinematik 0.0316–4 mrad):
 | ξ_c = 1.0 | 26206.70110 ± 0.00043 | 0.56094 ± 0.00128 | 26207.26203 ± 0.00135 |
 | ξ_c = 0.1 | 26206.00923 ± 0.00049 | 1.25453 ± 0.00129 | 26207.26376 ± 0.00138 |
 
-Differenz 0.0017 ± 0.0019 µb (0.9 σ, relativ 7·10⁻⁸): NLO0 + R hängt nicht von ξ_c ab, wie von FKS erwartet. Nur die Aufteilung zwischen NLO0 und R verschiebt sich.
+Differenz 0.0017 ± 0.0019 µb (0.9 σ, relativ 7·10⁻⁸): NLO0 + R hängt nicht von ξ_c ab, wie von FKS erwartet. Nur die Aufteilung zwischen den Pieces NLO0 und R verschiebt sich: Bei kleinerem ξ_c wird der Bereich, in dem R subtrahiert wird (ξ < ξ_c), kleiner → R wird größer (0.56 → 1.25 µb), und NLO0 bekommt entsprechend weniger zurückaddiert (26206.70 → 26206.01 µb).
 
 ## Wirkungsquerschnitt AMBER-Kinematik (0.316 < θ_μ < 2 mrad) (30.11.)
 
@@ -76,6 +76,8 @@ Aus der Strahldatei `/nfs/freenas/tuph/e18/project/prm/nretza/old/Input/output_c
 | --- | --- | --- | --- |
 | Strahlmyonen (`particleFlag == 2`) | 396,873 | 99.99 GeV | Gauß-Fit σ = 3.79 GeV (**3.8 %**), rms 3.98 GeV |
 | Halo (`particleFlag == 3`) | 128,756 | 83.5 GeV | rms 20.5 GeV |
+
+**Halo** = Myonen, die neben dem eigentlichen Strahl mitfliegen. Sie entstehen weiter stromaufwärts aus Pion- und Kaon-Zerfällen außerhalb der Strahloptik und werden daher nicht sauber fokussiert und impulsselektiert. Sie sind räumlich viel breiter verteilt und haben einen breiteren, niedrigeren Impuls. Für die Strahlbreite (Beamspread) zählen nur die Strahlmyonen (Flag 2). Im Pile-up kommen Halo-Myonen aus der Strahldatei trotzdem vor.
 
 Die Strahlverteilung ist annähernd gaußförmig, aber etwas flacher (Exzess-Kurtosis −0.41) und durch die Strahloptik auf ~88–112 GeV begrenzt. Zum Vergleich: 3.7 % für die 160-GeV/c-Einstellung (IPAC 2021, THPAB143); ältere COMPASS-Angabe ±3–5 % RMS.
 
@@ -246,14 +248,66 @@ Die Photonzahl wächst nur linear mit der Eventzahl (R bekommt nur 2·10⁻⁵ d
 - **Photonen werden nicht abgelenkt** und treffen ECAL2 bei Labor x ≈ 0, also x_rel ≈ −450 mm, auf Module. Auch sehr vorwärtsgerichtete ISR-Photonen gehen deshalb **nicht** durchs Loch. Ins Loch kämen nur Photonen mit θ_x ≈ +12…23 mrad. Außerhalb von ECAL2 landen nur Photonen mit |θ| ≳ 21–25 mrad. Test: 81/81 Photonen (Beamspread-Sample) treffen die aktive Fläche.
 - Neue Branches in `lhe_to_root.cpp`: `photonHitsECAL2`, `photonInECAL2Hole`. `eventID` heißt jetzt `entryInFile`.
 
-## Warum Cell Resampling Photonen verliert (03.12.)
+## Warum Cell Resampling Photonen verliert – und warum das Photon in `EVENT_DISTANCE` gehört (03.12.)
 
-- Zu jedem Photon-Event aus R gehört ein Gegen-Event ohne Photon (ξ = 0) mit fast gleich großem negativem Gewicht und fast derselben Myon-Kinematik.
-- Cell Resampling sucht für negative Events Nachbarn über `EVENT_DISTANCE`, und die verwendet nur E_μ und θ_μ. Photon-Event und Gegen-Event landen daher in derselben Zelle. Dort werden die Gewichte gemittelt (w_j → Σw/Σ|w| · |w_j|). Ein Teil des Photon-Gewichts wandert so auf das Event ohne Photon.
-- Für Myon-Observablen ist das korrekt (die Summe in der Zelle bleibt gleich), für Photon-Observablen nicht. Das erklärt den Photonverlust von N → C. Zusammen mit der geringen Zahl an R-Punkten (2·10⁻⁵ der Calls) erklärt es, warum CU nur ~30–50 % der erwarteten Photonen liefert.
-- Übersampeln von R behebt den Statistik-Teil. Für den Resampling-Teil müsste das Photon in `EVENT_DISTANCE` (Frage an Marco).
+**Was Cell Resampling macht:** Nach dem Sampeln gibt es Events mit negativem Gewicht (vor allem die FKS-Gegen-Events von R und Teile von NLO0). Für jedes negative Event sucht der Generator die nächsten Nachbarn, bis die Summe der Gewichte in dieser „Zelle“ positiv ist. Dann bekommt jedes Event der Zelle das Gewicht w_j → (Σw / Σ|w|) · |w_j|. Alle Gewichte haben danach dasselbe Vorzeichen, und die Summe in der Zelle bleibt gleich.
+
+**Warum das erlaubt ist – und wann nicht:** Das Umverteilen ist für eine Observable nur dann harmlos, wenn alle Events einer Zelle für diese Observable (fast) gleich aussehen. Dann ist es egal, welches Event das Gewicht trägt. „Gleich aussehen“ definiert `EVENT_DISTANCE`, und die benutzt nur E_μ und θ_μ. Für alle Myon-Verteilungen ist das Resampling deshalb korrekt.
+
+**Das Problem mit Photonen:** Ein Photon-Event mit E_γ = 200 MeV und ein Event ohne Photon (z. B. sein FKS-Gegen-Event oder ein NLO0-Event) können fast dieselben E_μ und θ_μ haben. Für `EVENT_DISTANCE` sind sie Nachbarn und landen in derselben Zelle. Beim Mitteln wandert Gewicht vom Photon-Event auf die Events ohne Photon:
+- Beispiel: Photon-Event +10, Gegen-Event −8 in einer Zelle. Summe +2, Σ|w| = 18. Danach hat das Photon-Event +10·2/18 = +1.1 und das Event ohne Photon +8·2/18 = +0.9.
+- Für die Myon-Verteilung ist das egal, die Summe +2 sitzt am selben (E_μ, θ_μ). Im Photonspektrum fehlen aber 0.9 von 2, also fast die Hälfte.
+- Das passt zu den Daten: N und C haben fast gleich viele Photon-*Events* (1,791 / 1,790), aber in C sind ihre *Gewichte* kleiner. Im anschließenden Unweighting überleben leichte Events seltener → CU verliert zusätzlich.
+
+**Warum das Photon in `EVENT_DISTANCE` gehört:** Wenn die Distanz auch das Photon kennt (z. B. E_γ oder den Photon-Impuls), sind ein 200-MeV-Photon-Event und ein Event ohne Photon weit voneinander entfernt und kommen nicht mehr in dieselbe Zelle. Dann bleibt das Photon-Gewicht beim Photon. Nur wirklich weiche Photonen (E_γ → 0) lägen dann noch nahe an ihrem Gegen-Event. Dort ist das Zusammenlegen physikalisch richtig, weil sich genau diese weichen Beiträge in der FKS-Subtraktion aufheben sollen und ein Detektor sie nicht sieht.
+
+Status: Hypothese, passt zu N/C/CU. Der Übersampling-Test (Job 4879946) prüft den anderen Teil (zu wenige R-Punkte). Bleibt CU danach deutlich unter 100 %, ist das Resampling die Ursache → Frage an Marco.
 
 ## Verluste beim Parsing vermeiden (03.12.)
 
 - Die positiven CU-Gewichte haben genau 20 verschiedene Werte, **einen pro Iteration** (5.7789–5.8388·10⁻⁵). Das zweite Accept/Reject in `lhe_to_root.cpp` gleicht also nur die statistisch schwankende Normierung der Iterationen aus. Weil jede Iteration dieselbe Verteilung sampelt, kann man alle positiven Events mit Gewicht 1 behalten, ohne die Form zu verzerren (die Normierung kommt aus σ/N) → keine 0.55 % Verlust.
 - TGEANT liest kein Event-Gewicht (`T4ROOTFileEvent.cc`: nur Vertex und Vierervektoren). Negative Events daher am saubersten als eigenes Sample durch TGEANT schicken und in der Analyse abziehen (bei 700 M mit Beamspread ~18,000 Events).
+
+## Begriffe: ξ, ξ_c, xicut, xieik, softcut (03.12.)
+
+Im McMule-Code (`integrands.f95`) gibt es mehrere „ξ“. Sie sind leicht zu verwechseln:
+
+| Name | Was es ist | Wo gesetzt | Bei uns |
+|---|---|---|---|
+| **ξ** (`xiouts(1)`) | Photonenergie-Variable eines Events: ξ = 2E_γ/√s (CMS) | pro Event aus dem Phasenraum | 0 … ξ_max |
+| **ξ_max** | größtmögliches ξ: 1 − (m_μ + M_p)²/s | aus s | ≈ 0.99 |
+| **xinormcut** | Eingabeparameter von uns: ξ_c als Bruchteil von ξ_max. Steht als `X1.00000` im Dateinamen und als „xi“ in `inputstrings` | bei der Integration | 1 (Tests: 0.1) |
+| **ξ_c = `xicut`** | FKS-Grenze im **R-Piece**: unterhalb ξ_c wird das Gegen-Event abgezogen. `xicut = xinormcut · ξ_max` | `initpiece('mp2mpR')` | = xinormcut · ξ_max |
+| **ξ_c = `xieik`** | dieselbe Grenze im **NLO0-Piece**: der dort analytisch zurückaddierte weiche („eikonale“, daher *eik*) Teil gilt für ξ < ξ_c | `initpiece('mp2mpNLO0'/'F')` | = xinormcut · ξ_max |
+| `delcut` / xinormcut2 | zweiter Parameter (`D1.00000` im Dateinamen), nur für NNLO (zwei Photonen) | – | bei NLO ohne Wirkung |
+| **`softcut`** | technischer Schnitt im R-Piece: Punkte mit ξ < softcut werden übersprungen (numerische Stabilität). Das ist **der ausgeschaltete** | Default | **−1 = aus** für `mp2mpR` (andere Prozesse 10⁻¹⁰) |
+
+- **xicut und xieik sind dasselbe ξ_c**, nur in zwei verschiedenen Pieces. Sie müssen gleich sein, sonst stimmt NLO0 + R nicht. Das physikalische Ergebnis NLO0 + R hängt nicht von ξ_c ab (ξ_c-Test: 0.9 σ), die Aufteilung zwischen den Pieces schon.
+- **`softcut` ist kein ξ_c**, sondern ein harter Abschneider, und der ist bei uns aus. Es gibt also keinen Soft-Photon-Cut (bestätigt von Marco).
+- Der **Photon-Energie-Cut im Userfile** (E_γ(lab) > ε, nur im Photon-Cut-Scan) ist wieder etwas anderes: ein Messschnitt in `pass_cut`, der nur auf die R-Events wirkt.
+
+## Was im Beamspread-USEREVENT pro Event neu gesetzt wird (03.12.)
+
+Mit Beamspread hat jedes Event eine andere Strahlenergie, also ein anderes s. Alles, was von s abhängt, muss pro Event neu berechnet werden (`userfile_beamspread.f95`, Zeilen 195–199):
+- **`initflavour("mu-p", s)`:** setzt s (`scms`) und damit die Kinematik für den Phasenraumgenerator.
+- **Flussfaktor `fluxfac = 1 / (2 √λ(s, m_μ², M_p²))`:** Normierung des Wirkungsquerschnitts, σ = Flussfaktor × ∫|M|² dΦ. Er ist 1/(4 · Relativimpuls · Energie) der einlaufenden Teilchen und hängt von s ab. λ(a,b,c) = a² + b² + c² − 2ab − 2ac − 2bc ist die Källén-Funktion.
+- **ξ-Grenzen `xicut` und `xieik`:** ξ_c = xinormcut · (1 − (m_μ + M_p)²/s) hängt über ξ_max von s ab. Ohne Neuberechnung würden R (xicut) und NLO0 (xieik) mit der FKS-Grenze für 100 GeV rechnen, obwohl das Event z. B. 96 GeV hat. Subtraktion und Zurückaddieren würden dann nicht mehr zusammenpassen.
+
+## Übersampeln – ganz einfach erklärt (03.12.)
+
+**Bild: Umfrage in einer Stadt.** 1 Million Einwohner, davon nur 20 Rothaarige (= Photon-Events). Man will etwas über die Rothaarigen lernen (z. B. ihre Größe = das Photonspektrum).
+- **Bisher:** McMule fragt 100,000 zufällige Leute → im Schnitt nur 2 Rothaarige → über Rothaarige weiß man fast nichts. So geht es dem Photonspektrum: R bekommt nur 2·10⁻⁵ aller Punkte, unter 10 MeV gar keine.
+- **Übersampeln:** Man fragt gezielt 50× mehr Rothaarige (100 statt 2). Damit die Stadtstatistik stimmt, zählt jeder Rothaarige nur 1/50 (= Gewicht). Der Anteil an der Stadt bleibt richtig (100 × 1/50 = 2), aber über Rothaarige weiß man 50× mehr.
+- **Unweighting (U) danach:** Am Ende soll jede Person gleich zählen (Gewicht 1). Von den 50 „leichten“ Rothaarigen darf man nur jeden 50. behalten → im fertigen Sample ist der Photonanteil wieder genau wie in der Natur. Die übrig gebliebenen Photonen wurden aber aus 50× mehr Kandidaten ausgewählt.
+- **Warum nicht einfach mehr nenter?** Mehr nenter = die ganze Stadt öfter befragen → 50× mehr Rothaarige, aber auch 50× mehr von allen anderen = 50× Rechenzeit. Übersampeln befragt nur die Rothaarigen öfter.
+
+**Wo passiert das „1/50“?** Direkt beim Erzeugen jedes Events in VEGAS: Jedes Event bekommt das Gewicht f(x) · Jacobi-Faktor / prob_piece (`PREPARE_VEGAS`: `xjac = 1/prob`). Gleichzeitig bekommt das Piece `ncall · prob` Punkte. Wird prob_R × 50 gesetzt, gibt es 50× mehr R-Punkte, und jeder hat automatisch 1/50 Gewicht. Das passiert schon im gewichteten Output (N), vor C und U.
+
+**nenter, itmx und die Stellschraube:**
+- In der **Integration** gibt man die Statistik pro Piece einzeln an (`--stat R,10000,25,40000,50`).
+- In der **Eventgenerierung** gibt man nenter und itmx nur **einmal für alle Pieces zusammen** an (`submit_nlo_jobs.sh NCU 5000 20 …`). Pro Iteration gibt es `ncall = 1000·nenter` Punkte, verteilt nach prob_i = |σ_i| / Σ|σ|. Die prob-Werte nimmt McMule automatisch aus den Integrationsergebnissen (`.mcmule`-Dateien), man kann sie nicht einstellen. itmx = Anzahl der Iterationen, gleich für alle.
+- **Die Übersampling-Stellschraube** gibt es in McMule nicht. Im Test ist es die Umgebungsvariable `MCMULE_OVERSAMPLE_R=50` für das eigene Programm `Code/mcmule_oversample/mcmule_oversample` (Faktor auf prob_R, danach normiert).
+
+**Welcher Output, und wie unterscheidet man „echt“ von „übersampelt“?**
+- **N (gewichtet):** viele Photon-Events, jedes leicht. Histogramm **mit Gewichten** gefüllt → physikalische (echte) Verteilung, mit kleinen Fehlern. **Nur Events gezählt** (ohne Gewicht) → übersampelte, unphysikalische Verteilung (50× zu viele Photonen). Ein gemeinsames Sample mit vielen Photonen *und* richtigen Verhältnissen geht also, aber nur gewichtet.
+- **CU (ungewichtet, Gewichte ±1):** Zählen = physikalisch. Photonanteil = Natur, also wenige Photonen. Das ist die Form, die TGEANT braucht (TGEANT liest kein Gewicht).
