@@ -376,3 +376,18 @@ Vorschlag: einen Photon-Term dazu, mit dem Photon-Impuls im Labor (Events ohne P
 - **Abhilfe:**
   - mehr R-Punkte (Übersampeln, Test läuft), oder
   - ξ_c kleiner: Oberhalb von ξ_c wird das unsubtrahierte f(ξ)/ξ gesampelt, also gleich viele Punkte pro Dekade und moderate Gewichte. Mit xinormcut = 0.001 betrifft das alle Photonen über ~100 MeV (ξ ≈ E_γ(lab)/100 GeV in Vorwärtsrichtung).
+
+## Gezählt oder gewichtet? – Beispiel aus dem Übersampling-Minitest (03.12.)
+
+Minitest (R × 50, 1.7·10⁵ Events, 172 Photon-Events, Photonenergie ins Labor geboostet):
+
+| E_γ(lab) | gezählt (Anteil der Photon-Events) | gewichtet (Anteil) | σ pro Dekade [µb] (gewichtet) | Integration |
+|---|---|---|---|---|
+| 10–100 MeV | 0 | 0 | 0 | 0.69 |
+| 0.1–1 GeV | 7 (4 %) | 26 % | 0.60 | 0.69 |
+| 1–10 GeV | 57 (33 %) | 31 % | 0.74 | Höcker |
+| 10–100 GeV | 108 (63 %) | 43 % | 1.01 | Höcker |
+
+- **Gewichtet = physikalisch, auch in den absoluten Zahlen** (σ pro Bin, Zählrate = σ × Luminosität). Schon mit 7 Events stimmt 0.1–1 GeV grob mit der Integration überein.
+- **Gezählt = nur die Sampling-Dichte von VEGAS:** Die Form ist ganz anders (0.1–1 GeV: 4 % statt 26 %). Die Verteilung ändert sich also stark, wenn man die Gewichte berücksichtigt. Physikalisch ist nur die gewichtete.
+- **Übersampeln skaliert die Zahl der R-Punkte überall gleich**, ändert aber nicht, *wo* VEGAS sampelt. Pro Dekade nach unten kommen weiterhin ~10× weniger Punkte, im Minitest gab es kein Photon unter 100 MeV. Ein kleineres ξ_c ändert dagegen die Sampling-Form (oberhalb ξ_c gleich viele Punkte pro Dekade).
