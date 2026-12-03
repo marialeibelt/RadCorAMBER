@@ -16,7 +16,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SUBMIT="$SCRIPT_DIR/submit_nlo_sge.sh"
 REPO="/nfs/freenas/tuph/e18/project/prm/mleibelt/AMBER_Repo/AMBER_RadCor"
-CONFIG="$REPO/inputs/input_evtgen_mcmule.conf"
+CONFIG="${EVTGEN_CONFIG:-$REPO/inputs/input_evtgen_mcmule.conf}"  # override for tests via EVTGEN_CONFIG
 SEED_REGISTRY="${SEED_REGISTRY:-$REPO/inputs/used_seeds_evtgen.txt}"
 [[ -f "$SUBMIT" ]] || { echo "Missing $SUBMIT" >&2; exit 1; }
 [[ -f "$SEED_REGISTRY" ]] || { echo "Missing $SEED_REGISTRY" >&2; exit 1; }

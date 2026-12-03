@@ -12,9 +12,9 @@
 set -euo pipefail
 
 REPO="/nfs/freenas/tuph/e18/project/prm/mleibelt/AMBER_Repo/AMBER_RadCor"
-CONFIG="$REPO/inputs/input_evtgen_mcmule.conf"
+CONFIG="${EVTGEN_CONFIG:-$REPO/inputs/input_evtgen_mcmule.conf}"  # override for tests via EVTGEN_CONFIG
 JOB_SCRIPT="$REPO/commands/mcmule_eventgen/run_nlo_sge.job"
-GENERATOR="/nfs/freenas/tuph/e18/project/prm/mleibelt/AMBER_Repo/mcmule-event-generator/build/src/mcmule"
+GENERATOR="${MCMULE_GENERATOR:-/nfs/freenas/tuph/e18/project/prm/mleibelt/AMBER_Repo/mcmule-event-generator/build/src/mcmule}"  # test override, e.g. Code/mcmule_oversample/mcmule_oversample
 SEED_REGISTRY="${SEED_REGISTRY:-$REPO/inputs/used_seeds_evtgen.txt}"
 
 [[ -r "$CONFIG" ]] || { echo "ERROR: Missing $CONFIG" >&2; exit 1; }

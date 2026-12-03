@@ -52,3 +52,6 @@
 75466	CU	2026-11-30T21:48:32+01:00	/nfs/momos/user/mleibelt/evtgen_24_11_NLO0corrected/evtgen_CU_1x5000_seed75466/part_1
 75467	CU	2026-12-02T08:18:32+01:00	/nfs/momos/user/mleibelt/evtgen_30_11_beamspread_NLO0R/evtgen_CU_2x5000_seed75467/part_1
 75468	CU	2026-12-02T08:18:32+01:00	/nfs/momos/user/mleibelt/evtgen_30_11_beamspread_NLO0R/evtgen_CU_2x5000_seed75467/part_2
+75469	N-oversample-test	2026-12-03T10:24:24+01:00	/nfs/mnemosyne/user/ge93juy/private/.claude/jobs/792c7ed0/tmp/oversample_test (Scratch-Minitest mcmule_oversample, nenter 100, itmx 2)
+75470	CU	2026-12-03T10:28:30+01:00	/nfs/momos/user/mleibelt/evtgen_24_11_NLO0corrected/evtgen_NCU_oversampleR50_1x5000_seed75470/part_1
+1075470	N	2026-12-03T10:28:30+01:00	/nfs/momos/user/mleibelt/evtgen_24_11_NLO0corrected/evtgen_NCU_oversampleR50_1x5000_seed75470/part_1
