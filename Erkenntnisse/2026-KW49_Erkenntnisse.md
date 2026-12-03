@@ -219,7 +219,12 @@ Plot: `/nfs/momos/user/mleibelt/McMule_Results/Figures/01_12_photon_N_C_CU/01_12
 
 `lhe_to_root.cpp` verwirft im CU-Modus Events an zwei Stellen:
 1. **Negative Events** (Gewicht < 0): komplett verworfen (siehe „Negative Events nach CU“).
-2. **Zweites Accept/Reject-Unweighting:** Die CU-Gewichte sind nicht exakt gleich. Der Generator skaliert jede der 20 Iterationen mit nevact/ncall um, deshalb liegen die Gewichte im Beamspread-Sample zwischen 5.78·10⁻⁵ und 5.84·10⁻⁵. Der Konverter behält jedes Event nur mit Wahrscheinlichkeit w/w_max. Statistisch ist das korrekt (unverzerrt), kostet aber Events.
+2. **Zweites Accept/Reject-Unweighting** – Schritt für Schritt:
+   - CU liefert Events mit „Gewicht 1“, aber nur *innerhalb einer Iteration* exakt gleich. Der Generator rechnet in 20 Iterationen. Jede Iteration normiert ihre Events für sich: Gewicht = (Schätzung von σ aus dieser Iteration) / (Zahl der Events dieser Iteration). Diese Schätzung schwankt statistisch von Iteration zu Iteration.
+   - Deshalb hat das LHE genau **20 verschiedene Gewichte**, z. B. im Beamspread-Sample 5.7789·10⁻⁵ … 5.8388·10⁻⁵ (Spanne 1 %).
+   - `lhe_to_root.cpp` will exakt Gewicht 1 und würfelt deshalb nochmal: Jedes Event wird mit Wahrscheinlichkeit w/w_max behalten. Die Iteration mit dem größten Gewicht behält alles, eine Iteration mit 1 % kleinerem Gewicht verliert zufällig 1 % ihrer Events. Im Mittel sind das 0.55 % (mit Beamspread) bzw. 0.07 % (ohne).
+   - **Bild:** 20 Messreihen mit leicht unterschiedlicher Kalibrierkonstante (0.99 … 1.00). Statt in den Reihen mit 0.99 zufällig 1 % der Messpunkte wegzuwerfen, kann man alle behalten, denn der Unterschied ist nur Rauschen der Normierung.
+   - Das Wegwerfen verzerrt nichts (rein zufällig), kostet aber Statistik. Alle Iterationen sampeln dieselbe Physik. Behält man alle positiven Events mit Gewicht 1, bleibt die Form der Verteilungen richtig, und die Normierung kommt ohnehin aus σ_gesamt / N_Events.
 
 | Sample | LHE-Events | negativ | Accept/Reject | ROOT-Events | verworfen gesamt |
 |---|---|---|---|---|---|
@@ -311,3 +316,49 @@ Mit Beamspread hat jedes Event eine andere Strahlenergie, also ein anderes s. Al
 **Welcher Output, und wie unterscheidet man „echt“ von „übersampelt“?**
 - **N (gewichtet):** viele Photon-Events, jedes leicht. Histogramm **mit Gewichten** gefüllt → physikalische (echte) Verteilung, mit kleinen Fehlern. **Nur Events gezählt** (ohne Gewicht) → übersampelte, unphysikalische Verteilung (50× zu viele Photonen). Ein gemeinsames Sample mit vielen Photonen *und* richtigen Verhältnissen geht also, aber nur gewichtet.
 - **CU (ungewichtet, Gewichte ±1):** Zählen = physikalisch. Photonanteil = Natur, also wenige Photonen. Das ist die Form, die TGEANT braucht (TGEANT liest kein Gewicht).
+
+## ξ_c = 1 oder 0.1 (oder kleiner)? – einfach erklärt (03.12.)
+
+**Was ξ_c tut:** Das R-Piece hat bei weichen Photonen (ξ → 0) eine Divergenz ~1/ξ. FKS zieht deshalb für alle Photonen mit **ξ < ξ_c** ein Gegen-Event ab (das Photon „weich gemacht“, ohne Photon, negatives Gewicht). Genau diesen abgezogenen Teil addiert NLO0 analytisch integriert wieder dazu (für 0 < ξ < ξ_c, `xieik`). Photonen mit **ξ > ξ_c** sind in R ganz normale Events mit positivem Gewicht und **ohne Gegen-Event**.
+
+**Gleiche Grenze, zwei Rollen:** ξ_c ist in NLO0 und R derselbe Wert. In NLO0 ist es die *obere* Grenze des zurückaddierten weichen Bereichs (0…ξ_c). R deckt den ganzen Bereich 0…ξ_max ab, zieht aber nur *unterhalb* von ξ_c das Gegen-Event ab. Darüber ist R reine reelle Abstrahlung. Kurz: Unterhalb von ξ_c teilen sich NLO0 und R die Arbeit (abziehen + zurückaddieren), oberhalb macht R alles allein.
+
+**Übersetzung ins Labor:** Für Photonen in Vorwärtsrichtung (das sind fast alle) gilt bei 100 GeV: **ξ ≈ E_γ(lab) / 100 GeV** (√s = 13.73 GeV, Boost γ = 7.35). Damit:
+
+| xinormcut | Photonen mit Gegen-Event (abgezogen) | Photonen ohne Gegen-Event |
+|---|---|---|
+| 1 (jetzt) | alle bis ~100 GeV | keine |
+| 0.1 | unter ~10 GeV | über ~10 GeV |
+| 0.01 | unter ~1 GeV | über ~1 GeV |
+| 0.001 | unter ~100 MeV | **über ~100 MeV** |
+
+**Bild:** ξ_c ist eine Linie im Photonspektrum. Unterhalb der Linie wird jedes Photon-Event mit einem negativen Zwilling ohne Photon „verrechnet“. Oberhalb steht das Photon für sich allein. Das Endergebnis ist gleich, egal wo die Linie liegt (ξ_c-Test 0.1 vs. 1: 0.9 σ). Wo die Linie liegt, entscheidet aber, wie viele Photonen einen negativen Zwilling haben.
+
+**Bedeutung fürs Photonproblem:** Bei ξ_c = 1 und auch bei 0.1 haben unsere 200-MeV-Photonen (ξ ≈ 0.002) einen negativen Zwilling. Genau diese Paare werden im Cell Resampling vermischt, und das Photon verliert Gewicht. Bei **xinormcut = 0.001** lägen Photonen über ~100 MeV oberhalb der Linie: kein Zwilling, positives Gewicht, nichts zu vermischen. Außerdem wird σ_R netto größer → R bekommt in der Generierung automatisch mehr Punkte.
+- **Vorschlag (Claude):** xinormcut = 0.001 testen, eventuell zusätzlich 0.01. Das braucht keine Codeänderung, nur eine neue Integration NLO0 + R.
+- **Zu prüfen:** NLO0 + R gleich wie bei ξ_c = 1 (wie beim 0.1-Test), χ² der Integration ok. Danach Eventgenerierung: Kommen die Photonen über 100 MeV vollständig an?
+- **Risiko:** Bei kleinem ξ_c werden die einzelnen Beiträge größer (NLO0 bekommt einen größeren log ξ_c-Term, R wird größer) → mögliche numerische Probleme. Bei uns ist R aber winzig gegen NLO0 (0.69 µb pro Dekade gegen 26 mb), daher vermutlich unkritisch.
+
+## Vorschlag: Photon in `EVENT_DISTANCE` (03.12.)
+
+`EVENT_DISTANCE` steht **im Userfile** (z. B. `userfile_beamspread.f95`, Zeile ~203), nicht in McMule. Eine Änderung ist also eine Userfile-Änderung, kein Neubau von McMule. Jetzt:
+
+  d = √[ (ΔE_μ / 5 MeV)² + (Δθ_μ / 15 µrad)² ],   Zelle erlaubt bis d < dmax = 1
+
+Vorschlag: einen Photon-Term dazu, mit dem Photon-Impuls im Labor (Events ohne Photon haben Photon-Vektor 0):
+
+  d = √[ (ΔE_μ / 5 MeV)² + (Δθ_μ / 15 µrad)² + (|Δk⃗_γ| / k_thr)² ]
+
+- k_thr legt fest, ab welcher Photonenergie Events mit und ohne Photon nicht mehr gemischt werden. Vorschlag **k_thr ≈ 10 MeV**: Ein 200-MeV-Photon-Event ist dann d ≈ 20 von jedem Event ohne Photon entfernt → nie in derselben Zelle. Ein 1-MeV-Photon (unmessbar) darf noch mit seinem Gegen-Event verrechnet werden. Über |Δk⃗| zählt auch die Richtung (wichtig für die ECAL2-Position).
+- **Mit Beamspread** zusätzlich die Strahlenergie: (ΔE_beam / 5 MeV)² oder besser den Energieverlust (Δ(E_beam − E_μ) / 5 MeV)² statt ΔE_μ (Frage an Marco).
+- **Preis:** Zellen finden schwerer Nachbarn → mehr Zellen „zu groß“ → mehr negative Events bleiben übrig. Das Gegen-Event (−) findet aber weiter genug Nachbarn ohne Photon (NLO0-Events, sehr viele), daher vermutlich verkraftbar. Testen: Anteil negativer Events + Photonspektrum in CU.
+
+## Was bringt Übersampeln wirklich? (03.12.)
+
+- **Gewichtete Verteilung = physikalisch:** Ein mit Gewichten gefülltes Histogramm *ist* dσ/dx, genauso wie die Histogramme aus der Integration. Unphysikalisch ist nur das bloße Zählen von Events. Man kann daraus also Physik ablesen (Photonspektrum, ECAL2-Trefferbild, E_γ gegen θ_μ, …), mit viel kleineren Fehlern, für beliebige Observablen nach dem Erzeugen.
+- **Was es nicht kann:** TGEANT liest kein Gewicht. Für die Detektorsimulation braucht man ungewichtete Events (CU), und dort ist der Photonanteil immer der natürliche.
+- **Nutzen für die Arbeit:**
+  1. **Diagnose:** Der Test zeigt, ob der Photonverlust in CU an zu wenigen R-Punkten liegt (dann hilft Übersampeln auch in CU) oder am Cell Resampling (dann `EVENT_DISTANCE` / kleines ξ_c).
+  2. Falls CU damit näher an 100 % kommt: realistisches CU-Sample für TGEANT ohne zusätzliche Rechenzeit.
+  3. Gewichtete Photonstudien auf Generator-Ebene mit hoher Statistik.
+- **Ehrlich:** Wenn das Ziel nur ein realistisches CU-Sample ist, ist ein kleines ξ_c (keine Codeänderung) vermutlich der direktere Weg. Übersampeln ist dann vor allem ein Diagnose-Werkzeug.
