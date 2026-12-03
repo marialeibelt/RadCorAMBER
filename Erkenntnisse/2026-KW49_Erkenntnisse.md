@@ -161,3 +161,13 @@ Plot: `/nfs/momos/user/mleibelt/McMule_Results/Figures/01_12_photon_N_C_CU/01_12
 - **TGEANT mit Pile-up für das 18.3-M-Sample** (ohne Beamspread): 18,299 + 10 Test-Batches, alle fehlerfrei, im Mittel 19.7 min CPU pro Batch, 2.4 TB (`/nfs/momos/user/mleibelt/TGEANT_runs/output/NLO_CU_24_11_18M_pileup`). Laufzeit 17:02–05:52 mit bis zu 500 Jobs gleichzeitig.
 - **Eventgenerierung mit Beamspread** (2 CU-Jobs, nenter 5000): 2,804,116 Events, 161 mit Photon (0.0057 %, wie ohne Beamspread). Strahlenergie im Labor Mittel 99.71 GeV, rms 3.80 GeV (3.82 %) → der Beamspread kommt korrekt in den Events an; der Boost pro Event in `lhe_to_root.cpp` funktioniert (elastisch Q²_μ = Q²_p bis 6·10⁻¹⁴). Der Mittelwert liegt leicht unter 100 GeV, weil die Verteilung mit dem Wirkungsquerschnitt gewichtet ist.
 
+
+## Meeting 02.12. – Antworten und Photon-Cut-Scan (03.12.)
+
+- **Marco:** In McMule gibt es keinen Soft-Photon-Cut (`softcut` = −1 für `mp2mpR` ist gewollt). Slicing (eigener R-Lauf mit Photon-Cut + Rest) ist nicht der Weg.
+- **Piece A = Vakuumpolarisation** (Maria).
+- **Beamspread ist Teil der Produktion**, kein Nebenkapitel: die 700 M Events werden mit Beamspread simuliert.
+- **Photonproblem (Maria):** Am ξ_c liegt es nicht (ξ_c-Test 0.9 σ). Nach der Integration ist das Spektrum korrekt mit Plateau. Das R-Piece ohne Photon-Energie-Cut hängt aber vom ξ-Cut ab (ein anderes ξ als ξ_c).
+- **Photon-Cut-Scan** gestartet: R-only-Integrationen mit E_γ(lab) > 10⁻⁴, 10⁻³, 10⁻², 10⁻¹, 10 MeV (dazu der vorhandene 1-MeV-Lauf). Ziel: Zuwachs von σ_R pro Dekade im Cut. Bei einem 1/k-Spektrum mit 0.69 µb pro Dekade wächst σ_R logarithmisch: erwartet ≈ 3.3 / 4.02 / 4.7 / 5.4 / 6.1 / 6.8 µb für 10 / 1 / 10⁻¹ / 10⁻² / 10⁻³ / 10⁻⁴ MeV.
+- **Ein Photon oder mehrere?** McMule bei NLO: R hat immer genau ein reelles Photon, mehrere erst ab NNLO (RR). Physikalisch ist die Photonzahl poissonverteilt. Pro Dekade E_γ liegt die Wahrscheinlichkeit für ein Photon hier bei 0.69 µb / 26.2 mb ≈ 3·10⁻⁵ pro Event; zwei Photonen sind nochmals um einen Faktor dieser Größenordnung seltener, also vernachlässigbar. Die 1-Photon-Näherung bricht erst zusammen, wenn (Anzahl Dekaden × 3·10⁻⁵) ~ 1 wird (dann Exponentiation/YFS-Resummation), d. h. für realistische Cuts nie.
+- Crash-Logs der nenter-2000-Läufe gesichert in `/nfs/momos/user/mleibelt/McMule_Results/Logs/30_11_nenter2000_crash/` (Testordner gelöscht).
