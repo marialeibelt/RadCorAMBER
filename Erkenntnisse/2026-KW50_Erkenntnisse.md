@@ -28,3 +28,37 @@ NLO0 + R, gleiche Statistik und Kinematik (0.0316–4 mrad, ohne Beamspread), χ
 - R wächst pro Dekade in ξ_c um 0.69 µb (1 → 0.1: +0.69; 0.1 → 0.001: +1.385 = 2 × 0.69), NLO0 sinkt um genau so viel. Das ist dieselbe Zahl wie die Photonrate pro Dekade: Was unterhalb ξ_c nicht mehr als Photon-Event in R steckt, steckt integriert in NLO0.
 - R netto ist bei ξ_c = 0.001 ~4.7× größer als bei ξ_c = 1 → in der Eventgenerierung bekommt R automatisch ~4.7× mehr Punkte (Anteil ~1·10⁻⁴ statt 2·10⁻⁵).
 - Ordner: `/nfs/momos/user/mleibelt/evtgen_03_12_xi0001_NLO0R` (Seeds NLO0 51544, R 88867).
+
+## Warum erwartet man ein 1/k-Spektrum (flach in log E_γ)? (07.12.)
+
+**Kurz:** Ein weiches Photon „sieht“ vom Streuprozess nur, dass sich der Impuls des geladenen Teilchens plötzlich ändert. Dafür ist die abgestrahlte *Energie* pro Frequenzintervall bei kleinen Frequenzen konstant. Die *Zahl* der Photonen ist Energie / (Energie pro Photon) und geht deshalb wie 1/k.
+
+**Klassisch (Bremsstrahlung):** Die Ladung ändert ihre Geschwindigkeit fast schlagartig (die Streuung dauert viel kürzer als 1/ω für weiche Photonen). Die Fourier-Transformierte eines Sprungs ist ~1/ω, also ist das Strahlungsfeld ~1/ω, und die abgestrahlte Energie pro Frequenz dI/dω ~ ω² · |Feld|² = konstant. Photonzahl: dN/dω = (1/ħω) · dI/dω ∝ 1/ω.
+
+**Quantenfeldtheoretisch (Eikonal-/Soft-Näherung):** Für k → 0 faktorisiert das Matrixelement mit Photon:
+  |M(… + γ)|² ≈ e² · S(k) · |M_Born|²,  S(k) = − Σ_ij η_i η_j (p_i·p_j) / ((p_i·k)(p_j·k))
+- Jedes (p·k) ist proportional zu E_γ → S(k) ∝ 1/E_γ².
+- Der Phasenraum des Photons ist d³k / (2E_γ) ∝ E_γ dE_γ dΩ.
+- Zusammen: dσ ∝ (1/E_γ²) · E_γ dE_γ = **dE_γ / E_γ = d(ln E_γ)** → gleich viel Wirkungsquerschnitt pro Dekade.
+
+**Folgen:**
+- Integriert man bis E_γ → 0, divergiert σ_R logarithmisch (IR-Divergenz). Bei NLO hebt sich das gegen die virtuelle Korrektur weg (FKS: Gegen-Event in R, zurückaddierter Teil in NLO0). Physikalisch würde die Photonzahl bei extrem kleinen Energien resummiert (Exponentiation). Bei uns sind die Raten aber winzig.
+- **Warum so klein (2.6·10⁻⁵ pro Dekade)?** Der Vorfaktor ∫S dΩ hängt davon ab, wie stark sich die Ladung umlenkt. Bei Q² ≪ m_μ² (unser Bereich: Median Q² ≈ 2·10⁻⁵ GeV², m_μ² = 0.011 GeV²) ändert das Myon seine Richtung kaum → fast keine Abstrahlung. Für Q² → 0 verschwindet sie ganz. Das Proton ist schwer und strahlt noch weniger.
+- Das 1/k-Gesetz gilt nur für **weiche** Photonen. Bei harten Photonen (GeV-Bereich bis zur kinematischen Grenze ~100 GeV) bricht die Eikonal-Näherung zusammen → Höcker bei ~3–30 GeV (ISR) und Abfall am Rand.
+- **Bestätigt** im Photon-Cut-Scan: 0.69 µb pro Dekade von 0.1 keV bis ~300 MeV, und im log-E_γ-Spektrum der Integration (Plateau).
+
+## ξ_c-Vergleich: Verteilungen (07.12.)
+
+Skript `Code/plot_xic_comparison.py`, Plots `McMule_Results/Figures/07_12_xic_comparison/` (pro Observable: NLO0 + R für ξ_c = 1 / 0.1 / 0.001, Verhältnis zu ξ_c = 1, und die Pieces einzeln), Werte `McMule_Results/Vals/07_12_xic_comparison/07_12_xic_comparison.txt`.
+
+| Observable | χ²/ndf ξ_c = 0.1 vs 1 | χ²/ndf ξ_c = 0.001 vs 1 | ndf |
+|---|---|---|---|
+| θ_μ (th3) | 0.91 | 0.98 | 500 |
+| Q² | 0.94 | 0.98 | 500 |
+| E_μ | 1.00 | 1.01 | 496 |
+| E_γ | 1.02 | 1.00 | 495 |
+| θ_γ (th5) | 1.02 | 1.21 | 251 |
+| φ_γ (phi5) | 1.03 | 1.24 | 500 |
+
+- Alle Myon-Verteilungen und E_γ: NLO0 + R gleich, unabhängig von ξ_c. Die Pieces verschieben sich stark (z. B. bei kleinem θ_μ: R(0.001) ≈ 4× R(1), NLO0 entsprechend kleiner), die Summe nicht.
+- θ_γ und φ_γ bei 0.001 leicht erhöht (1.2, statistisch ~2–4 σ über 1). Vermutlich unterschätzte Fehler im ξ_c = 1-Lauf: Dort tragen Photon-Events mit kleinem ξ seltene, sehr große Gewichte (siehe KW49 „Warum VEGAS weiche Photonen kaum sampelt“). Keine Auswirkung auf σ oder Myon-Observablen.

@@ -38,7 +38,7 @@ SEED="${4:-}"
 [[ "$NENTER" =~ ^[1-9][0-9]*$ && "$ITMX" =~ ^[1-9][0-9]*$ && "$SEED" =~ ^[1-9][0-9]*$ ]] || {
     echo "ERROR: nenter, itmx and seed must be positive integers" >&2; exit 1;
 }
-[[ "$xi" == "01" || "$xi" == "10" ]] || { echo "ERROR: Unsupported xi='$xi'" >&2; exit 1; }
+[[ "$xi" =~ ^[0-9]+$ ]] || { echo "ERROR: Unsupported xi label '$xi' (digits only, e.g. 10, 01, 0001)" >&2; exit 1; }
 
 # Stages and their seeds. In NCU mode the N seed is offset to stay unique.
 RUN_N=0; RUN_CU=0; RUN_C=0
@@ -70,13 +70,11 @@ SRC_DIR="$basefolder/$anafolder"
 RUN_DIR="$basefolder/$ANA_FOLDER"
 
 [[ -f "$SRC_DIR/user.so" ]] || { echo "ERROR: Missing source user.so: $SRC_DIR/user.so" >&2; exit 1; }
-if [[ "$xi" == "10" ]]; then
-    INPUT_NLO0="$mcmuleNLO0_xi10"
-    INPUT_R="$mcmuleR_xi10"
-else
-    INPUT_NLO0="$mcmuleNLO0_xi01"
-    INPUT_R="$mcmuleR_xi01"
-fi
+# Integration files from the config: mcmuleNLO0_xi<label>, mcmuleR_xi<label> (e.g. xi="10" -> mcmuleNLO0_xi10)
+nlo0_var="mcmuleNLO0_xi${xi}"; r_var="mcmuleR_xi${xi}"
+INPUT_NLO0="${!nlo0_var:-}"
+INPUT_R="${!r_var:-}"
+[[ -n "$INPUT_NLO0" && -n "$INPUT_R" ]] || { echo "ERROR: Config needs $nlo0_var and $r_var for xi='$xi'" >&2; exit 1; }
 
 for f in "$INPUT_NLO0" "$INPUT_R"; do
     [[ -f "$SRC_DIR/input/$f" ]] || { echo "ERROR: Missing integration: $SRC_DIR/input/$f" >&2; exit 1; }
