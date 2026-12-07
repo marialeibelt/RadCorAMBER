@@ -180,3 +180,8 @@ Mittlerer relativer Bin-Fehler im log-E_γ-Histogramm des R-Pieces, pro Dekade E
 ## Kurtosis der Strahlenergie (07.12.)
 
 Die Kurtosis beschreibt die Form einer Verteilung über die Breite hinaus. Exzess-Kurtosis 0 = Gauß; negativ = oben flacher und kürzere Ausläufer (eher kastenförmig); positiv = spitzer mit langen Ausläufern. Die Strahlenergie aus der 100-GeV-Strahldatei hat −0.41: etwas flacher als Gauß und durch die Strahloptik hart bei ~88–112 GeV begrenzt (die Magnete lassen nur diesen Impulsbereich durch). Der Gauß mit σ/E₀ = 3.8 % hat dieselbe Breite, aber zu lange Ausläufer. Alternative: E_beam direkt aus der Strahldatei ziehen.
+
+**Plot dazu:** `McMule_Results/Figures/07_12_xic_photon_noise/07_12_xic_photon_noise.png` (Skript `Code/plot_xic_photon_noise.py`). Er zeigt dσ/dlog10 E_γ und den relativen Bin-Fehler für R mit ξ_c = 1 und ξ_c = 0.001 sowie den glatten Lauf mit E_γ > 0.1 keV als Referenz (der ξ_c = 0.1-Lauf hat kein log-Histogramm).
+- Oberhalb von ~100 MeV (≈ ξ_c · 100 GeV für ξ_c = 0.001) ist ξ_c = 0.001 so glatt wie die Referenz (Bin-Fehler 0.2–0.5 %); bei ξ_c = 1 sind es dort 1–5 %.
+- Unterhalb von ξ_c steigt der Fehler bei beiden pro Dekade nach unten etwa um einen Faktor 3 (Sampling-Dichte ∝ ξ, siehe KW49). Bei ξ_c = 0.001 setzt das später ein, deshalb ist es bei gleicher Energie überall rauschärmer (teils auch wegen der 2× Statistik).
+- Der Übergang ist nicht scharf bei 100 MeV, weil ξ im Schwerpunktsystem definiert ist: Photonen unter größerem Winkel haben bei gleichem ξ eine kleinere Laborenergie.
