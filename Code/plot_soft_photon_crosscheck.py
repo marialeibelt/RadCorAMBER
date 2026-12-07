@@ -63,7 +63,7 @@ def main():
         (xn, r"NLO0($\xi_c$) − NLO0($\xi_c$ = 1)   [x = −log$_{10}\xi_c$]", COLORS["F"], "^", "--"),
         (xs, r"(NLO0 + R)($\xi_c$) − (NLO0 + R)($\xi_c$ = 1)", COLORS["LO"], "D", ":"),
     ]
-    fig, ax = plt.subplots(figsize=(12, 7.5))
+    fig, ax = plt.subplots(figsize=(13, 8.5))
     xx = np.linspace(-0.3, 5.3, 50)
     lines = []
     for d, label, color, marker, ls in series:
@@ -76,9 +76,18 @@ def main():
                 label=f"{label}\n   slope {p[0]:+.4f} ± {pe[0]:.4f} µb per decade")
         lines.append(f"{label}: slope {p[0]:+.5f} +- {pe[0]:.5f} ub/decade")
     ax.axhline(0, color=COLORS["REF"], lw=1)
-    ax.set_xlabel("decades below the reference (photon cut ε or $\\xi_c$)")
+    ticks = np.arange(0, 6)
+    eps_lab = ["10 MeV", "1 MeV", "0.1 MeV", "10 keV", "1 keV", "0.1 keV"]
+    xic_lab = ["1", "0.1", "0.01", r"10$^{-3}$", r"10$^{-4}$", r"10$^{-5}$"]
+    xic_e = ["≈100 GeV", "≈10 GeV", "≈1 GeV", "≈100 MeV", "≈10 MeV", "≈1 MeV"]
+    ax.set_xticks(ticks)
+    ax.set_xticklabels([f"{t}\nε = {a}\n" + rf"$\xi_c$ = {b}" + f"\n({c})" for t, a, b, c in zip(ticks, eps_lab, xic_lab, xic_e)],
+                       fontsize=11)
+    ax.set_xlabel("number of decades (factor-10 steps) below the reference — dimensionless\n"
+                  r"photon cut: ε (lab energy);  FKS: $\xi_c$ = 2$E^*_\gamma/\sqrt{s}$ "
+                  r"(in brackets: $E_\gamma^{\mathrm{lab}} \approx \xi \cdot$ 100 GeV for forward photons)", fontsize=13)
     ax.set_ylabel(r"change of the cross section [µb]")
-    ax.set_title("Soft photons: the same 0.69 µb per decade in three places")
+    ax.set_title("Soft photons: three quantities change by the same 0.69 µb per decade")
     ax.legend(fontsize=11, loc="upper left")
     ax.set_xlim(-0.4, 5.4)
     path = OUT / "07_12_soft_photon_crosscheck.png"

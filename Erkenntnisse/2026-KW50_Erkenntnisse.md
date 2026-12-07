@@ -93,3 +93,25 @@ Plot `McMule_Results/Figures/07_12_soft_photon_crosscheck/07_12_soft_photon_cros
 | NLO0 + R (ξ_c) | +0.0007 ± 0.0008 |
 
 Ob man über die Photonenergie im Labor schneidet oder die FKS-Grenze ξ_c verschiebt: Pro Dekade wandern 0.69 µb zwischen „Photon“ und „kein Photon“, und die Summe bleibt konstant. Damit ist die Beschreibung des weichen Photons in der Integration in sich konsistent. Das ist das 1/k-Verhalten (siehe „Warum erwartet man ein 1/k-Spektrum“): Jede Dekade in E_γ (bzw. ξ) trägt denselben Wirkungsquerschnitt.
+
+**Achse im Cross-Check-Plot:** Die x-Achse zählt nur Dekaden (dimensionslos) unter der jeweiligen Referenz: ε = 10 MeV beim Photon-Cut, ξ_c = 1 bei FKS. Gleiches x heißt *nicht* gleiche Energie. ξ = 2E*_γ/√s ist dimensionslos (CMS-Energie). Für Photonen in Vorwärtsrichtung gilt E_γ(lab) ≈ ξ · 100 GeV, also ξ_c = 0.1 ≈ 10 GeV (nicht 0.1 MeV). Die Werte stehen im Plot an den Achsenmarken.
+
+## Eventgenerierung: ξ_c = 0.001 vs. Übersampeln vs. Standard (07.12.)
+
+Je 1 CU-Job (nenter 5000, itmx 20, ohne Beamspread). Photon-Events pro Dekade E_γ(lab), Erwartung aus dem glatten 0.1-keV-R-Lauf (0.693 / 0.692 / 0.720 / 1.094 / 0.821 µb pro Dekade, geteilt durch σ_NLO):
+
+| E_γ(lab) | ξ_c = 1 (alt) | ξ_c = 1, R × 50 | ξ_c = 0.001 (Standard-McMule) |
+|---|---|---|---|
+| 1–10 MeV | 0 % | 26 % | 5 % |
+| 10–100 MeV | 15 % | 70 % | 60 % |
+| 0.1–1 GeV | 29 % | 134 % | 66 % |
+| 1–10 GeV | 79 % | 80 % | 76 % |
+| 10–100 GeV | 68 % | 69 % | 58 % |
+| Events / Photon-Events | 1.27 M / 84 | 1.47 M / 172 | 1.38 M / 118 |
+
+- **ξ_c = 0.001** verbessert 10 MeV–1 GeV deutlich (15–29 % → 60–66 %), aber weniger als R × 50. Resampling betrifft nur noch ~4 negative Events pro Iteration (ξ_c = 1: ~70).
+- **Neu: Auch harte Photonen (1–100 GeV) fehlen in allen drei CU-Samples** (zusammen 1–10 GeV: 135 von ~172 = 78 %, 10–100 GeV: 84 von ~129 = 65 %, also ~3–5 σ zu wenig). Im gewichteten N-Sample stimmen sie dagegen (98 % bzw. 103 %).
+  - Das Unweighting ist laut Code unverzerrt (`UNWEIGHT` in `mctools.f95`: Wahrscheinlichkeit |w|/w_max, w_max = größtes Gewicht der Iteration), und die CU-Gewichte sind innerhalb eines Samples bis auf 0.1 % gleich.
+  - Cell Resampling berührt bei ξ_c = 0.001 nur ~4 Zellen pro Iteration und kann das kaum erklären.
+  - Ursache noch **unklar**. Nächster Diagnose-Schritt: ein CU-Job mit dem Generator-Flag `T` (speichert die Events vor dem Resampling und vor dem Unweighting) → dann sieht man bei *derselben* Sampling-Runde, in welchem Schritt die harten Photonen verschwinden.
+- **Gewichtetes N-Sample mit R × 50** (geparst, 87 M Events, 89,822 Photon-Events): σ pro Dekade 10–100 MeV 0.687 µb (erwartet 0.692), 1–10 GeV 1.076 (1.094), 10–100 GeV 0.849 (0.821) → passt. Bei 0.1–1 GeV 1.051 statt 0.720, aber **ein einziges Event trägt 34 % dieser Dekade** (ohne es: 0.696 µb). Auch mit 50× Übersampeln dominieren im weichen Bereich seltene Riesengewichte. 97.7 % der Photonen treffen ECAL2.
