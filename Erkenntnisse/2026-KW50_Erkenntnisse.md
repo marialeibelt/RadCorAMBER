@@ -129,7 +129,7 @@ Je 1 CU-Job (nenter 5000, itmx 20, ohne Beamspread). Photon-Events pro Dekade E_
   NLO0 + R(E_γ > ε) = σ_NLO + [R(E_γ > ε) − R(ξ_c)] ≈ σ_NLO + 0.69 µb × (Dekaden zwischen ε und ξ_c · 100 GeV).
 - Zahlen: ξ_c = 1, ε = 1 MeV → +4.023 − 0.561 = **+3.46 µb** (= 5 × 0.69). Die Summe hängt dann vom Cut ab → unphysikalisch.
 - Nur wenn ε ≈ ξ_c · 100 GeV gewählt wird (z. B. ξ_c = 0.001, ε ≈ 100 MeV), hebt sich das fast auf. Das ist aber Slicing (Marco: nicht der Weg) und nicht exakt, weil ξ_c im Schwerpunktsystem und ε im Labor schneidet (die Umrechnung hängt vom Photonwinkel ab). Der Restfehler wäre mit einem R-only-Lauf (ξ_c = 0.001, E_γ > 100 MeV) direkt messbar: R_cut − R(ξ_c = 0.001).
-- Empfehlung: kein Photon-Cut. ξ_c = 0.001 bringt denselben Vorteil für Photonen über ~100 MeV ohne Inkonsistenz.
+- Empfehlung (Maria/Claude): **kein Photon-Cut im Hauptsample**, aber ein **eigenes Photon-Sample mit Cut** (nur R, getrennt normiert) für Photon-Studien. ξ_c = 0.001 macht das Spektrum nur oberhalb von ~100 MeV glatt, darunter bleibt es verrauscht (Plot `07_12_xic_photon_noise`).
 
 ## Negative Events: positive behalten, negative als eigenes Sample durch TGEANT und abziehen – ausführlich (07.12.)
 
