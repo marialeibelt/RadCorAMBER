@@ -162,3 +162,21 @@ Je 1 CU-Job (nenter 5000, itmx 20, ohne Beamspread). Photon-Events pro Dekade E_
 - **Warum trotzdem schnell (16 min/Batch):** Die ~417 Myonen erzeugen in der TPC realistische Spuren. Danach stoppt der Absorber alle außer den ~4 im ±1-µs-Fenster. ECAL2 und die anderen schnellen Detektoren sehen nur diese. Also: langes Fenster für die TPC, kurzes für den Rest.
 - **Martins Empfehlung** (Absorber aus, alle Hits speichern, alles über `timeGate`): realistischer, aber alle Myonen im Fenster laufen durch den ganzen Detektor. Mit 104 µs sind das ~417 pro Event (~6 h/Batch). Das geht nur mit kleinem timeGate, und dann fehlt der TPC ihr Fenster.
 - **Entscheidung hängt an der TPC-Frage (Jan):** mit TPC → jetziges Setup behalten; ohne TPC → Martins Variante mit ±1 µs und TPC-Simulation aus.
+
+## Wie glatt ist das Photonspektrum? Photon-Cut vs. kleines ξ_c (07.12.)
+
+Mittlerer relativer Bin-Fehler im log-E_γ-Histogramm des R-Pieces, pro Dekade E_γ(lab):
+
+| | 10–100 keV | 0.1–1 MeV | 1–10 MeV | 10–100 MeV | 0.1–1 GeV | 1–10 GeV |
+|---|---|---|---|---|---|---|
+| R, ξ_c = 1, kein Cut (40 M/It.) | 24 % | 11 % | 11 % | 5.7 % | 1.8 % | 0.9 % |
+| R, ξ_c = 0.001, kein Cut (80 M/It.) | 13 % | 7.6 % | 2.1 % | 0.9 % | 0.4 % | 0.5 % |
+| R mit Cut 0.1 keV (40 M/It.) | 0.6 % | 0.6 % | 0.5 % | 0.4 % | 0.6 % | 1.0 % |
+
+- Mit Photon-Cut ist das Spektrum überall glatt: keine Gegen-Events, VEGAS sampelt das echte 1/k-Spektrum.
+- Ein kleines ξ_c bewirkt dasselbe oberhalb von ξ_c: Bei ξ_c = 0.001 ist das Spektrum ab ~10 MeV ähnlich glatt wie mit Cut (der Lauf hat 2× mehr Punkte pro Iteration, ≈ Faktor 1.4 im Fehler). Darunter rauscht es noch, dort gibt es aber keine messbaren Photonen.
+- Fazit: Photon-Cut-Läufe (nur R) eignen sich als saubere Referenz für das Photonspektrum (= σ mit Photon über ε). Für das Event-Sample ist ξ_c = 0.001 die konsistente Wahl (ein Cut nur in R zählt das weiche Photon doppelt).
+
+## Kurtosis der Strahlenergie (07.12.)
+
+Die Kurtosis beschreibt die Form einer Verteilung über die Breite hinaus. Exzess-Kurtosis 0 = Gauß; negativ = oben flacher und kürzere Ausläufer (eher kastenförmig); positiv = spitzer mit langen Ausläufern. Die Strahlenergie aus der 100-GeV-Strahldatei hat −0.41: etwas flacher als Gauß und durch die Strahloptik hart bei ~88–112 GeV begrenzt (die Magnete lassen nur diesen Impulsbereich durch). Der Gauß mit σ/E₀ = 3.8 % hat dieselbe Breite, aber zu lange Ausläufer. Alternative: E_beam direkt aus der Strahldatei ziehen.
