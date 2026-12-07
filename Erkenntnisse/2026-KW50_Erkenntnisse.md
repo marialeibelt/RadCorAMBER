@@ -140,3 +140,25 @@ Je 1 CU-Job (nenter 5000, itmx 20, ohne Beamspread). Photon-Events pro Dekade E_
 5. **Warum nach TGEANT abziehen:** Akzeptanz, Auflösung und Rekonstruktion wirken auf negative Events genauso wie auf positive. Nach der Detektorsimulation abzuziehen ist konsistent, vorher würden die Detektoreffekte für diesen Teil fehlen.
 6. **Kosten:** 700 M Events mit Beamspread → ~18,000 negative Events → ~18 zusätzliche TGEANT-Batches (gegenüber ~700,000).
 7. **Unabhängig davon „positive alle behalten“:** Das zweite Unweighting in `lhe_to_root` wirft 0.07–0.55 % der positiven Events zufällig weg, nur weil die Gewichte der 20 Iterationen um ≤ 1 % schwanken. Alle Iterationen sampeln dieselbe Physik → alle positiven Events mit Gewicht 1 behalten: keine Verzerrung, kein Verlust.
+
+## Pile-up-Einstellungen in TGEANT erklärt (07.12.)
+
+**Pile-up:** Der Strahl liefert 2·10⁶ Myonen/s (alle ~500 ns eins). Während das Streu-Event (t = 0) gemessen wird, fliegen andere Strahlmyonen durch und erzeugen Signale. TGEANT mischt dafür zusätzliche Myonen aus der Strahldatei mit zufälligen Zeiten dazu.
+
+| Einstellung (`settings_Mary_root.xml`, `alignment_prm.xml`) | Wert | Bedeutung |
+|---|---|---|
+| `usePileUp` | true | Pile-up an |
+| `beamFile` | `output_compass_mu100.dat` | Quelle der Pile-up-Myonen (Position, Richtung, Impuls aus der Strahloptik-Simulation) |
+| `beamFileType` | Both | Strahl- und Halo-Myonen |
+| `beamFlux` | 0.002 /ns | 2 MHz |
+| `timeGate` | 104280 ns | Pile-up-Zeiten in ±104 µs → 0.002 × 208,560 ≈ 417 Myonen pro Event |
+| `usePileUpAbsorber` (Target) | true | Teilchen mit \|t\| > `pileUpAbsorberHalfTimeGate` werden beim Durchqueren des Target-Volumens gestoppt (`fStopAndKill`) |
+| `pileUpAbsorberHalfTimeGate` | 1000 ns | → nur Pile-up mit \|t\| < 1 µs erreicht die Detektoren hinter dem Target |
+| `saveHitsOutsideTimeWindow` | false | Hits außerhalb des Fensters werden nicht gespeichert (kleinere Dateien) |
+| `timeWindowToSaveHits` | 1000 ns | Fenster für gespeicherte Hits |
+| TPC `generateEvents`, `generatePadResponse` | true | volle TPC-Signalsimulation (Ionisation, Drift, Pad-Antwort) – teuer |
+
+- **Warum 104 µs:** Das ist die Driftzeit der TPC. Alles, was in dieser Zeit durch die TPC fliegt, landet im selben TPC-Bild.
+- **Warum trotzdem schnell (16 min/Batch):** Die ~417 Myonen erzeugen in der TPC realistische Spuren. Danach stoppt der Absorber alle außer den ~4 im ±1-µs-Fenster. ECAL2 und die anderen schnellen Detektoren sehen nur diese. Also: langes Fenster für die TPC, kurzes für den Rest.
+- **Martins Empfehlung** (Absorber aus, alle Hits speichern, alles über `timeGate`): realistischer, aber alle Myonen im Fenster laufen durch den ganzen Detektor. Mit 104 µs sind das ~417 pro Event (~6 h/Batch). Das geht nur mit kleinem timeGate, und dann fehlt der TPC ihr Fenster.
+- **Entscheidung hängt an der TPC-Frage (Jan):** mit TPC → jetziges Setup behalten; ohne TPC → Martins Variante mit ±1 µs und TPC-Simulation aus.
