@@ -88,14 +88,20 @@ def main():
     eps_lab = ["10 MeV", "1 MeV", "0.1 MeV", "10 keV", "1 keV", "0.1 keV"]
     xic_lab = ["1", "0.1", "0.01", r"10$^{-3}$", r"10$^{-4}$", r"10$^{-5}$"]
     xic_e = ["≈100 GeV", "≈10 GeV", "≈1 GeV", "≈100 MeV", "≈10 MeV", "≈1 MeV"]
+    # bottom axis: photon cut eps (lab energy) -> pink circles
     ax.set_xticks(ticks)
-    ax.set_xticklabels([f"{t}\nε = {a}\n" + rf"$\xi_c$ = {b}" + f"\n({c})" for t, a, b, c in zip(ticks, eps_lab, xic_lab, xic_e)],
-                       fontsize=11)
-    ax.set_xlabel("number of decades (factor-10 steps) below the reference — dimensionless\n"
-                  r"photon cut: ε (lab energy);  FKS: $\xi_c$ = 2$E^*_\gamma/\sqrt{s}$ "
-                  r"(in brackets: $E_\gamma^{\mathrm{lab}} \approx \xi \cdot$ 100 GeV for forward photons)", fontsize=13)
+    ax.set_xticklabels([f"{t}\nε = {a}" for t, a in zip(ticks, eps_lab)], fontsize=12)
+    ax.set_xlabel("photon-energy cut ε (lab), for the pink points  —  "
+                  "x = number of decades below the reference (dimensionless)", fontsize=13)
+    # top axis: FKS parameter xi_c -> orange squares / blue triangles / green diamonds
+    top = ax.secondary_xaxis("top")
+    top.set_xticks(ticks)
+    top.set_xticklabels([rf"$\xi_c$ = {b}" + f"\n({c})" for b, c in zip(xic_lab, xic_e)], fontsize=12)
+    top.set_xlabel(r"FKS parameter $\xi_c = 2E^*_\gamma/\sqrt{s}$, for the $\xi_c$ points  —  "
+                   r"in brackets: corresponding $E_\gamma^{\mathrm{lab}} \approx \xi_c \cdot 100$ GeV (forward photons)",
+                   fontsize=13)
     ax.set_ylabel(r"change of the cross section [µb]")
-    ax.set_title("Soft photons: three quantities change by the same 0.69 µb per decade")
+    ax.set_title("Soft photons: three quantities change by the same 0.69 µb per decade", pad=95)
     ax.legend(fontsize=11, loc="upper left")
     ax.set_xlim(-0.4, 5.4)
     path = OUT / "07_12_soft_photon_crosscheck.png"
