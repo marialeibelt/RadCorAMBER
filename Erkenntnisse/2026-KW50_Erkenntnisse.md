@@ -80,3 +80,16 @@ Skript `Code/plot_xic_comparison.py`, Plots `McMule_Results/Figures/07_12_xic_co
   - ξ_c schneidet auf die Photonenergie im Schwerpunktsystem (ξ = 2E*/√s). Im Labor entspricht das nur für Photonen in Vorwärtsrichtung E_γ ≈ ξ · 100 GeV.
   - NLO0 benutzt die Soft-(Eikonal-)Näherung. Die Abweichung davon steckt in R unterhalb von ξ_c (Photon-Event minus Gegen-Event).
 - **Den exakten Wert „kein Photon über ε“** bekommt man ohne neuen Lauf als σ_NLO − R(E_γ > ε). Zur Kontrolle ginge auch NLO0 + R mit umgekehrtem Cut (E_γ < ε): Die Gegen-Events haben E_γ = 0 und bleiben dabei drin.
+
+## Cross-Check: dieselben 0.69 µb pro Dekade an drei Stellen (07.12.)
+
+Plot `McMule_Results/Figures/07_12_soft_photon_crosscheck/07_12_soft_photon_crosscheck.png` (Skript `Code/plot_soft_photon_crosscheck.py`). x-Achse: Anzahl Dekaden unter der Referenz (Photon-Cut ε = 10 MeV bzw. ξ_c = 1), y-Achse: Änderung des Wirkungsquerschnitts.
+
+| Größe | Steigung [µb pro Dekade] |
+|---|---|
+| R(E_γ^lab > ε), Photon-Cut-Scan | +0.6925 ± 0.0006 |
+| R(ξ_c) | +0.6928 ± 0.0007 |
+| NLO0(ξ_c) | −0.6922 ± 0.0002 |
+| NLO0 + R (ξ_c) | +0.0007 ± 0.0008 |
+
+Ob man über die Photonenergie im Labor schneidet oder die FKS-Grenze ξ_c verschiebt: Pro Dekade wandern 0.69 µb zwischen „Photon“ und „kein Photon“, und die Summe bleibt konstant. Damit ist die Beschreibung des weichen Photons in der Integration in sich konsistent. Das ist das 1/k-Verhalten (siehe „Warum erwartet man ein 1/k-Spektrum“): Jede Dekade in E_γ (bzw. ξ) trägt denselben Wirkungsquerschnitt.
