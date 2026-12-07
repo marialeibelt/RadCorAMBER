@@ -56,3 +56,4 @@
 75470	CU	2026-12-03T10:28:30+01:00	/nfs/momos/user/mleibelt/evtgen_24_11_NLO0corrected/evtgen_NCU_oversampleR50_1x5000_seed75470/part_1
 1075470	N	2026-12-03T10:28:30+01:00	/nfs/momos/user/mleibelt/evtgen_24_11_NLO0corrected/evtgen_NCU_oversampleR50_1x5000_seed75470/part_1
 75471	CU	2026-12-07T11:44:05+01:00	/nfs/momos/user/mleibelt/evtgen_03_12_xi0001_NLO0R/evtgen_CU_1x5000_seed75471/part_1
+75472	CU	2026-12-07T15:06:51+01:00	/nfs/momos/user/mleibelt/evtgen_03_12_xi0001_NLO0R/evtgen_CU_Tdiag_1x5000_seed75472/part_1

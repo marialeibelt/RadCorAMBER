@@ -186,3 +186,10 @@ Die Kurtosis beschreibt die Form einer Verteilung über die Breite hinaus. Exzes
 - Unterhalb von ξ_c steigt der Fehler bei beiden pro Dekade nach unten etwa um einen Faktor 3 (Sampling-Dichte ∝ ξ, siehe KW49). Bei ξ_c = 0.001 setzt das später ein, deshalb ist es bei gleicher Energie überall rauschärmer (teils auch wegen der 2× Statistik).
 - Der Übergang ist nicht scharf bei 100 MeV, weil ξ im Schwerpunktsystem definiert ist: Photonen unter größerem Winkel haben bei gleichem ξ eine kleinere Laborenergie.
 
+
+## Beamspread-Übersichtsplot (07.12.)
+
+`McMule_Results/Figures/07_12_beamspread_overview/07_12_beamspread_overview.png` (Skript `Code/plot_beamspread_overview.py`):
+- **Strahlenergie:** Die McMule-Events (2.8 M, Mittel 99.71 GeV, rms 3.80 GeV) folgen exakt dem Eingabe-Gauß (σ/E₀ = 3.8 %). Die Strahldatei (Strahlmyonen, Mittel 99.98 GeV, rms 3.98 GeV) ist oben etwas flacher und hat steilere Flanken (Kurtosis −0.41), passt aber gut. Der Mittelwert der Events liegt 0.3 GeV tiefer, weil der Wirkungsquerschnitt bei kleinerem s etwas größer ist.
+- **Myonenergie:** Ohne Beamspread eine scharfe Linie bei 100 GeV (plus Strahlungsschwanz), mit Beamspread wird sie durch den Strahl auf ±3.8 GeV verbreitert. Den Strahlungsschwanz (Photonen) sieht man dann in E_μ allein nicht mehr → für Photon-Analysen den Energieverlust E_beam − E_μ benutzen.
+- **Q²-Form (normiert, mit/ohne):** im ersten Bin (Q² ≈ 10⁻⁵ GeV²) 0.92, sonst ~1.03 konstant. Grund: Der kleinste Winkel ist fest (θ_μ > 0.0316 mrad), damit hängt Q²_min ≈ E²θ²_min von der Strahlenergie ab, und der Beamspread verschmiert die untere Q²-Kante. Weil dort die meisten Events liegen (σ ~ 1/Q⁴), verschiebt die Normierung den Rest um +3 %. Physikalisch also ein Kanteneffekt; für eine Q²-Analyse muss der Beamspread in der Akzeptanz berücksichtigt werden.

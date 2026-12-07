@@ -49,8 +49,11 @@ run_stage() {
         # VC, dmax=1. : cell resampling only, events stay weighted
         runcard+=("VC" "1.")
     elif [[ "$stage" == "CU" ]]; then
-        # VCU, dmax=1., tgteff=-1
-        runcard+=("VCU" "1." "-1")
+        # VCU, dmax=1., tgteff=-1. Optional CU_FEATURES=VCUT (diagnostics): additionally stores the events
+        # before resampling (<lhe>.<it>.nocres.mme) and before unweighting (<lhe>.<it>.nounw.mme) per iteration.
+        cu_features="${CU_FEATURES:-VCU}"
+        [[ "$cu_features" == "VCU" || "$cu_features" == "VCUT" ]] || { echo "ERROR: CU_FEATURES must be VCU or VCUT" >&2; return 1; }
+        runcard+=("$cu_features" "1." "-1")
     else
         echo "ERROR: unknown stage $stage" >&2
         return 1
