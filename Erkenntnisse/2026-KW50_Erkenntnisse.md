@@ -186,11 +186,3 @@ Die Kurtosis beschreibt die Form einer Verteilung über die Breite hinaus. Exzes
 - Unterhalb von ξ_c steigt der Fehler bei beiden pro Dekade nach unten etwa um einen Faktor 3 (Sampling-Dichte ∝ ξ, siehe KW49). Bei ξ_c = 0.001 setzt das später ein, deshalb ist es bei gleicher Energie überall rauschärmer (teils auch wegen der 2× Statistik).
 - Der Übergang ist nicht scharf bei 100 MeV, weil ξ im Schwerpunktsystem definiert ist: Photonen unter größerem Winkel haben bei gleichem ξ eine kleinere Laborenergie.
 
-## Zwei Samples: Hauptsample und eigenes Photon-Sample (07.12., Maria/Claude)
-
-- **Hauptsample** (für Zählraten und Strahlungskorrektur): NLO0 + R, ξ_c = 0.001, **kein** Photon-Cut. Die Photonen sind darin mit ihrer natürlichen Rate enthalten.
-- **Photon-Sample** (nur für Photon-Studien, z. B. ECAL2-Antwort auf 100-MeV- bis GeV-Photonen, Akzeptanz): eigener kleiner Lauf **nur R mit Photon-Cut** E_γ > ε (z. B. 100 MeV).
-  - Jedes Event hat ein echtes Photon über ε, keine Gegen-Events, keine negativen Gewichte, glattes Spektrum.
-  - In der Eventgenerierung gehen alle Punkte an R (nur ein Piece) → viele Photonen mit wenig Rechenzeit.
-  - Eigene Normierung: jedes Event steht für σ_R(E_γ > ε)/N (z. B. ε = 100 MeV: ~2.6 µb).
-  - **Nie zum Hauptsample addieren:** Die Photonen über ε sind dort schon enthalten → Doppelzählung.

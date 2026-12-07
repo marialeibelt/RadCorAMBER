@@ -11,7 +11,6 @@ Kurze Erklärungen; ausführlich jeweils in der angegebenen Erkenntnisse-Datei. 
 - **xicut / xieik** – derselbe ξ_c-Wert im R-Piece (`xicut`) bzw. im NLO0-Piece (`xieik`, „eikonal“). Müssen gleich sein.
 - **softcut** – technischer Abschneider im R-Piece (ξ < softcut wird übersprungen); für `mp2mpR` −1 = aus. Kein ξ_c.
 - **Photon-Cut ε** – Schnitt E_γ^lab > ε im Userfile. Nur in reinen R-Läufen sinnvoll (Referenz für das Photonspektrum). In der Produktion nicht verwenden: Ein Cut nur in R zählt das weiche Photon doppelt (+0.69 µb pro Dekade zwischen ε und ξ_c · 100 GeV). → KW50 „Photon-Cut nur in R“
-- **Photon-Sample** – eigener R-only-Lauf mit Photon-Cut, nur für Photon-Studien, getrennt normiert (σ_R(E_γ>ε)/N), nie zum Hauptsample addieren. → KW50 „Zwei Samples“
 - **Q²** – Impulsübertrag, aus dem Myon (Q2mu) oder aus dem Proton (Q2p).
 
 ## McMule-Pieces und Events
