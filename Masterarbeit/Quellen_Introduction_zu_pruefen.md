@@ -28,6 +28,7 @@ Spalte "Was prüfen" = die Aussage bzw. Zahl, die in der Introduction aus dieser
 ## Aussagen ohne eigene Quelle (selbst nachrechnen / entscheiden)
 - **~5σ zwischen μH und MAMI:** (0.879 − 0.84087) / 0.0078 ≈ 4.9σ, selbst aus den Werten oben nachgerechnet.
 - **~7σ zu CODATA-2010:** (0.8775 − 0.84087) / 0.0051 ≈ 7.2σ; steht so auch in Antognini 2013.
+- **Lamb Shift in H fast vollständig QED (Selbstenergie + Vakuumpolarisation), Protongröße nur kleiner Rest:** Standardaussage; Beleg z. B. aus einem Lehrbuch zur Atomphysik/QED oder aus CODATA (Theorie der H-Energieniveaus).
 - **Bohr-Radius 186× kleiner:** Verhältnis der reduzierten Massen m_r(μp) / m_r(ep) ≈ 185.8.
 - **Finite-Size-Effekt ∝ m_r³:** |ψ_nS(0)|² ∝ 1/a³ ∝ m_r³ → 186³ ≈ 6·10⁶.
 - **Strahlungskorrekturen ∝ ln(Q²/m_ℓ²):** Standardaussage, z. B. aus Vanderhaeghen et al. 2000 (in der Arbeit schon als `Vanderhaeghen2000` zitiert) oder dem McMule-Paper belegen.
