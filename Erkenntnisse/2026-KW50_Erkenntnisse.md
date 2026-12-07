@@ -70,3 +70,13 @@ Skript `Code/plot_xic_comparison.py`, Plots `McMule_Results/Figures/07_12_xic_co
   - *Links:* Integrierter Wirkungsquerschnitt NLO0 + R relativ zu ξ_c = 1 (Punkte, linke Achse; Abweichungen ≤ 0.002 µb bei 26207 µb, im Rahmen der Fehler) und gleichzeitig die Verschiebung der Pieces (gestrichelt, rechte Achse): R wächst um +0.69 / +2.08 µb, NLO0 sinkt um genau so viel. → Die Pieces verschieben sich um das ~1000-Fache dessen, was sich die Summe ändert.
   - *Rechts:* Für jede Verteilung das χ²/ndf der Bin-für-Bin-Differenz zwischen ξ_c = 0.1 bzw. 0.001 und ξ_c = 1. ≈ 1 heißt: die Verteilungen sind innerhalb der statistischen Fehler gleich.
 - θ_γ und φ_γ bei 0.001 leicht erhöht (1.2, statistisch ~2–4 σ über 1). Vermutlich unterschätzte Fehler im ξ_c = 1-Lauf: Dort tragen Photon-Events mit kleinem ξ seltene, sehr große Gewichte (siehe KW49 „Warum VEGAS weiche Photonen kaum sampelt“). Keine Auswirkung auf σ oder Myon-Observablen.
+
+## Wo fehlt der Anteil, den R pro Dekade dazugewinnt? (07.12., Frage Maria)
+
+- Mit einem Photon-Cut ε (Labor) teilt sich σ_NLO in σ(Photon über ε) = R(E_γ > ε) und σ(kein Photon über ε) = σ_NLO − R(E_γ > ε). Die Summe ist fest. Wird ε eine Dekade kleiner, wächst der erste Teil um 0.69 µb, und der zweite verliert genau 0.69 µb. Beispiel ε = 1 MeV: σ(kein Photon > 1 MeV) = 26207.262 − 4.023 = 26203.239 µb.
+- In NLO0 kann man keinen Photon-Cut setzen: NLO0-Events haben kein Photon, das weiche Photon ist dort nur analytisch integriert enthalten.
+- **Die „obere Grenze“ von NLO0 ist ξ_c:** Das integrierte weiche Photon in NLO0 geht von 0 bis ξ_c. NLO0 verliert pro Dekade in ξ_c genau 0.69 µb (26206.701 → 26206.009 → 26204.625 µb für ξ_c = 1 / 0.1 / 0.001). Das ist dieselbe Zahl wie beim Photon-Cut. NLO0(ξ_c) ist also ungefähr „σ ohne Photon über ξ_c“.
+- **Unterschiede zu einem echten Photon-Cut:**
+  - ξ_c schneidet auf die Photonenergie im Schwerpunktsystem (ξ = 2E*/√s). Im Labor entspricht das nur für Photonen in Vorwärtsrichtung E_γ ≈ ξ · 100 GeV.
+  - NLO0 benutzt die Soft-(Eikonal-)Näherung. Die Abweichung davon steckt in R unterhalb von ξ_c (Photon-Event minus Gegen-Event).
+- **Den exakten Wert „kein Photon über ε“** bekommt man ohne neuen Lauf als σ_NLO − R(E_γ > ε). Zur Kontrolle ginge auch NLO0 + R mit umgekehrtem Cut (E_γ < ε): Die Gegen-Events haben E_γ = 0 und bleiben dabei drin.
