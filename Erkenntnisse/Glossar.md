@@ -35,6 +35,8 @@ Kurze Erklärungen; ausführlich jeweils in der angegebenen Erkenntnisse-Datei. 
 ## Strahl und TGEANT
 
 - **Beamspread** – Breite der Strahlenergie, σ/E₀ = 3.8 % (Gauß-Fit an die 100-GeV-Strahldatei).
+- **rms** – root mean square, hier die Standardabweichung √⟨(x − ⟨x⟩)²⟩: Breite aus allen Einträgen. Bei einer Gaußkurve gleich dem Fit-σ, sonst nicht (der Fit wird vom Gipfel bestimmt). Strahldatei: σ_Fit = 3.79 GeV, rms = 3.98 GeV.
+- **Strahldatei** – simulierte Teilchen des 100-GeV-Strahls der M2-Beamline (Position, Richtung, Impuls; Flag 2 = Strahlmyon, 3 = Halo). ROOT-Version `nretza/old/Input/output_compass_mu100new.root` (Beamspread-Breite), Binär-Version `output_compass_mu100.dat` für die TGEANT-Pile-up-Myonen.
 - **Kurtosis** – Form einer Verteilung über die Breite hinaus. 0 = Gauß, negativ = flacher und kürzere Ausläufer. Die Strahlenergie hat −0.41. → KW50 „Kurtosis“
 - **Halo** – Myonen neben dem eigentlichen Strahl (aus Zerfällen außerhalb der Strahloptik), breit verteilt, niedrigerer Impuls.
 - **Pile-up** – weitere Strahlmyonen, die während des Events durch den Detektor fliegen (2 MHz, alle ~500 ns eins).
