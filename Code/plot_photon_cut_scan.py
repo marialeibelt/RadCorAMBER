@@ -109,6 +109,11 @@ def main():
     xx = np.linspace(lx.min() - 0.3, lx.max() + 0.3, 50)
     ax.plot(xx, slope * xx + icpt, color=COLORS["F"], lw=1.8,
             label=rf"fit: {-slope:.4f} ± {np.sqrt(cov[0, 0]):.4f} µb per decade ($\chi^2$/ndf = {chi2 / (len(s) - 2):.1f})")
+    ax.text(0.03, 0.05, rf"$\sigma_R = {slope:.4f}\,x + {icpt:.4f}$ µb" + "\n" +
+            rf"$x = \log_{{10}}(E_{{\mathrm{{cut}}}}$ / MeV$)$" + "\n" +
+            rf"$+{-slope:.2f}$ µb per decade lower cut" + "\n" +
+            rf"$t = {icpt:.3f}$ µb $= \sigma_R(E_\gamma > 1$ MeV$)$",
+            transform=ax.transAxes, fontsize=13, va="bottom", bbox=dict(boxstyle="round", fc="white", ec="#BBBBBB"))
     for (cut, label, v, _) in vals:
         ax.annotate(f"{v:.3f}", (np.log10(cut), v), textcoords="offset points", xytext=(8, 6), fontsize=11)
     ax.set_xlabel(r"photon cut $\log_{10}(E_{\mathrm{cut}}$ / MeV$)$")

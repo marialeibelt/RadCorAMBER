@@ -76,6 +76,14 @@ def main():
                 label=f"{label}\n   slope {p[0]:+.4f} ± {pe[0]:.4f} µb per decade")
         lines.append(f"{label}: slope {p[0]:+.5f} +- {pe[0]:.5f} ub/decade")
     ax.axhline(0, color=COLORS["REF"], lw=1)
+    # reference lines y = +-0.69 x (t = 0 because every series is shown relative to its reference point)
+    k = 0.69
+    for sgn, ypos in ((+1, 1), (-1, -1)):
+        ax.plot(xx, sgn * k * xx, color="black", lw=1.0, ls=(0, (6, 3)), alpha=0.6, zorder=1)
+    ax.text(4.55, 0.69 * 4.55 - 0.45, r"$y = +0.69\,x$", fontsize=15, rotation=0)
+    ax.text(4.55, -0.69 * 4.55 + 0.25, r"$y = -0.69\,x$", fontsize=15, rotation=0)
+    ax.text(2.6, 3.55, r"thin black: $y = \pm 0.69\,x + t$ with $t = 0$" "\n(all curves start at 0 at the reference)",
+            fontsize=12, color="#444444")
     ticks = np.arange(0, 6)
     eps_lab = ["10 MeV", "1 MeV", "0.1 MeV", "10 keV", "1 keV", "0.1 keV"]
     xic_lab = ["1", "0.1", "0.01", r"10$^{-3}$", r"10$^{-4}$", r"10$^{-5}$"]
