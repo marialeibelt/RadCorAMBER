@@ -213,3 +213,15 @@ Die Kurtosis beschreibt die Form einer Verteilung über die Breite hinaus. Exzes
    Die McMule-Normierung sagt die CU-Photonzahlen in allen Dekaden im Rahmen der Fehler voraus → **Ursache bestätigt**.
 5. **Q² ist nicht betroffen:** Pro halber Dekade in Q² (10⁻⁵·⁵ bis 10⁻⁰·⁵ GeV²) ist das Verhältnis McMule/korrekt = 1 innerhalb der Fehler (Abweichungen ≤ 0.5 % bei 0.4–2 % Fehler). Myon-Observablen werden von vielen Events mit ähnlichen Gewichten getragen. Für die Zählraten und den Ladungsradius ist das also unkritisch; betroffen sind seltene Events mit großem Gewicht (Photonen).
 6. **Mögliche Abhilfe** (mit Marco klären): eine gemeinsame Obergrenze w_max für alle Iterationen (dann werden die Iterationen richtig gewichtet), oder pro Event das Gewicht Σw/(Zahl der Überlebenden) schreiben und die Iterationen danach gemeinsam unweighten. Übersampeln von R und ein kleines ξ_c verringern das Problem, weil die R-Gewichte kleiner werden und seltener w_max bestimmen.
+
+## Strahlrichtung und -position in TGEANT (07.12.)
+
+- Im ROOTFile-Modus (unsere McMule-Events) nimmt TGEANT **Position (X, Y) und Richtung des Strahlmyons aus unserer ROOT-Datei** (`T4ROOTFileBeam.cc`). `lhe_to_root` schreibt X = Y = 0 und Richtung exakt entlang z → beim Streu-Event fehlen Strahlfleck (~5 × 9 mm rms) und Divergenz (~0.7 mrad rms).
+- TGEANT verteilt aber den **Vertex entlang des Targets** selbst zufällig (`T4Extrapolate::extrapAndCalcTargetDist` → `getRndmTargetDist`) und rechnet den Energieverlust bis zum Vertex dazu.
+- Die Strahldatei wird nur für die **Pile-up-Myonen** benutzt (die haben echte Position und Richtung).
+- Falls nötig (Frage an Jan): In `lhe_to_root` pro Event ein Strahlteilchen aus der Strahldatei ziehen und das Event entsprechend drehen und verschieben.
+
+## Unweighting-Normierung: was man tun kann (07.12.)
+
+- Für Q² (Ladungsradius) unkritisch (≤ 0.5 %), betroffen sind seltene Events mit großem Gewicht (Photonen).
+- Abhilfe: (1) im eigenen Generator-Programm (`Code/mcmule_oversample`) eine gemeinsame Obergrenze w_max für alle Iterationen oder korrekte Gewichte pro Iteration (Σw / Zahl der Überlebenden) – vorher mit Marco klären; (2) ohne Codeänderung abschwächen mit ξ_c = 0.001 und Übersampeln (kleinere R-Gewichte bestimmen seltener w_max); (3) weniger, größere Iterationen gehen schlecht, weil jede Iteration komplett im Speicher liegt (~5.5 GB bei nenter 5000).
