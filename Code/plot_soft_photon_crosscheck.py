@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Soft-photon cross-check: the same 0.69 ub per decade in three independent places (2026-12-07).
+"""Soft-photon cross-check: the same change per decade in three independent places (linear fits) (2026-12-07).
 
 1. Photon-cut scan: sigma_R(E_gamma > eps) grows by ~0.69 ub per decade of the lab cut eps
    (R-only runs with userfile_Ronly_Ecut*.f95, xi_c = 1).
@@ -73,17 +73,9 @@ def main():
         p, pe = fit(d[:, 0], y, e)
         ax.errorbar(d[:, 0], y, yerr=e, fmt=marker, color=color, ms=10, capsize=4, zorder=3)
         ax.plot(xx, p[0] * xx + p[1], ls=ls, color=color, lw=2,
-                label=f"{label}\n   slope {p[0]:+.4f} ± {pe[0]:.4f} µb per decade")
+                label=f"{label}\n   fit: y = ({p[0]:+.4f} ± {pe[0]:.4f}) x {p[1]:+.4f} µb")
         lines.append(f"{label}: slope {p[0]:+.5f} +- {pe[0]:.5f} ub/decade")
     ax.axhline(0, color=COLORS["REF"], lw=1)
-    # reference lines y = +-0.69 x (t = 0 because every series is shown relative to its reference point)
-    k = 0.69
-    for sgn, ypos in ((+1, 1), (-1, -1)):
-        ax.plot(xx, sgn * k * xx, color="black", lw=1.0, ls=(0, (6, 3)), alpha=0.6, zorder=1)
-    ax.text(4.55, 0.69 * 4.55 - 0.45, r"$y = +0.69\,x$", fontsize=15, rotation=0)
-    ax.text(4.55, -0.69 * 4.55 + 0.25, r"$y = -0.69\,x$", fontsize=15, rotation=0)
-    ax.text(2.6, 3.55, r"thin black: $y = \pm 0.69\,x + t$ with $t = 0$" "\n(all curves start at 0 at the reference)",
-            fontsize=12, color="#444444")
     ticks = np.arange(0, 6)
     eps_lab = ["10 MeV", "1 MeV", "0.1 MeV", "10 keV", "1 keV", "0.1 keV"]
     xic_lab = ["1", "0.1", "0.01", r"10$^{-3}$", r"10$^{-4}$", r"10$^{-5}$"]
@@ -101,7 +93,7 @@ def main():
                    r"in brackets: corresponding $E_\gamma^{\mathrm{lab}} \approx \xi_c \cdot 100$ GeV (forward photons)",
                    fontsize=13)
     ax.set_ylabel(r"change of the cross section [µb]")
-    ax.set_title("Soft photons: three quantities change by the same 0.69 µb per decade", pad=95)
+    ax.set_title("Soft photons: three quantities change by the same amount per decade (linear fits)", pad=95)
     ax.legend(fontsize=11, loc="upper left")
     ax.set_xlim(-0.4, 5.4)
     path = OUT / "07_12_soft_photon_crosscheck.png"

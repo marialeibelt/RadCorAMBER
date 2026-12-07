@@ -81,7 +81,7 @@ def main():
         axr.step(x, ratio, where="mid", color=color, lw=1.2, label=rf"$E_\gamma$ > {label}")
     plateau = np.mean([(vals[i][2] - vals[i - 1][2]) for i in range(1, len(vals))])
     ax.axhline(plateau, color=COLORS["REF"], ls="--", lw=1.3)
-    ax.text(-1.0, plateau * 0.78, f"plateau ≈ {plateau:.2f} µb per decade (from the integrated values)",
+    ax.text(-1.0, plateau * 0.78, f"plateau = {plateau:.4f} µb per decade (mean step of the integrated values)",
             color=COLORS["REF"], fontsize=12)
     ax.set_ylabel(r"$d\sigma/d\log_{10}E_\gamma$ [µb]")
     ax.set_title("Photon spectrum of the R piece for different photon-energy cuts")
@@ -111,14 +111,14 @@ def main():
             label=rf"fit: {-slope:.4f} ± {np.sqrt(cov[0, 0]):.4f} µb per decade ($\chi^2$/ndf = {chi2 / (len(s) - 2):.1f})")
     ax.text(0.03, 0.05, rf"$\sigma_R = {slope:.4f}\,x + {icpt:.4f}$ µb" + "\n" +
             rf"$x = \log_{{10}}(E_{{\mathrm{{cut}}}}$ / MeV$)$" + "\n" +
-            rf"$+{-slope:.2f}$ µb per decade lower cut" + "\n" +
+            rf"$+{-slope:.4f}$ µb per decade lower cut (fit)" + "\n" +
             rf"$t = {icpt:.3f}$ µb $= \sigma_R(E_\gamma > 1$ MeV$)$",
             transform=ax.transAxes, fontsize=13, va="bottom", bbox=dict(boxstyle="round", fc="white", ec="#BBBBBB"))
     for (cut, label, v, _) in vals:
         ax.annotate(f"{v:.3f}", (np.log10(cut), v), textcoords="offset points", xytext=(8, 6), fontsize=11)
     ax.set_xlabel(r"photon cut $\log_{10}(E_{\mathrm{cut}}$ / MeV$)$")
     ax.set_ylabel(r"$\sigma_R$($E_\gamma$ > cut) [µb]")
-    ax.set_title("Photon cross section above the cut: +0.69 µb per decade")
+    ax.set_title("Photon cross section above the cut (linear fit)")
     ax.legend(fontsize=12)
     fig.savefig(OUT / "07_12_photon_cut_scan_sigma.png")
     plt.close(fig)
