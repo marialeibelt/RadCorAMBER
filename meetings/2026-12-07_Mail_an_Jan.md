@@ -48,7 +48,7 @@ bevor ich die große Simulation (Ziel ~700 Mio. Events, mit Beamspread) starte, 
 - **Hauptsample:** ξ_c = 0.001, eventuell zusätzlich R übersampeln. Das Übersampeln braucht eine kleine Änderung am McMule-Generator, die ich mit Marco abstimmen würde. Die Zählraten bleiben dabei physikalisch korrekt.
 - **Kein Photon-Energieschnitt im Hauptsample.** Er würde das weiche Photon doppelt zählen.
 - **Zusätzlich ein eigenes, kleines Photon-Sample** (nur reelle Abstrahlung mit E_γ > ~100 MeV, getrennt normiert) für Studien zur ECAL2-Antwort. Dieses Sample wird nicht zum Hauptsample addiert.
-- In allen Samples fehlen auch ~20–35 % der harten Photonen (1–100 GeV). Die Ursache untersuche ich gerade mit einem Diagnose-Lauf.
+- In allen Samples fehlen auch ~20–40 % der harten Photonen. **Ursache gefunden:** Beim Unweighting zählt in McMule jede Iteration mit der Zahl ihrer überlebenden Events statt mit ihrem Wirkungsquerschnitt. Dadurch werden seltene Events mit großem Gewicht (Photonen) unterdrückt. Die Q²-Verteilung ist davon nicht betroffen (< 0.5 %). Ich kläre mit Marco, wie man das behebt.
 
 **Fragen:** Reicht für die Arbeit die natürliche Photonrate im Hauptsample, oder brauchen wir das zusätzliche Photon-Sample? Ist eine Änderung am Generator (Übersampeln) für die Arbeit in Ordnung?
 

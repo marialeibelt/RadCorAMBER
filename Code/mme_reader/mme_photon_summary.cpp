@@ -21,10 +21,12 @@ static const int NDEC = 8;  // decades log10(E/MeV) from -2 to 6
 
 struct Sum {
   long long nev = 0, nneg = 0, nph[NDEC] = {0};
-  double sw = 0, saw = 0, swph[NDEC] = {0};
+  double swq[12] = {0}, sw2q[12] = {0}; long long nq[12] = {0};
+  double wmax = 0, sw = 0, saw = 0, swph[NDEC] = {0}, sw2ph[NDEC] = {0};
   void add(const Sum &o) {
     nev += o.nev; nneg += o.nneg; sw += o.sw; saw += o.saw;
-    for (int i = 0; i < NDEC; ++i) { nph[i] += o.nph[i]; swph[i] += o.swph[i]; }
+    for (int i = 0; i < 12; ++i) { swq[i] += o.swq[i]; sw2q[i] += o.sw2q[i]; nq[i] += o.nq[i]; }
+    for (int i = 0; i < NDEC; ++i) { nph[i] += o.nph[i]; swph[i] += o.swph[i]; sw2ph[i] += o.sw2ph[i]; }
   }
 };
 
@@ -39,11 +41,14 @@ static bool readRecord(std::ifstream &f, std::vector<char> &buf) {
 }
 
 static void print(const std::string &name, const Sum &s) {
-  std::printf("%s\n  events %lld  sum_w %.6e  sum_|w| %.6e  negative %lld\n", name.c_str(), s.nev, s.sw, s.saw, s.nneg);
+  std::printf("%s\n  events %lld  sum_w %.6e  sum_|w| %.6e  negative %lld  max_|w| %.6e\n", name.c_str(), s.nev, s.sw, s.saw, s.nneg, s.wmax);
+  for (int i = 0; i < 12; ++i)
+    if (s.nq[i])
+      std::printf("  Q2 1e%.1f GeV2: events %10lld  sum_w %.6e  rel_err %.4f\n", -6 + 0.5 * i, s.nq[i], s.swq[i], std::sqrt(s.sw2q[i]) / std::fabs(s.swq[i]));
   for (int i = 0; i < NDEC; ++i)
     if (s.nph[i])
-      std::printf("  E_lab 1e%+d..1e%+d MeV: photon events %10lld  sum_w %.6e  fraction %.4e\n", i - 2, i - 1,
-                  s.nph[i], s.swph[i], s.swph[i] / s.sw);
+      std::printf("  E_lab 1e%+d..1e%+d MeV: photon events %10lld  sum_w %.6e  fraction %.4e +- %.1f %%\n", i - 2, i - 1,
+                  s.nph[i], s.swph[i], s.swph[i] / s.sw, 100. * std::sqrt(s.sw2ph[i]) / std::fabs(s.swph[i]));
 }
 
 int main(int argc, char **argv) {
@@ -62,13 +67,19 @@ int main(int argc, char **argv) {
       const int nd = buf.size() / 8;
       const double w = v[4 * n];
       (void)nd;
-      s.nev++; s.sw += w; s.saw += std::fabs(w); if (w < 0) s.nneg++;
+      s.nev++; s.sw += w; s.saw += std::fabs(w); if (std::fabs(w) > s.wmax) s.wmax = std::fabs(w); if (w < 0) s.nneg++;
+      {  // Q^2 = -(k - k')^2 from the muon (particles 1 and 3), in GeV^2; half-decade bins from 1e-6
+        double d0 = v[3] - v[11], d1 = v[0] - v[8], d2 = v[1] - v[9], d3 = v[2] - v[10];
+        double q2 = -(d0 * d0 - d1 * d1 - d2 * d2 - d3 * d3) * 1e-6;
+        int b = q2 > 0 ? static_cast<int>(std::floor(2 * (std::log10(q2) + 6))) : -1;
+        if (b >= 0 && b < 12) { s.swq[b] += w; s.sw2q[b] += w * w; s.nq[b]++; }
+      }
       if (n >= 5) {
         const double pz = v[4 * 4 + 2], e = v[4 * 4 + 3];
         if (e > 0) {
           const double elab = GAMMA * (e + BETA * pz);
           int d = static_cast<int>(std::floor(std::log10(elab))) + 2;
-          if (d >= 0 && d < NDEC) { s.nph[d]++; s.swph[d] += w; }
+          if (d >= 0 && d < NDEC) { s.nph[d]++; s.swph[d] += w; s.sw2ph[d] += w * w; }
         }
       }
     }

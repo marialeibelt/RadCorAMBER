@@ -193,3 +193,23 @@ Die Kurtosis beschreibt die Form einer Verteilung über die Breite hinaus. Exzes
 - **Strahlenergie:** Die McMule-Events (2.8 M, Mittel 99.71 GeV, rms 3.80 GeV) folgen exakt dem Eingabe-Gauß (σ/E₀ = 3.8 %). Die Strahldatei (Strahlmyonen, Mittel 99.98 GeV, rms 3.98 GeV) ist oben etwas flacher und hat steilere Flanken (Kurtosis −0.41), passt aber gut. Der Mittelwert der Events liegt 0.3 GeV tiefer, weil der Wirkungsquerschnitt bei kleinerem s etwas größer ist.
 - **Myonenergie:** Ohne Beamspread eine scharfe Linie bei 100 GeV (plus Strahlungsschwanz), mit Beamspread wird sie durch den Strahl auf ±3.8 GeV verbreitert. Den Strahlungsschwanz (Photonen) sieht man dann in E_μ allein nicht mehr → für Photon-Analysen den Energieverlust E_beam − E_μ benutzen.
 - **Q²-Form (normiert, mit/ohne):** im ersten Bin (Q² ≈ 10⁻⁵ GeV²) 0.92, sonst ~1.03 konstant. Grund: Der kleinste Winkel ist fest (θ_μ > 0.0316 mrad), damit hängt Q²_min ≈ E²θ²_min von der Strahlenergie ab, und der Beamspread verschmiert die untere Q²-Kante. Weil dort die meisten Events liegen (σ ~ 1/Q⁴), verschiebt die Normierung den Rest um +3 %. Physikalisch also ein Kanteneffekt; für eine Q²-Analyse muss der Beamspread in der Akzeptanz berücksichtigt werden.
+
+## Ursache gefunden: warum in CU Photonen fehlen – Normierung im Unweighting (07.12.)
+
+**Diagnose-Lauf** (Job 4880008, CU mit Generator-Flag `T`, ξ_c = 0.001, nenter 5000, itmx 20, Seed 75472): McMule hat pro Iteration die Events vor dem Resampling (`*.nocres.mme`) und vor dem Unweighting (`*.nounw.mme`) gespeichert (43 GB). Ausgelesen mit `Code/mme_reader/mme_photon_summary.cpp`.
+
+1. **Cell Resampling ist unschuldig:** Die Photon-Gewichte pro Dekade sind vor und nach dem Resampling identisch.
+2. **Der Verlust passiert im Unweighting**, aber nicht durch das Würfeln selbst, sondern durch die **Normierung**: In `UNWEIGHT` (`mctools.f95`) bekommt jedes behaltene Event am Ende das Gewicht `wtavgO` = Σw / (Zahl *aller* Events der Iteration). Damit trägt jede Iteration im fertigen Sample proportional zur Zahl ihrer **überlebenden** Events bei, nicht proportional zu ihrem Wirkungsquerschnitt. Die Zahl der Überlebenden pro Iteration schwankt hier zwischen **2,951 und 211,407** (Faktor 70), weil die Obergrenze w_max jeder Iteration von ihrem größten Einzelgewicht bestimmt wird.
+3. **Wen das trifft:** Iterationen mit einem seltenen Riesengewicht haben eine kleine Effizienz und werden unterdrückt. Genau dort stecken die seltenen Events mit großem Gewicht, z. B. Photonen. Jedes Event zählt am Ende gleich, statt mit seinem Gewicht.
+4. **Quantitativ bestätigt** (Anteil an allen Events):
+
+| E_γ(lab) | korrekt (gewichtet) | erwartet mit McMules Normierung | tatsächlich im CU-Sample |
+|---|---|---|---|
+| 10–100 MeV | 2.69e-5 | 1.08e-5 (0.40×) | 0.84e-5 ± 29 % |
+| 0.1–1 GeV | 2.40e-5 | 2.20e-5 (0.92×) | 2.46e-5 ± 17 % |
+| 1–10 GeV | 3.44e-5 | 3.28e-5 (0.95×) | 3.02e-5 ± 15 % |
+| 10–100 GeV | 3.88e-5 | 2.25e-5 (0.58×) | 1.75e-5 ± 20 % |
+
+   Die McMule-Normierung sagt die CU-Photonzahlen in allen Dekaden im Rahmen der Fehler voraus → **Ursache bestätigt**.
+5. **Q² ist nicht betroffen:** Pro halber Dekade in Q² (10⁻⁵·⁵ bis 10⁻⁰·⁵ GeV²) ist das Verhältnis McMule/korrekt = 1 innerhalb der Fehler (Abweichungen ≤ 0.5 % bei 0.4–2 % Fehler). Myon-Observablen werden von vielen Events mit ähnlichen Gewichten getragen. Für die Zählraten und den Ladungsradius ist das also unkritisch; betroffen sind seltene Events mit großem Gewicht (Photonen).
+6. **Mögliche Abhilfe** (mit Marco klären): eine gemeinsame Obergrenze w_max für alle Iterationen (dann werden die Iterationen richtig gewichtet), oder pro Event das Gewicht Σw/(Zahl der Überlebenden) schreiben und die Iterationen danach gemeinsam unweighten. Übersampeln von R und ein kleines ξ_c verringern das Problem, weil die R-Gewichte kleiner werden und seltener w_max bestimmen.
