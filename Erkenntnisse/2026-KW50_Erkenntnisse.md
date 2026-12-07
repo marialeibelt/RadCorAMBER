@@ -13,6 +13,11 @@ R-only-Integrationen mit E_γ(lab) > Cut, ξ_c = 1, Statistik 10000,25,40000,50,
 
 - **Pro Dekade im Cut kommen konstant 0.69 µb dazu**, von 10 MeV bis 0.1 keV, genau wie vorhergesagt. Das Photonspektrum ist also über 5 Dekaden exakt ~1/k (flach in log E_γ). Die Integration beschreibt weiche Photonen richtig, ohne Abschneiden.
 - Relativ zum Gesamt-Wirkungsquerschnitt (26.2 mb): 2.6·10⁻⁵ pro Dekade. Photonen werden bei kleinerem Cut häufiger, aber nur logarithmisch.
+- **Fit** σ_R(Cut) = a − b · log10(Cut/MeV): **b = 0.6924 ± 0.0005 µb pro Dekade** (χ²/ndf = 2.4; der Schritt 10 keV → 0.1 MeV ist mit 0.700 etwas höher, sonst 0.687–0.693).
+- **Plots** (`Code/plot_photon_cut_scan.py`, `McMule_Results/Figures/07_12_photon_cut_scan/`):
+  - `07_12_photon_cut_scan_logEph.png`: dσ/dlog10(E_γ) für alle Cuts. Oberhalb ihres Cuts liegen alle Läufe exakt aufeinander (Verhältnis zum 0.1-keV-Lauf = 1 ± wenige %), darunter null. Plateau 0.69 µb von 0.1 keV bis ~300 MeV, dann der ISR-Höcker (Maximum ~1.27 µb bei ~7 GeV) und der Abfall bei ~100 GeV.
+  - **Der Lauf ohne Cut ist im weichen Bereich stark verrauscht** (Spitzen bis 17 µb, darunter viele leere Bins), die Läufe mit Cut sind glatt. Grund: Ohne Cut sampelt VEGAS den *subtrahierten* Integranden (Photon-Event − Gegen-Event), der bei kleinem E_γ verschwindet → wenige Punkte mit riesigen Gewichten. Mit Cut gibt es keine Gegen-Events mehr, VEGAS sampelt das echte 1/k-Spektrum → glatt. Das ist derselbe Effekt, der in der Eventgenerierung die weichen Photonen verschwinden lässt (KW49 „Warum VEGAS weiche Photonen kaum sampelt“), hier direkt sichtbar.
+  - `07_12_photon_cut_scan_sigma.png`: σ_R(E_γ > Cut) gegen log10(Cut) mit Geradenfit.
 
 ## ξ_c = 0.001: Ergebnis unabhängig von ξ_c bestätigt (Lauf vom 03.12.)
 
@@ -61,4 +66,7 @@ Skript `Code/plot_xic_comparison.py`, Plots `McMule_Results/Figures/07_12_xic_co
 | φ_γ (phi5) | 1.03 | 1.24 | 500 |
 
 - Alle Myon-Verteilungen und E_γ: NLO0 + R gleich, unabhängig von ξ_c. Die Pieces verschieben sich stark (z. B. bei kleinem θ_μ: R(0.001) ≈ 4× R(1), NLO0 entsprechend kleiner), die Summe nicht.
+- **Was der Summary-Plot (`07_12_xic_summary.png`) zeigt:**
+  - *Links:* Integrierter Wirkungsquerschnitt NLO0 + R relativ zu ξ_c = 1 (Punkte, linke Achse; Abweichungen ≤ 0.002 µb bei 26207 µb, im Rahmen der Fehler) und gleichzeitig die Verschiebung der Pieces (gestrichelt, rechte Achse): R wächst um +0.69 / +2.08 µb, NLO0 sinkt um genau so viel. → Die Pieces verschieben sich um das ~1000-Fache dessen, was sich die Summe ändert.
+  - *Rechts:* Für jede Verteilung das χ²/ndf der Bin-für-Bin-Differenz zwischen ξ_c = 0.1 bzw. 0.001 und ξ_c = 1. ≈ 1 heißt: die Verteilungen sind innerhalb der statistischen Fehler gleich.
 - θ_γ und φ_γ bei 0.001 leicht erhöht (1.2, statistisch ~2–4 σ über 1). Vermutlich unterschätzte Fehler im ξ_c = 1-Lauf: Dort tragen Photon-Events mit kleinem ξ seltene, sehr große Gewichte (siehe KW49 „Warum VEGAS weiche Photonen kaum sampelt“). Keine Auswirkung auf σ oder Myon-Observablen.
