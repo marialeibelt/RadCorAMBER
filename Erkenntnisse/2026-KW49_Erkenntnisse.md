@@ -391,3 +391,18 @@ Minitest (R × 50, 1.7·10⁵ Events, 172 Photon-Events, Photonenergie ins Labor
 - **Gewichtet = physikalisch, auch in den absoluten Zahlen** (σ pro Bin, Zählrate = σ × Luminosität). Schon mit 7 Events stimmt 0.1–1 GeV grob mit der Integration überein.
 - **Gezählt = nur die Sampling-Dichte von VEGAS:** Die Form ist ganz anders (0.1–1 GeV: 4 % statt 26 %). Die Verteilung ändert sich also stark, wenn man die Gewichte berücksichtigt. Physikalisch ist nur die gewichtete.
 - **Übersampeln skaliert die Zahl der R-Punkte überall gleich**, ändert aber nicht, *wo* VEGAS sampelt. Pro Dekade nach unten kommen weiterhin ~10× weniger Punkte, im Minitest gab es kein Photon unter 100 MeV. Ein kleineres ξ_c ändert dagegen die Sampling-Form (oberhalb ξ_c gleich viele Punkte pro Dekade).
+
+## Ergebnis Übersampling-Test: Photonen in CU wiederhergestellt (03.12.)
+
+Job 4879946 (NCU, nenter 5000, itmx 20, R × 50 über `Code/mcmule_oversample`, Integration `evtgen_24_11_NLO0corrected`, ohne Beamspread). Photonen im CU-LHE gezählt und mit der Erwartung aus der Integration (0.69 µb pro Dekade / 26.2 mb) verglichen:
+
+| E_γ(lab) | CU ohne Übersampeln (1.27 M Events) | CU mit R × 50 (1.47 M Events) |
+|---|---|---|
+| 1–10 MeV | 0 von ~33 (0 %) | 10 von ~39 (26 %) |
+| 10–100 MeV | 5 von ~33 (15 %) | 27 von ~39 (70 %) |
+| 100–300 MeV | 3 von ~16 (19 %) | 24 von ~18 (130 ± 27 %) |
+| Photon-Events gesamt | 84 | 172 |
+
+- Mit 50× mehr R-Punkten kommen die Photonen ab ~100 MeV im fertigen, ungewichteten CU-Sample in der physikalisch erwarteten Zahl an. Der Photonverlust ohne Beamspread war also ein **Sampling-Problem** (zu wenige R-Punkte, die Dichte fällt pro Dekade), nicht das Cell Resampling.
+- Unter 100 MeV fehlen weiterhin Photonen, weil die Sampling-Dichte pro Dekade nach unten weiter fällt (Übersampeln ändert die Form nicht). → Test mit ξ_c = 0.001 läuft (Job 4879947).
+- Kosten: Laufzeit wie vorher (CU-Stufe ~1 h). Negative Events: 2 von 1.47 M. Im Resampling werden ~3,500 statt ~70 negative Events pro Iteration behandelt, 0 Zellen zu groß.
