@@ -225,3 +225,22 @@ Die Kurtosis beschreibt die Form einer Verteilung über die Breite hinaus. Exzes
 
 - Für Q² (Ladungsradius) unkritisch (≤ 0.5 %), betroffen sind seltene Events mit großem Gewicht (Photonen).
 - Abhilfe: (1) im eigenen Generator-Programm (`Code/mcmule_oversample`) eine gemeinsame Obergrenze w_max für alle Iterationen oder korrekte Gewichte pro Iteration (Σw / Zahl der Überlebenden) – vorher mit Marco klären; (2) ohne Codeänderung abschwächen mit ξ_c = 0.001 und Übersampeln (kleinere R-Gewichte bestimmen seltener w_max); (3) weniger, größere Iterationen gehen schlecht, weil jede Iteration komplett im Speicher liegt (~5.5 GB bei nenter 5000).
+
+## Integration mit Strahlenergie aus der Strahldatei (08.12., automatisch ausgewertet)
+
+Lauf `evtgen_07_12_beamfile_xi0001_NLO0R` (Job 4880009, `userfile_beamfile.f95`, ξ_c = 0.001, Statistik 20000,25,80000,50, Seeds NLO0 77907 / R 68862), fertig 08.12. 15:49. χ²: NLO0 0.71, R 1.06.
+
+| Lauf | NLO0 [µb] | R [µb] | NLO0 + R [µb] | gegenüber ohne Beamspread |
+|---|---|---|---|---|
+| ohne Beamspread, ξ_c = 1 | 26206.70110(43) | 0.56094(128) | 26207.26203(135) | – |
+| ohne Beamspread, ξ_c = 0.001 | 26204.62458(42) | 2.63950(121) | 26207.26407(128) | – |
+| Gauß σ/E₀ = 3.8 %, ξ_c = 1 | 26320.85638(2992) | 0.56051(137) | 26321.41689(2995) | +0.436 % |
+| **Strahldatei, ξ_c = 0.001** | 26341.85795(932) | 2.63896(125) | **26344.49691(940)** | **+0.524 %** |
+
+- **Strahldatei − Gauß = +23.08 ± 0.03 µb = +0.088 %.** Das ist mehr als die grobe Schätzung vom 07.12. (+0.04 %), lässt sich aber vollständig erklären: Der Wirkungsquerschnitt im festen Winkelbereich (θ_μ > 0.0316 mrad) wird von kleinem Q² dominiert, und Q²_min ≈ E²θ²_min → σ ∝ 1/E² ungefähr. Mittelt man über die Strahlenergie, gilt σ_BS/σ₀ ≈ ⟨(E₀/E)²⟩ ≈ 1 + 3(σ_E/E₀)² − 2(⟨E⟩ − E₀)/E₀:
+  - Gauß (σ_E/E₀ = 3.8 %, ⟨E⟩ = 100 GeV): 3 × 0.038² = **+0.433 %** (gemessen +0.436 %) ✓
+  - Strahldatei (rms 3.984 %, ⟨E⟩ = 99.977 GeV): 3 × 0.03984² + 2 × 0.00023 = 0.476 % + 0.046 % = **+0.522 %** (gemessen +0.524 %) ✓
+  - Der Unterschied zum Gauß kommt also je zur Hälfte von der größeren Breite (rms 3.98 statt 3.80 GeV) und vom etwas tieferen Mittelwert (99.977 statt 100 GeV).
+- **Ebeam-Histogramm** (`McMule_Results/Figures/08_12_ebeam_integration/08_12_ebeam_integration.png`, Skript `Code/plot_ebeam_integration.py`): Die Integration mit Strahldatei hat genau den Bereich 88.69–112.09 GeV und die Form der Strahldatei (rms 3.98 GeV). Der Gauß ist oben spitzer und reicht bis 85/115 GeV. Die σ-gewichteten Verteilungen liegen beide etwas tiefer als die Strahlverteilung (Mittel 99.66 bzw. 99.71 GeV), weil kleinere Strahlenergie einen größeren Wirkungsquerschnitt bedeutet (σ ∝ 1/E²).
+- Die Fehler sind mit Strahldatei 3× kleiner als mit Gauß (0.009 statt 0.030 µb), weil nur eine statt zwei Zufallszahlen für die Strahlenergie gebraucht wird und VEGAS die glattere Abhängigkeit besser abtastet (Vermutung).
+- Die Integration ist damit bereit als Grundlage für die Produktion (nach den Entscheidungen im Meeting und dem `EVENT_DISTANCE`-Test, ToDo 4b).
