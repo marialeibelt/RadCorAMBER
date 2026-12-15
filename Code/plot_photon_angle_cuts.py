@@ -41,8 +41,8 @@ import softphoton_runs as S  # noqa: E402
 apply_style()
 OUT = S.BASE / "McMule_Results/Figures/15_12_soft_photon"
 M_MU, E_MU = 0.1056584, 100.0  # GeV
-VARS = [("logth5", "beam", r"photon angle to the incoming muon ($= z$ axis), lab", r"$\theta_{\gamma\mu}$"),
-        ("logth35", "muon", "photon angle to the outgoing muon, lab", r"$\theta_{\gamma\mu'}$")]
+VARS = [("logth5", "beam", r"photon angle to the incoming muon ($= z$ axis), lab", r"$\theta_{\gamma\mu}$  (log scale)"),
+        ("logth35", "muon", "photon angle to the outgoing muon, lab", r"$\theta_{\gamma\mu'}$  (log scale)")]
 KINDS = [("shape", r"$(1/\sigma)\,d\sigma/d\log_{10}\theta$"),
          ("abs", r"$d\sigma/d\log_{10}\theta$ [µb]")]
 TAGS = {"shape": "normalized", "abs": "not normalized"}
