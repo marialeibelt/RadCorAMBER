@@ -74,6 +74,29 @@ Jedes ungewichtete Event traegt dann σ_NLO / N_tot ≈ 3.7·10⁻⁵ µb.
   die blassen Baender sind auf echte 0.1-Dekaden-Bins zusammengefasst. In der Bildunterschrift erwaehnen.
 - Nicht gleich die echten Events pro feinem Bin: das waeren 0.0182/0.1 = 18 % davon (~340 Events pro Bin auf dem Plateau).
 
+## Cross-Check auf gemeinsamer Energieachse: wo sich die Linien „treffen“ (Plot `15_12_soft_photon_crosscheck_energy.png`, 15.12.)
+
+Plot: x = Grenzenergie (Photon-Cut ε, bzw. ξ_c · 100.5 GeV fuer Vorwaertsphotonen), y = absolute Werte
+R(E_γ > ε), R(ξ_c), NLO0(ξ_c) − σ_NLO, (NLO0 + R)(ξ_c) − σ_NLO.
+
+- **Im Plot kreuzt sich nichts.** Rosa (R(E_γ > ε)) und Orange (R(ξ_c)) liegen ueber den ganzen Bereich aufeinander,
+  Blau ist das Spiegelbild (Summe = 0). Das ist die Aussage: Photon-Cut und FKS-Grenze sind im weichen Bereich dieselbe
+  Funktion der Energie, gleiche Steigung **und** gleicher Achsenabschnitt.
+- **Verlaengert** treffen sich alle drei bei y = 0 rechts ausserhalb des Plots (Fits 15.12.):
+  - R(ξ_c): 0.561 µb bei ξ_c = 1, Steigung −0.6928 µb/Dekade → null bei ξ_c ≈ 6.5 ≙ ~650 GeV.
+  - Photon-Cut: 3.330 µb bei 10 MeV, Steigung −0.6924 → null bei ~640 GeV (gleich im Rahmen der Fehler).
+  - NLO0(ξ_c) − σ_NLO = −R(ξ_c) → gleiche Stelle.
+- **Physikalisch bedeutungslos:** ξ_c ≤ 1 (ξ_max = 0.994), maximale Photonenergie 99.89 GeV → 650 GeV liegt ausserhalb
+  des Phasenraums. Der Punkt ist nur die Bezugsskala des weichen Logarithmus: R ≈ 0.69 µb · log₁₀(E₀/E_b) mit
+  E₀ ≈ 650 GeV.
+- **R(ξ_c = 1) = +0.56 µb ist keine physikalische Groesse**, sondern der Anteil, den das FKS-Schema bei ξ_c = 1 dem
+  R-Teil zuschiebt. Messbar ist nur NLO0 + R (flach).
+- Erwartung fuer die neuen Cut-Laeufe (100 MeV–10 GeV): die Photon-Cut-Punkte weichen dort von der Geraden ab (Hoecker
+  im Spektrum, die Gerade ist nur Extrapolation); die echte Photon-Cut-Kurve erreicht null erst bei ~100 GeV, wo es
+  keine Photonen mehr gibt. R(ξ_c) bleibt per Konstruktion linear in log ξ_c.
+- Missverstaendnis, das man leicht hat (Maria 15.12.): die Linien „muessen sich treffen“ – nein, sie liegen aufeinander;
+  ein Schnittpunkt existiert nur in der unphysikalischen Extrapolation.
+
 ## `EVENT_DISTANCE`: warum eine Untergrenze E₀ im log E_γ-Term?
 
 - Ohne Photon (NLO0, Gegen-Events) ist E_γ = 0 → log = −∞: NaN in der Distanz oder (mit Ersatzwert −99) ~100 Dekaden Abstand zu jedem Photon-Event.

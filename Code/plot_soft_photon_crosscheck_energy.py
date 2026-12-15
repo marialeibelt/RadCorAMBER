@@ -1,18 +1,19 @@
 #!/usr/bin/env python3
-"""Soft-photon cross-check on a common energy axis (2026-12-15; successor of plot_soft_photon_crosscheck.py).
+"""Soft-photon cross-check on a common energy axis, ONE panel (2026-12-15; successor of plot_soft_photon_crosscheck.py).
 
-x axis: boundary energy E_b in the lab
-  - photon-cut runs (R only, E_gamma > eps):   E_b = eps
-  - xi_c runs (NLO0 + R, no cut):               E_b = xi_c * 100.469 GeV (lab energy of a forward photon)
-So a photon cut and "its" xi_c sit at the same x (xi_c = 1e-3 <-> 100 MeV, 1e-5 <-> 1 MeV, ...).
-
-Top: the photon part above the boundary, absolute [ub]
-  - R(E_gamma > eps)                 (photon-cut runs)
-  - R(xi_c)                          (xi_c runs)
-  - sigma_ref - NLO0(xi_c)           (xi_c runs; sigma_ref = (NLO0 + R)(xi_c = 1)) -> lies on R(xi_c) if NLO0 + R is constant
-  Linear fits in log10(E_b) with the own errors of the points; the photon-cut fit only uses eps <= 10 MeV (eikonal region).
-Bottom: R(E_gamma > eps) - R_fit(xi_c at the same E_b): zero where photon cut and FKS boundary are equivalent
-  (eikonal, soft region), non-zero where the real spectrum is no longer eikonal.
+Same four series as the 07_12 plot, but the xi_c points are shifted to their lab energy, so a photon cut and "its"
+xi_c sit at the same x (Maria 15.12.: "xi_c = 1e-5 should lie at the 1 MeV photon cut"):
+  - photon-cut runs (R only, E_gamma > eps):   x = log10(eps / MeV)
+  - xi_c runs (NLO0 + R, no cut):               x = log10(xi_c * 100.469 GeV / MeV)  (lab energy of a forward photon)
+Because the two references (eps = 10 MeV, xi_c = 1) are 4 decades apart on this axis, absolute values are shown
+instead of "change relative to the first point":
+  - R(E_gamma > eps)           [ub]  photon part above the cut
+  - R(xi_c)                    [ub]  photon part above the FKS boundary -> lies on the cut points where both are soft
+  - NLO0(xi_c) - sigma_NLO     [ub]  mirror image of R(xi_c)
+  - (NLO0 + R)(xi_c) - sigma_NLO     stays 0 (FKS: independent of xi_c)
+  sigma_NLO = (NLO0 + R)(xi_c = 1).
+Linear fits in log10(E) with the own errors of the points; the photon-cut fit only uses eps <= 10 MeV (soft region),
+the xi_c fits use all points (R(xi_c) is linear in log xi_c by construction).
 New runs from softphoton_runs.py are included automatically once they are finished.
 
 Output: McMule_Results/Figures/15_12_soft_photon/15_12_soft_photon_crosscheck_energy.png (+ values .txt)
@@ -31,6 +32,9 @@ import softphoton_runs as S  # noqa: E402
 
 apply_style()
 OUT = S.BASE / "McMule_Results/Figures/15_12_soft_photon"
+SOFT_MAX = 10.0   # MeV: photon-cut points used in the fit
+ENAMES = {-6: "1 eV", -5: "10 eV", -4: "0.1 keV", -3: "1 keV", -2: "10 keV", -1: "0.1 MeV", 0: "1 MeV",
+          1: "10 MeV", 2: "100 MeV", 3: "1 GeV", 4: "10 GeV", 5: "100 GeV"}
 
 
 def fit(x, y, e):
@@ -38,88 +42,75 @@ def fit(x, y, e):
     W = np.diag(1 / e ** 2)
     cov = np.linalg.inv(A.T @ W @ A)
     p = cov @ A.T @ W @ y
-    chi2 = float(np.sum(((y - A @ p) / e) ** 2))
-    return p, cov, chi2
+    chi2 = float(np.sum(((A @ p - y) / e) ** 2))
+    return p, np.sqrt(np.diag(cov)), chi2, len(x) - 2
 
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     cuts = S.available_cuts()
     xis = S.available_xis()
-    cut = np.array([[np.log10(c), *S.value(r, "mp2mpR")] for c, _, r in cuts])
-    xr = np.array([[np.log10(x * S.E_PER_XI), *S.value(r, "mp2mpR")] for x, r in xis])
-    xn = np.array([[np.log10(x * S.E_PER_XI), *S.value(r, "mp2mpNLO0")] for x, r in xis])
-    xs = np.array([[np.log10(x * S.E_PER_XI), *S.value(r, "mp2mpNLO0", "mp2mpR")] for x, r in xis])
-    sref, sref_e = xs[0, 1], xs[0, 2]  # xi_c = 1
-    xn_m = np.column_stack([xn[:, 0], sref - xn[:, 1], np.hypot(xn[:, 2], sref_e)])
-    ctrl = None
-    if S.finished(S.CUT_CONTROL[2]):
-        ctrl = S.value(S.CUT_CONTROL[2], "mp2mpR")
+    sig, sig_e = S.value(dict(xis)[1.0], "mp2mpNLO0", "mp2mpR")
 
-    fig, (ax, axd) = plt.subplots(2, 1, figsize=(13, 11), sharex=True, gridspec_kw={"height_ratios": [2.2, 1]})
-    xx = np.linspace(-6.4, 5.3, 100)
-    lines = []
+    xc = np.array([np.log10(c) for c, _, _ in cuts])
+    rc = np.array([S.value(r, "mp2mpR") for _, _, r in cuts])
+    xx = np.array([np.log10(x * S.E_PER_XI) for x, _ in xis])
+    rx = np.array([S.value(r, "mp2mpR") for _, r in xis])
+    nx = np.array([S.value(r, "mp2mpNLO0") for _, r in xis])
+    sx = np.array([S.value(r, "mp2mpNLO0", "mp2mpR") for _, r in xis])
 
-    # xi_c: R(xi_c) and sigma_ref - NLO0(xi_c)
-    pr, cr, chr_ = fit(xr[:, 0], xr[:, 1], xr[:, 2])
-    pn, cn, chn = fit(xn_m[:, 0], xn_m[:, 1], xn_m[:, 2])
-    ps, cs, chs = fit(xs[:, 0], xs[:, 1], xs[:, 2])
-    ndf = len(xr) - 2
-    ax.plot(xx, pr[0] * xx + pr[1], color=COLORS["R"], lw=2, ls="--", zorder=2)
-    ax.errorbar(xr[:, 0], xr[:, 1], yerr=xr[:, 2], fmt="s", ms=11, color=COLORS["R"], capsize=4, zorder=3,
-                label=rf"R($\xi_c$)   fit: +{-pr[0]:.4f} ± {np.sqrt(cr[0, 0]):.4f} µb per decade lower, $\chi^2$/ndf = {chr_:.1f}/{ndf}")
-    ax.errorbar(xn_m[:, 0], xn_m[:, 1], yerr=xn_m[:, 2], fmt="^", ms=8, color=COLORS["F"], capsize=3, zorder=4,
-                label=rf"$\sigma_{{NLO}}$ − NLO0($\xi_c$)   fit: +{-pn[0]:.4f} ± {np.sqrt(cn[0, 0]):.4f} µb per decade lower")
-    # photon cut
-    soft = cut[:, 0] <= 1.0 + 1e-9  # eps <= 10 MeV
-    pc, cc, chc = fit(cut[soft, 0], cut[soft, 1], cut[soft, 2])
-    ax.plot(xx, pc[0] * xx + pc[1], color=COLORS["SUM"], lw=1.5, ls=":", zorder=2)
-    ax.errorbar(cut[:, 0], cut[:, 1], yerr=cut[:, 2], fmt="o", ms=9, color=COLORS["SUM"], capsize=4, zorder=5,
-                label=rf"R($E_\gamma^{{lab}}$ > ε)   fit (ε ≤ 10 MeV): +{-pc[0]:.4f} ± {np.sqrt(cc[0, 0]):.4f} µb per decade lower, "
-                      rf"$\chi^2$/ndf = {chc:.1f}/{soft.sum() - 2}")
-    if ctrl is not None:
-        ax.errorbar([0.0], [ctrl[0]], yerr=[ctrl[1]], fmt="o", ms=14, mfc="none", mec=COLORS["LO"], mew=2, zorder=6,
-                    label=rf"control: R($E_\gamma$ > 1 MeV) with $\xi_c$ = 0.001")
-    ax.set_ylabel("photon part above the boundary [µb]")
-    ax.set_title(r"Photon cut ε vs. FKS boundary $\xi_c$ on a common energy axis", pad=60)
-    ax.legend(fontsize=11, loc="upper right")
-    ax.text(0.02, 0.04,
-            rf"(NLO0 + R)($\xi_c$): slope {ps[0]*1e3:+.2f} ± {np.sqrt(cs[0, 0])*1e3:.2f} nb/decade, "
-            rf"$\chi^2$/ndf = {chs:.1f}/{ndf}  → constant",
-            transform=ax.transAxes, fontsize=12, color=COLORS["LO"])
+    series = [
+        (xc, rc[:, 0], rc[:, 1], xc <= np.log10(SOFT_MAX) + 1e-9,
+         r"R($E_\gamma^{\mathrm{lab}}$ > ε)", COLORS["SUM"], "o", "-"),
+        (xx, rx[:, 0], rx[:, 1], np.ones(len(xx), bool),
+         r"R($\xi_c$)", COLORS["R"], "s", "--"),
+        (xx, nx[:, 0] - sig, np.hypot(nx[:, 1], sig_e), np.ones(len(xx), bool),
+         r"NLO0($\xi_c$) − $\sigma_{NLO}$", COLORS["F"], "^", "--"),
+        (xx, sx[:, 0] - sig, np.hypot(sx[:, 1], sig_e), np.ones(len(xx), bool),
+         r"(NLO0 + R)($\xi_c$) − $\sigma_{NLO}$", COLORS["LO"], "D", ":"),
+    ]
+    xmin = min(xc.min(), xx.min()) - 0.4
+    xmax = max(xc.max(), xx.max()) + 0.4
+    grid = np.linspace(xmin, xmax, 100)
 
-    # top axis: xi_c
-    top = ax.secondary_xaxis("top", functions=(lambda e: e, lambda e: e))
-    kxi = np.arange(-11, 1)
-    top.set_xticks(np.log10(10.0 ** kxi * S.E_PER_XI))
-    top.set_xticklabels([S.fmt_pow10(10.0 ** k) for k in kxi], fontsize=12)
-    top.set_xlabel(r"FKS parameter $\xi_c$, placed at $E_b = \xi_c \cdot 100.5$ GeV (lab energy of a forward photon)", fontsize=13)
+    fig, ax = plt.subplots(figsize=(13, 8.5))
+    lines = [f"sigma_NLO = {sig:.4f} +- {sig_e:.4f} ub"]
+    handles = []
+    for x, y, e, use, label, color, marker, ls in series:
+        p, pe, chi2, ndf = fit(x[use], y[use], e[use])
+        ax.errorbar(x, y, yerr=e, fmt=marker, color=color, ms=10, capsize=4, zorder=3)
+        h, = ax.plot(grid, p[0] * grid + p[1], ls=ls, color=color, lw=2, marker=marker, ms=9,
+                     markevery=[], label=f"{label}\n   slope ({p[0]:+.4f} ± {pe[0]:.4f}) µb per decade")
+        handles.append(h)
+        lines.append(f"{label}: slope {p[0]:+.5f} +- {pe[0]:.5f} ub/decade, chi2/ndf {chi2:.2f}/{ndf}")
+        for xi_, yi, ei in zip(x, y, e):
+            lines.append(f"    x = {xi_:+.3f}  y = {yi:+.5f} +- {ei:.5f} ub")
+    ax.axhline(0, color=COLORS["REF"], lw=1)
 
-    # bottom: photon cut minus the xi_c line at the same energy
-    diff = cut[:, 1] - (pr[0] * cut[:, 0] + pr[1])
-    derr = np.hypot(cut[:, 2], np.sqrt(cr[0, 0] * cut[:, 0] ** 2 + 2 * cr[0, 1] * cut[:, 0] + cr[1, 1]))
-    axd.axhline(0, color=COLORS["REF"], lw=1)
-    axd.errorbar(cut[:, 0], diff, yerr=derr, fmt="o", ms=9, color=COLORS["SUM"], capsize=4)
-    axd.set_ylabel("R(E$_\\gamma$ > ε) − R$_{fit}$($\\xi_c$)\nat the same $E_b$ [µb]", fontsize=14)
-    ticks = np.arange(-6, 6)
-    names = ["1 eV", "10 eV", "0.1 keV", "1 keV", "10 keV", "0.1 MeV", "1 MeV", "10 MeV", "100 MeV", "1 GeV", "10 GeV", "100 GeV"]
-    axd.set_xticks(ticks)
-    axd.set_xticklabels(names, rotation=35, ha="right", fontsize=12)
-    axd.set_xlabel(r"boundary energy $E_b$ (lab): photon cut ε, or $\xi_c \cdot 100.5$ GeV")
-    axd.set_xlim(-6.4, 5.3)
+    # bottom axis: boundary energy (photon cut eps, or xi_c * 100.5 GeV)
+    ticks = np.arange(int(np.ceil(xmin)), int(np.floor(xmax)) + 1)
+    ax.set_xticks(ticks)
+    ax.set_xticklabels([ENAMES.get(int(t), "") for t in ticks], fontsize=14)
+    ax.set_xlabel(r"photon cut ε  (≈ $\xi_c \cdot 100.5$ GeV for forward photons)", fontsize=15)
+    # top axis: xi_c at the same positions
+    top = ax.secondary_xaxis("top", functions=(lambda v: v, lambda v: v))
+    xi_dec = [10.0 ** k for k in range(-12, 1) if xmin <= np.log10(10.0 ** k * S.E_PER_XI) <= xmax]
+    top.set_xticks([np.log10(x * S.E_PER_XI) for x in xi_dec])
+    top.set_xticklabels([S.fmt_pow10(x) for x in xi_dec], fontsize=14)
+    top.set_xlabel(r"FKS parameter $\xi_c$", fontsize=15, labelpad=10)
+    ax.set_xlim(xmin, xmax)
+    ax.set_ylabel("cross section [µb]")
+    ax.set_title("Photon cut and FKS boundary", pad=20)
+    leg_cut = ax.legend(handles=handles[:1], fontsize=12, loc="lower right", title="photon cut ε:",
+                        title_fontsize=13, alignment="left", frameon=True, facecolor="white", framealpha=1.0)
+    ax.add_artist(leg_cut)
+    ax.legend(handles=handles[1:], fontsize=12, loc="upper right", title=r"FKS boundary $\xi_c$:",
+              title_fontsize=13, alignment="left", frameon=True, facecolor="white", framealpha=1.0)
+    ax.tick_params(labelsize=14)
+
     fig.savefig(OUT / "15_12_soft_photon_crosscheck_energy.png")
     plt.close(fig)
-
-    lines.append(f"cut runs used: {[c[1] for c in cuts]}")
-    lines.append(f"xi runs used: {[x[0] for x in xis]}")
-    lines.append(f"R(xi_c) slope {pr[0]:.5f} +- {np.sqrt(cr[0,0]):.5f} ub/decade chi2 {chr_:.2f}/{ndf}")
-    lines.append(f"sigma_ref - NLO0 slope {pn[0]:.5f} +- {np.sqrt(cn[0,0]):.5f}")
-    lines.append(f"(NLO0+R) slope {ps[0]:.6f} +- {np.sqrt(cs[0,0]):.6f} chi2 {chs:.2f}/{ndf}")
-    lines.append(f"R(E>eps) slope (eps<=10 MeV) {-pc[0]:.5f} +- {np.sqrt(cc[0,0]):.5f} chi2 {chc:.2f}/{soft.sum()-2}")
-    for (c, lab, _), d, de, v in zip(cuts, diff, derr, cut):
-        lines.append(f"  eps {lab:>8}: R = {v[1]:.5f} +- {v[2]:.5f}, minus xi_c line: {d:+.5f} +- {de:.5f} ub")
-    if ctrl is not None:
-        lines.append(f"control R(E>1 MeV, xi_c=0.001) = {ctrl[0]:.5f} +- {ctrl[1]:.5f}")
+    lines.append(f"Saved {OUT / '15_12_soft_photon_crosscheck_energy.png'}")
     (OUT / "15_12_soft_photon_crosscheck_energy.txt").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
 
