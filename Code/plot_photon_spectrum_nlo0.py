@@ -7,15 +7,15 @@ x axis: a separate "E_gamma = 0" bin, a gap (really at -infinity), then log10(E_
 Left: broken y axis (bottom = same linear scale as the spectrum, top = zoom on the top of the E_gamma = 0 bin).
 Right: spectrum panel over the full height, same y scale as bottom left; legend in its empty upper part.
 
-- E_gamma = 0 bin (stacked, Maria 15.12.): the piece that ends at the line of cut X has the colour of X
+- E_gamma = 0 bin (stacked, Maria 15.12.): the piece that ends at the line of cut X has the color of X
   ("with E_gamma^min = X the bin reaches up to here"); bottom piece = lowest cut. Above the highest cut: gray up to
-  N_TOT (these photons are in the spectrum for every cut). The spectrum bands use the same colours: the band between
-  two cuts has the colour of the upper cut (it moves into the bin when E_gamma^min is raised to that cut).
+  N_TOT (these photons are in the spectrum for every cut). The spectrum bands use the same colors: the band between
+  two cuts has the color of the upper cut (it moves into the bin when E_gamma^min is raised to that cut).
   Height for a photon cut eps:  sigma_NLO - R(E_gamma > eps).
 - Dashed marks next to the bin: NLO0(xi_c), i.e. the FKS split at xi_c. In the lab the boundary is
   E_gamma = xi_c * 100.5 GeV for a forward photon (xi_c * 0.47 GeV backward in the CMS); the photons here are at
   ~1 mrad, up to ~20 mrad the boundary differs by < 2 %, so xi_c "=" xi_c * 100.5 GeV in the legend;
-  same colour as the photon cut with the same boundary energy.
+  same color as the photon cut with the same boundary energy.
 - Spectrum: every cut run on its own (native binning, no averaging; scaled to events per BIN decades), pale bands =
   events per step of E_gamma^min (lowest-cut run, same native binning).
 New runs from softphoton_runs.py are included automatically once they are finished.
@@ -81,7 +81,7 @@ def main():
     a0b = fig.add_subplot(gs[1, 0], sharex=a0t)   # E=0 bin, bottom (bar runs off the top)
     ab = fig.add_subplot(gs[:, 1])                # spectrum, full height
 
-    # ---- E_gamma = 0 bin, stacked: the piece ending at the line of cut X has the colour of X
+    # ---- E_gamma = 0 bin, stacked: the piece ending at the line of cut X has the color of X
     #      ("with E_gamma^min = X the bin reaches up to here"); above the highest cut: gray, up to N_tot ----
     bw = 0.6
     asc = list(reversed(cuts))                                          # ascending energy
@@ -120,7 +120,7 @@ def main():
         e_lo, e_hi = edges[i], (edges[i - 1] if i > 0 else x.max() + w)
         sel = ok & (x >= e_lo - 1e-9) & (x < e_hi - 1e-9)
         nb = rcut[c] - (rcut[cuts[i - 1][0]] if i > 0 else 0.0)
-        bandcol = S.color_for(cuts[i - 1][0]) if i > 0 else ABOVE_GRAY  # colour of the cut that takes it into the bin
+        bandcol = S.color_for(cuts[i - 1][0]) if i > 0 else ABOVE_GRAY  # color of the cut that takes it into the bin
         ab.fill_between(x[sel], 0, y[sel], step="mid", color=bandcol, alpha=BAND_ALPHA, lw=0)
         ab.axvline(e_lo, ymax=1, color=S.color_for(c), lw=1.0, ls=":")
         txt = f"{nb * to_n / 1e3:.1f}k events\n{nb:.3f} µb"

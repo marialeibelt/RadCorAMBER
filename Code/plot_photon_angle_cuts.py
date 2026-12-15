@@ -2,14 +2,29 @@
 """Photon angular distributions for different lab photon-energy cuts (2026-12-15).
 
 R-only runs with E_gamma > eps (softphoton_runs.CUT_RUNS; new cuts are added automatically once finished).
-Histograms from the userfile (lab frame, log10 of the angle in rad, 500 bins from -7 to -1):
-  logth5  = photon angle to the beam axis
-  logth35 = angle between photon and outgoing muon
-Top row: shape, (1/sigma) dsigma/dlog10(theta), each cut normalised to area 1.
-Bottom row: absolute dsigma/dlog10(theta) [ub].
-Colours as in the other soft-photon plots (colour = cut energy).
+Histograms from the userfile (lab frame, log10 of the angle in rad, 500 bins from -7 to -1 = 0.012 decade, native binning):
+  logth5  = theta_{gamma mu}  : photon angle to the z axis = incoming muon (McMule PSX3_FKS: p1 = (0,0,+p,E),
+                                the boost to the proton rest frame is along z)
+  logth35 = theta_{gamma mu'} : photon angle to the outgoing muon (ql3)
+"normalized":     (1/sigma) dsigma/dlog10(theta), each cut normalized to area 1 -> compares only the shape
+"not normalized": dsigma/dlog10(theta) [ub]
+x axis: theta on a log scale (one axis, in angle units).
 
-Output: McMule_Results/Figures/15_12_soft_photon/15_12_photon_angle_cuts.png
+Black dashed curve (normalized panels): soft-photon (eikonal) limit, muon radiation only (proton neglected),
+  -J^2 = 2 p.p'/((p.k)(p'.k)) - m^2/(p.k)^2 - m^2/(p'.k)^2,  p along z (100 GeV), p' at the muon scattering angle
+  theta_s, averaged over the photon azimuth. For every theta_s the pattern is normalized to area 1 and weighted with
+  the McMule theta_s distribution (histogram th3) of the soft photons only: R(E > lowest cut) - R(E > highest cut).
+  The pattern is symmetric in p <-> p', so the same curve applies to theta_{gamma mu} and theta_{gamma mu'}.
+  Cross-check 15.12. (0.1 keV - 10 MeV slice): peak 1.30 vs 1.27 mrad, <log10 theta> -2.923 vs -2.921,
+  max. deviation ~1 % of the peak height.
+Colors as in the other soft-photon plots (fixed color per cut decade).
+
+Output (McMule_Results/Figures/15_12_soft_photon/):
+  15_12_photon_angle_cuts.png             all four panels
+  15_12_photon_angle_beam_shape.png       single panels (beam = incoming muon, muon = outgoing muon)
+  15_12_photon_angle_beam_abs.png
+  15_12_photon_angle_muon_shape.png
+  15_12_photon_angle_muon_abs.png
 """
 import sys
 from pathlib import Path
@@ -25,48 +40,122 @@ import softphoton_runs as S  # noqa: E402
 
 apply_style()
 OUT = S.BASE / "McMule_Results/Figures/15_12_soft_photon"
-VARS = [("logth5", r"$\log_{10}(\theta_\gamma$ / rad$)$  (photon – beam axis, lab)"),
-        ("logth35", r"$\log_{10}(\theta_{\gamma\mu}$ / rad$)$  (photon – outgoing muon, lab)")]
+M_MU, E_MU = 0.1056584, 100.0  # GeV
+VARS = [("logth5", "beam", r"photon angle to the incoming muon ($= z$ axis), lab", r"$\theta_{\gamma\mu}$"),
+        ("logth35", "muon", "photon angle to the outgoing muon, lab", r"$\theta_{\gamma\mu'}$")]
+KINDS = [("shape", r"$(1/\sigma)\,d\sigma/d\log_{10}\theta$"),
+         ("abs", r"$d\sigma/d\log_{10}\theta$ [µb]")]
+TAGS = {"shape": "normalized", "abs": "not normalized"}
+XTICKS = [1e-6, 1e-5, 1e-4, 1e-3, 1e-2, 1e-1]
+XTICKLABELS = ["1 µrad", "10 µrad", "0.1 mrad", "1 mrad", "10 mrad", "0.1 rad"]
 
 
-def rebin(h, n=4):
-    m = (len(h) // n) * n
-    x = h[:m, 0].reshape(-1, n).mean(1)
-    y = h[:m, 1].reshape(-1, n).mean(1)
-    return x, y
+def load():
+    data, lines = [], []
+    for c, lab, r in S.available_cuts():
+        rec = S.record(r, "mp2mpR")
+        d = {"lab": lab, "col": S.color_for(c), "rec": rec}
+        for name, *_ in VARS:
+            x, y = S.hist(rec, name)[:, :2].T
+            area = np.sum(y) * (x[1] - x[0])
+            d[name] = (x, y, area)
+            lines.append(f"{lab:>8} {name}: area {area:.4f} ub, peak at {10**x[np.argmax(y)]*1e3:.3f} mrad")
+        data.append(d)
+    return data, lines
+
+
+def eikonal_pattern(lt, ths, nphi=256):
+    """dN/dlog10(theta) (unnormalized) of the photon angle to p (along z) for muon deflection ths [rad]."""
+    p = np.sqrt(E_MU**2 - M_MU**2)
+    P1 = np.array([E_MU, 0, 0, p])
+    P3 = np.array([E_MU, p * np.sin(ths), 0, p * np.cos(ths)])
+    p13 = P1[0] * P3[0] - P1[1:] @ P3[1:]
+    phi = np.linspace(0, 2 * np.pi, nphi, endpoint=False)
+    out = np.empty_like(lt)
+    for i, t in enumerate(10.0 ** lt):
+        n = np.stack([np.sin(t) * np.cos(phi), np.sin(t) * np.sin(phi), np.full_like(phi, np.cos(t))])
+        d1, d3 = P1[0] - P1[1:] @ n, P3[0] - P3[1:] @ n
+        out[i] = np.mean(2 * p13 / (d1 * d3) - M_MU**2 / d1**2 - M_MU**2 / d3**2) * t * np.sin(t)
+    return out
+
+
+def eikonal_prediction(data, lt):
+    """Normalized soft-photon prediction, weighted with the McMule muon-angle distribution of the soft photons."""
+    ths = S.hist(data[-1]["rec"], "th3")
+    w = ths[:, 1] - (S.hist(data[0]["rec"], "th3")[:, 1] if len(data) > 1 else 0.0)
+    xs, ws = ths[:, 0].reshape(-1, 10).mean(1), w.reshape(-1, 10).sum(1)   # 50 theta_s bins
+    pred = np.zeros_like(lt)
+    for t, wi in zip(xs, ws):
+        pat = eikonal_pattern(lt, t)
+        pred += wi * pat / np.trapz(pat, lt)
+    return pred / np.trapz(pred, lt)
+
+
+def draw(ax, data, var, kind, xlabel, ylabel, pred=None, legend=True, pred_left=False):
+    for d in data:
+        x, y, area = d[var]
+        ax.step(10.0 ** x, y / area if kind == "shape" else y, where="mid", color=d["col"], lw=1.8, label=d["lab"])
+    if kind == "shape" and pred is not None:
+        hp, = ax.plot(10.0 ** pred[0], pred[1], color="black", ls="--", lw=2.2)
+        ax.add_artist(ax.legend([hp], ["soft-photon limit\n(eikonal)"], fontsize=13,
+                                loc="upper left" if pred_left else "upper right",
+                                bbox_to_anchor=(0.015, 0.97) if pred_left else (0.985, 0.86),
+                                frameon=True, facecolor="white", framealpha=1.0))
+    ax.text(0.97, 0.95, TAGS[kind], transform=ax.transAxes, ha="right", va="top", fontsize=14,
+            bbox=dict(boxstyle="round", facecolor="white", edgecolor="0.7"))
+    ax.spines["right"].set_visible(True)
+    ax.spines["top"].set_visible(True)
+    ax.set_xscale("log")
+    ax.set_xlim(10 ** -6.5, 1e-1)
+    ax.set_xticks(XTICKS)
+    ax.set_xticklabels(XTICKLABELS)
+    ax.minorticks_off()
+    ax.set_ylim(0, 1.12 * max(np.max(d[var][1] / (d[var][2] if kind == "shape" else 1)) for d in data))
+    ax.set_ylabel(ylabel)
+    if xlabel:
+        ax.set_xlabel(xlabel)
+    if legend:
+        leg = ax.legend(handles=ax.get_lines()[:len(data)], title=r"$E_\gamma^{\mathrm{lab}}$ >", title_fontsize=14, fontsize=13, ncol=2,
+                  loc="upper left", alignment="left", frameon=True, facecolor="white", framealpha=1.0)
+        ax.add_artist(leg)
 
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    cuts = S.available_cuts()
-    fig, axes = plt.subplots(2, 2, figsize=(16, 11), sharex="col", gridspec_kw={"height_ratios": [1, 1]})
-    lines = []
-    for c, lab, r in cuts:
-        rec = S.record(r, "mp2mpR")
-        for j, (name, xlabel) in enumerate(VARS):
-            x, y = rebin(S.hist(rec, name))
-            dx = x[1] - x[0]
-            area = np.sum(y) * dx
-            col = S.color_for(c)
-            axes[0, j].step(x, y / area, where="mid", color=col, lw=1.8, label=rf"$E_\gamma$ > {lab}")
-            axes[1, j].step(x, y, where="mid", color=col, lw=1.8)
-            peak = x[np.argmax(y)]
-            lines.append(f"{lab:>8} {name}: area {area:.4f} ub, peak at 10^{peak:.2f} rad = {10**peak*1e3:.3f} mrad")
-    for j, (name, xlabel) in enumerate(VARS):
-        axes[0, j].set_ylabel(r"$(1/\sigma)\,d\sigma/d\log_{10}\theta$")
-        axes[1, j].set_ylabel(r"$d\sigma/d\log_{10}\theta$ [µb]")
-        axes[1, j].set_xlabel(xlabel)
-        axes[1, j].set_xlim(-6.5, -1)
-        top = axes[0, j].secondary_xaxis("top", functions=(lambda v: v, lambda v: v))
-        top.set_xticks([-6, -5, -4, -3, -2, -1])
-        top.set_xticklabels(["1 µrad", "10 µrad", "0.1 mrad", "1 mrad", "10 mrad", "0.1 rad"], fontsize=12)
-    axes[0, 0].set_title("photon angle to the beam axis", fontsize=15, pad=30)
-    axes[0, 1].set_title("angle between photon and outgoing muon", fontsize=15, pad=30)
-    axes[0, 0].legend(fontsize=12, loc="upper left", ncol=2)
-    fig.suptitle("Photon angular distributions for different lab photon-energy cuts (R only, full kinematics)", y=1.0)
+    data, lines = load()
+    lt = np.linspace(-6.5, -1.0, 441)
+    pred = (lt, eikonal_prediction(data, lt))
+    lines.append(f"soft-photon limit: peak at {10**lt[np.argmax(pred[1])]*1e3:.3f} mrad, "
+                 f"<log10 theta> = {np.trapz(lt * pred[1], lt):+.4f}")
+
+    # all four panels
+    fig, axes = plt.subplots(2, 2, figsize=(16, 11), sharex="col")
+    for j, (var, _, title, xlabel) in enumerate(VARS):
+        for i, (kind, ylabel) in enumerate(KINDS):
+            draw(axes[i, j], data, var, kind, xlabel if i == 1 else None, ylabel, pred=pred, legend=False,
+                 pred_left=True)
+        axes[0, j].set_title(title, fontsize=15, pad=12)
+    fig.suptitle("Photon angular distributions for different lab photon-energy cuts (R only)", y=1.03)
+    h = axes[1, 0].get_lines()[:len(data)]
+    l = [d["lab"] for d in data]
+    fig.legend(h, l, title=r"$E_\gamma^{\mathrm{lab}}$ >", title_fontsize=14, fontsize=14, ncol=len(l),
+               loc="upper center", bbox_to_anchor=(0.5, 1.0), frameon=True, facecolor="white", framealpha=1.0)
+    fig.subplots_adjust(top=0.86)
     fig.savefig(OUT / "15_12_photon_angle_cuts.png")
     plt.close(fig)
     lines.append(f"Saved {OUT / '15_12_photon_angle_cuts.png'}")
+
+    # single panels
+    for var, short, title, xlabel in VARS:
+        for kind, ylabel in KINDS:
+            fig, ax = plt.subplots(figsize=(11, 7.5))
+            draw(ax, data, var, kind, xlabel, ylabel, pred=pred)
+            ax.set_title(title, pad=15)
+            ax.tick_params(labelsize=14)
+            f = OUT / f"15_12_photon_angle_{short}_{kind}.png"
+            fig.savefig(f)
+            plt.close(fig)
+            lines.append(f"Saved {f}")
     print("\n".join(lines))
 
 

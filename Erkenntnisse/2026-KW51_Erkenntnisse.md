@@ -97,6 +97,42 @@ R(E_γ > ε), R(ξ_c), NLO0(ξ_c) − σ_NLO, (NLO0 + R)(ξ_c) − σ_NLO.
 - Missverstaendnis, das man leicht hat (Maria 15.12.): die Linien „muessen sich treffen“ – nein, sie liegen aufeinander;
   ein Schnittpunkt existiert nur in der unphysikalischen Extrapolation.
 
+## Photon-Winkelverteilung: warum das Maximum bei ~1.27 mrad und nicht bei 1/γ liegt (Plots `15_12_photon_angle_*.png`, 15.12.)
+
+Groessen (Lab, Userfile): θ_γμ = Winkel Photon – z-Achse = einlaufendes Myon (McMule `PSX3_FKS`: p1 = (0,0,+p,E),
+Boost ins Protonruhesystem entlang z), θ_γμ' = Winkel Photon – auslaufendes Myon (`ql3`).
+Geplottet wird dσ/dlog₁₀θ (log-Achse, weil die Verteilung ueber ~3 Dekaden geht).
+
+- **1/γ_μ = m_μ/E_μ = 1.06 mrad ist die Breite des Abstrahlkegels, nicht automatisch die Lage des Maximums.**
+- Schritt 1 – ein einzelnes Teilchen (nur Erzeugung oder nur Vernichtung): dN/dΩ ∝ θ²/(θ²+γ⁻²)², Loch genau nach vorne
+  („dead cone“), Maximum pro Raumwinkel bei θ = 1/γ. Das ist das Lehrbuchbild.
+- Schritt 2 – unser Fall: dasselbe Myon kommt rein und geht raus, nur um θ_s abgelenkt (Median 0.25 mrad < 1/γ).
+  Eikonalfaktor −J² = 2p·p'/((p·k)(p'·k)) − m²/(p·k)² − m²/(p'·k)²; fuer θ_s = 0 waere J = 0 (keine Ablenkung, keine
+  Strahlung). Fuer kleines θ_s (azimutgemittelt, numerisch auf 0.15 % geprueft):
+  dN/dΩ ∝ (1 + γ⁴θ⁴)/(1 + γ²θ²)⁴ → **kein Loch nach vorne**, flach bis ~1/γ, danach Abfall ∝ θ⁻⁶ … θ⁻⁴.
+  McMule bestaetigt das (dσ/dΩ relativ, 0.1 keV-Lauf): 0.51 / 0.49 / 0.31 / 0.11 / 0.03 bei 0.05 / 0.2 / 0.5 / 1.06 / 2 mrad.
+- Schritt 3 – Plot pro log θ: Anzahl im Ring ∝ dN/dΩ · θ² → dN/dlogθ ∝ γ²θ²(1+γ⁴θ⁴)/(1+γ²θ²)⁴.
+  Diese Funktion ist **exakt symmetrisch in log θ um θ = 1/γ** (x → 1/x mit x = γ²θ²) und hat dort ihr Maximum.
+  Sie ist oben aber extrem flach: zwischen 0.7/γ und 1.4/γ (0.74–1.48 mrad) aendert sie sich nur um ~1.5 %.
+- Schritt 4 – Mischung der Streuwinkel: groessere Ablenkung → breiterer Kegel. Anteile der weichen Photonen
+  (0.1 keV–10 MeV) und Maxima pro Gruppe (Eikonalrechnung, θ_s-Gewichte aus McMule): θ_s < 0.3 mrad 54 % (~0.9–1.05 mrad,
+  flache Spitze), 0.3–1 mrad 27 %, 1–2 mrad 12 % (1.30 mrad), 2–4 mrad 7 % (2.05 mrad). Die ~20 % stark gestreuten
+  Ereignisse kippen die flache Spitze nach rechts → **Maximum 1.27 mrad, Mittel ⟨θ⟩ = 1.20 mrad**.
+- **Verifikation:** Eikonalvorhersage (nur Myon-Abstrahlung, Proton vernachlaessigt), gewichtet mit der
+  McMule-θ_s-Verteilung der weichen Photonen, vs. McMule-Slice 0.1 keV–10 MeV: Maximum 1.30 vs 1.27 mrad,
+  ⟨log₁₀θ⟩ −2.923 vs −2.921, max. Abweichung ~1 % der Peakhoehe (beide Winkel). Kurve ist jetzt im Plot
+  („soft-photon limit (eikonal)“).
+- **θ_γμ vs θ_γμ':** Eikonalfaktor symmetrisch in p ↔ p' → fuer weiche Photonen identische Verteilungen (beide ⟨θ⟩ 1.20 mrad).
+  Unterschied nur durch Photonen > 10 MeV: zur z-Achse ⟨θ⟩ 1.199 mrad (wie weich), zum auslaufenden Myon 1.339 mrad.
+  Da jede kumulative Kurve (E > ε) diese harten Photonen enthaelt, liegen die McMule-Kurven im θ_γμ'-Panel leicht rechts
+  von der Eikonalkurve. Ursache der Verschiebung bei harten Photonen noch offen → mit 100 MeV–10 GeV-Laeufen pruefen.
+- **Form unabhaengig von ε im weichen Bereich:** alle Dekaden-Slices (0.1 keV … 10 MeV) haben im Rahmen der Fehler
+  dieselbe Form (⟨θ⟩ 1.19–1.22 mrad, Fehler ~0.5–1 %); Flaechen wachsen um ~0.69 µb pro Dekade.
+  → Die Wahl von ε aendert nur die Normierung, nicht die Richtung der Photonen.
+- Literatur fuer die Arbeit (selbst pruefen): Eikonalfaktor/soft bremsstrahlung Peskin & Schroeder Kap. 6.1;
+  relativistische Abstrahlung, Kegel ~1/γ: Jackson Kap. 14.
+- Skript: `Code/plot_photon_angle_cuts.py` (Eikonalrechnung eingebaut).
+
 ## `EVENT_DISTANCE`: warum eine Untergrenze E₀ im log E_γ-Term?
 
 - Ohne Photon (NLO0, Gegen-Events) ist E_γ = 0 → log = −∞: NaN in der Distanz oder (mit Ersatzwert −99) ~100 Dekaden Abstand zu jedem Photon-Event.

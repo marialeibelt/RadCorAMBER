@@ -3,7 +3,7 @@
 All runs: full kinematics 0.0316-4 mrad, no beam spread, event-generator build.
 - CUT_RUNS: R only, lab photon cut E_gamma > eps (userfile_Ronly_Ecut<eps>.f95). The cut removes all
   FKS counter-events, so the value is R(E_gamma > eps), independent of xi_c.
-- XI_RUNS: NLO0 + R without photon cut (userfile.f95), FKS parameter xi_c (normalised, xinormcut).
+- XI_RUNS: NLO0 + R without photon cut (userfile.f95), FKS parameter xi_c (normalized, xinormcut).
 
 Runs that are not finished yet (worker log without "Job finished" or no .mcmule file) are skipped,
 so the plots grow automatically when new runs finish.
@@ -53,7 +53,7 @@ XI_RUNS = [  # (xi_c, run)
     (1e-11, "evtgen_15_12_xi1e-11_NLO0R"),
 ]
 
-# colour by boundary energy: one fixed colour per decade log10(E/MeV) = -6 (1 eV) ... 5 (100 GeV).
+# color by boundary energy: one fixed color per decade log10(E/MeV) = -6 (1 eV) ... 5 (100 GeV).
 # Repo palette (#19866B, #477E9E, #9772B5, #C2397F, #E6912E) as anchors, neighbours differ in hue AND lightness
 # (a continuous colormap made 1 MeV and 10 MeV indistinguishable, Maria 15.12.).
 DECADE_COLORS = {
