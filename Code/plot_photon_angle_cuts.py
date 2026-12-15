@@ -21,6 +21,7 @@ Colors as in the other soft-photon plots (fixed color per cut decade).
 
 Output (McMule_Results/Figures/15_12_soft_photon/):
   15_12_photon_angle_cuts.png             all four panels
+  15_12_photon_angle_cuts_linear.png      same with linear axes (dsigma/dtheta vs theta, 0-6 mrad), overview only
   15_12_photon_angle_beam_shape.png       single panels (beam = incoming muon, muon = outgoing muon)
   15_12_photon_angle_beam_abs.png
   15_12_photon_angle_muon_shape.png
@@ -144,6 +145,39 @@ def main():
     fig.savefig(OUT / "15_12_photon_angle_cuts.png")
     plt.close(fig)
     lines.append(f"Saved {OUT / '15_12_photon_angle_cuts.png'}")
+
+    # overview with linear axes (comparison only, no single panels): dsigma/dtheta = dsigma/dlog10(theta) / (theta ln10)
+    fig, axes = plt.subplots(2, 2, figsize=(16, 11), sharex="col")
+    for j, (var, _, title, xlabel) in enumerate(VARS):
+        for i, (kind, _) in enumerate(KINDS):
+            ax = axes[i, j]
+            for d in data:
+                x, y, area = d[var]
+                th = 10.0 ** x * 1e3                                       # mrad
+                yy = (y / area if kind == "shape" else y) / (th * np.log(10))
+                ax.plot(th, yy, color=d["col"], lw=1.6, label=d["lab"])
+            if kind == "shape":
+                th = 10.0 ** pred[0] * 1e3
+                ax.plot(th, pred[1] / (th * np.log(10)), color="black", ls="--", lw=2.2, label="soft-photon limit")
+            ax.text(0.97, 0.95, TAGS[kind], transform=ax.transAxes, ha="right", va="top", fontsize=14,
+                    bbox=dict(boxstyle="round", facecolor="white", edgecolor="0.7"))
+            ax.spines["right"].set_visible(True)
+            ax.spines["top"].set_visible(True)
+            ax.set_xlim(0, 6)
+            ax.set_ylim(bottom=0)
+            ax.set_ylabel(r"$(1/\sigma)\,d\sigma/d\theta$ [1/mrad]" if kind == "shape" else r"$d\sigma/d\theta$ [µb/mrad]")
+            if i == 1:
+                ax.set_xlabel(xlabel.replace("(log scale)", "[mrad]  (linear)"))
+        axes[0, j].set_title(title, fontsize=15, pad=12)
+    fig.suptitle("Photon angular distributions, linear axes (comparison to the log-scale version)", y=1.03)
+    h = axes[0, 0].get_lines()
+    fig.legend(h, [l.get_label() for l in h], title=r"$E_\gamma^{\mathrm{lab}}$ >", title_fontsize=14, fontsize=14,
+               ncol=len(h), loc="upper center", bbox_to_anchor=(0.5, 1.0), frameon=True, facecolor="white",
+               framealpha=1.0)
+    fig.subplots_adjust(top=0.86)
+    fig.savefig(OUT / "15_12_photon_angle_cuts_linear.png")
+    plt.close(fig)
+    lines.append(f"Saved {OUT / '15_12_photon_angle_cuts_linear.png'}")
 
     # single panels
     for var, short, title, xlabel in VARS:
