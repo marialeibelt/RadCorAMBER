@@ -1,0 +1,70 @@
+# Erkenntnisse KW51 (14.–20.12.2026)
+
+Gesammelt aus den Gespraechen seit 10.12. Alle Zahlen fuer E_μ = 100 GeV, ohne Beamspread.
+
+## Was ist ξ, was ist E*_γ – und wie haengt das mit der Laborenergie zusammen?
+
+- **E*_γ** = Photonenergie im **Schwerpunktsystem** (CMS) von einlaufendem Myon + Proton. Dort wuerfelt McMule das Photon:
+  `mcmule-event-generator/pre/phase_space.f95`, `PSX3_FKS` (Z. 1717–1720): `q3 = 0.5*sqrt(scms)*xi3*q3` → **ξ = 2E*_γ/√s**.
+- **ξ_c aus dem Menue ist normiert:** `src/integrands.f95` (Fall `mp2mpR`, Z. 1452) `xicut = xinormcut*(1.-(me+mm)**2/scms)` → ξ_cut = ξ_c · ξ_max,
+  ξ_max = 1 − (m_μ+m_p)²/s = **0.9942**. ξ_c = 1 heisst „ganzer Phasenraum“.
+- s = 188.5 GeV², √s = 13.73 GeV, γ = 7.35. Lorentz-invariant: E*_γ = k·P/√s mit P = p_μ + p_p, also
+  **ξ = 2 E_γ^lab (E_tot − p_μ cos θ_lab) / s**, E_tot = E_μ + m_p.
+- Umrechnungsfaktor E_γ^lab pro Einheit ξ: θ_lab = 0: 100.5 GeV; 4 mrad: 100.4; 10 mrad: 99.9; 30 mrad: 95.9; 100 mrad: 65.6;
+  θ* = 90°: 50.5 GeV; θ* = 180°: 0.47 GeV (Faktor ~200 je nach Richtung).
+- **100.5 GeV ist nur ein Faktor, keine Energie:** ξ erreicht hoechstens ξ_max = 0.9942 → E_γ^lab,max = **99.89 GeV** < E_μ.
+- Vorwaerts (θ_lab ≈ 0): ξ ≈ E_γ^lab / E_μ, also **ξ_c ↔ ε = ξ_c · 100.5 GeV** (10⁻³ ↔ 100 MeV, 10⁻⁵ ↔ 1 MeV, 10⁻⁹ ↔ 0.1 keV, 10⁻¹¹ ↔ 1 eV).
+  Fuer Myon-Bremsstrahlung (fast kollinear zum Myon, θ_μ ≤ 4 mrad) gut auf < 1 %.
+
+## Was die ξ_c-Steigung im Soft-Photon-Cross-Check wirklich misst
+
+- FKS: R(ξ_c) = ∫ [f(ξ) − θ(ξ_c − ξ) f(0)] dξ/ξ; f(0) = Eikonal-Limit × LO. Eine Dekade in ξ_c verschiebt nur die Grenze des Gegenterms ∝ 1/ξ
+  → R aendert sich pro Dekade **immer** um f(0)·ln 10, unabhaengig davon, wo ξ_c liegt. NLO0 enthaelt denselben Term mit umgekehrtem Vorzeichen.
+- Beleg: R(ξ_c) aendert sich zwischen ξ_c = 1 und 0.1 um 0.694 µb, das echte Spektrum hat in der Dekade 10–100 GeV aber 0.821 µb.
+- Der Photon-Cut-Scan (0.1 keV–10 MeV) misst dagegen das **echte** Spektrum, das dort eikonal ist → gleiche Steigung 0.692 µb/Dekade.
+  Aussage des Plots: Das Real-Matrixelement verhaelt sich bei kleinen E_γ genau wie der FKS-Gegenterm.
+- **ξ_c passend zu ε waehlen** (Abschaetzung aus vorhandenen Laeufen, genaue Werte aus den Laeufen vom 15.12.):
+  R(ξ_c) − R(E_γ > ε) ≈ 0.003 µb (10⁻⁴ ↔ 10 MeV), 0.002 µb (10⁻³ ↔ 100 MeV), 0.03 µb (0.01 ↔ 1 GeV), 0.43 µb (0.1 ↔ 10 GeV).
+  → Im eikonalen Bereich (bis ~100 MeV) passt die Zuordnung auf ~10⁻⁷ von σ, darueber nicht mehr (Hoecker im Spektrum bei 1–10 GeV).
+- Fit im Cross-Check-Skript: Es zieht den Referenzpunkt ab und rechnet dessen Fehler in jeden Punkt ein (doppelt gezaehlt, Korrelation ignoriert).
+  Richtig: Rohwerte mit eigenen Fehlern fitten. Steigungen aendern sich nicht (0.6924 ± 0.0005, 0.6928 ± 0.0006, −0.6922 ± 0.0002, Summe +0.0006 ± 0.0006 µb/Dekade),
+  nur die Fehler (~20 % kleiner). Photon-Cut-Scan: χ²/ndf = 9.6/4 (eine Dekade 0.1 MeV → 10 keV mit 0.700 statt ~0.69, ~2.5 σ, vermutlich Statistik).
+
+## Photon-Cut: wann ist er „egal“?
+
+- R allein ist nur mit Cut endlich; R(E_γ > ε) ist eine physikalische Groesse.
+- **NLO0(ξ_c) + R(E_γ > ε) zaehlt doppelt**, wenn ε < ξ_c · 100 GeV: NLO0 enthaelt die weichen Photonen bis ξ_c schon, der Cut wirft in R auch alle
+  Gegen-Events weg. Mit ξ_c = 0.001: ε = 0.1 keV → R(E_γ>ε) − R(ξ_c) = 6.789 − 2.640 = **+4.15 µb** (1.6·10⁻⁴ von σ), ε = 1 eV → ~+5.5 µb.
+- **Variante B (exakt):** Photon-Sample R(E_γ > ε) (nur echte Photonen, alle Gewichte positiv) + Rest-Sample NLO0 + R(E_γ < ε) (Gegen-Events mit
+  E_γ = 0 bleiben drin) = σ_NLO fuer jedes ε. Mit ξ_c = ε/100.5 GeV bleibt der R-Anteil im Rest-Sample winzig (kaum negative Events).
+  Dann ist ε wirklich egal, solange es unter der Nachweisschwelle liegt. Folgen: Photon-Defizit aus dem Unweighting betrifft das Photon-Sample nicht,
+  Uebersampeln unnoetig, eigenes Photon-Studien-Sample unnoetig, im Rest-Sample ist der Photon-Term in `EVENT_DISTANCE` mit E₀ = ε immer null.
+- Erwartete Photon-Events bei 700 M (700 M × σ_R(E_γ > ε)/σ_NLO, σ_NLO = 26207 µb): > 1 MeV ~107,000, > 10 MeV ~89,000, > 100 MeV ~70,000, > 1 GeV ~51,000;
+  pro Dekade 1 MeV–100 MeV ~18,500, 0.1–1 GeV ~19,200, 1–10 GeV ~29,200, 10–100 GeV ~21,900. Bisherige CU-Samples (ξ_c = 1): ~6·10⁻⁵ Photon-Events
+  pro Event = ~45 % der Erwartung fuer > 10 MeV; ξ_c = 0.001: ~67 %.
+
+## `EVENT_DISTANCE`: warum eine Untergrenze E₀ im log E_γ-Term?
+
+- Ohne Photon (NLO0, Gegen-Events) ist E_γ = 0 → log = −∞: NaN in der Distanz oder (mit Ersatzwert −99) ~100 Dekaden Abstand zu jedem Photon-Event.
+  Dann koennen weiche Photon-Events (positiv, gross) nie mit ihren Gegen-Events (negativ, gross) verrechnet werden – genau dafuer ist das Resampling da.
+- Ausserdem waeren 1-eV- und 1-keV-Photonen 3 Dekaden auseinander, obwohl beide unsichtbar sind.
+- E₀ = ε heisst: darunter zaehlt ein Photon wie kein Photon. Reine Absicherung, macht nichts schlechter.
+
+## TGEANT: Zeitfenster, Absorber und TPC (verifiziert im Code)
+
+- `settings_Mary_root.xml`: `beamFlux` 0.002/ns (2 MHz), `timeGate` 104280 ns, `saveHitsOutsideTimeWindow` false, `timeWindowToSaveHits` 1000 ns.
+- **TPC ist vom ±1-µs-Hit-Fenster ausgenommen:** `TGEANT/src/simulation/general/src/T4SensitiveDetector.cc` Z. 95–101 („Ignore hits outside of a
+  +-1 us time window for all detectors except TPC“) → TPC bekommt ihr volles Driftfenster ±104 µs (~417 Pile-up-Myonen).
+- **Absorber:** `T4GasH2TargetSensitiveDetector.hh` Z. 68: stoppt Pile-up-Teilchen *nach der TPC*, die in ein anderes Zeitfenster gehoeren.
+  Hinter dem Target kommen nur die ~4 Myonen aus ±1 µs an.
+- **Warum ±1 µs fuer den Rest:** Martins Schaetzung der Kalorimeter-Signallaenge 100–1000 ns → 1 µs = oberes Ende (eher zu viel Pile-up als zu wenig).
+  TGEANT warnt selbst bei Hit-Fenstern < 500 ns, weil Teilchen ~200 ns durch den Aufbau brauchen (`T4SensitiveDetector.cc` Z. 74–77).
+- Machbar: 16 min + 144 MB pro 1000 Events → 700 M: ~190,000 CPU-h. Martins Variante (Absorber aus) mit 104 µs: ~6 h/Batch → ~4.2 Mio CPU-h.
+
+## Technisches
+
+- `pymule create` schreibt bei NLO0 auch im nicht-interaktiven Modus ξ = 1.0 ins Menue → immer von Hand korrigieren.
+- McMule hat fuer `mp2mpR` keinen technischen Soft-Cut (`softcut = -1`, Marco 02.12.) → keine eingebaute Untergrenze fuer kleine ξ_c.
+- Mehrere Integrationsjobs ohne Warten abschicken: `commands/submit_mcmule_gen4vecs_env.sh` mit
+  `qsub -v USERFILE=…,OUTPUTFOLDER=… commands/submit_mcmule_gen4vecs_env.sh` (aus einer Login-Shell, damit gfortran aus spack mitkommt).
+- VEGAS-χ² in AMBER-Kinematik: alte Laeufe hatten 25 × 20 M + 50 × 80 M Punkte pro Piece; mehr Punkte senken χ² nicht.
