@@ -43,6 +43,37 @@ Gesammelt aus den Gespraechen seit 10.12. Alle Zahlen fuer E_μ = 100 GeV, ohne 
   pro Dekade 1 MeV–100 MeV ~18,500, 0.1–1 GeV ~19,200, 1–10 GeV ~29,200, 10–100 GeV ~21,900. Bisherige CU-Samples (ξ_c = 1): ~6·10⁻⁵ Photon-Events
   pro Event = ~45 % der Erwartung fuer > 10 MeV; ξ_c = 0.001: ~67 %.
 
+## Von Wirkungsquerschnitten zu Events (Plot `15_12_photon_spectrum_nlo0.png`, 15.12.)
+
+McMule liefert keine Events, sondern Wirkungsquerschnitte: integrierte Werte (µb) und differentielle Histogramme
+(µb pro Einheit der Variable). Events sind die **erwartete Anzahl bei ungewichteter Erzeugung von N_tot Events**:
+
+  N_bin = σ_bin / σ_NLO · N_tot,  hier N_tot = 700 M, σ_NLO = 26,207 µb (100 GeV fest, 0.0316–4 mrad, ξ_c = 1).
+
+Jedes ungewichtete Event traegt dann σ_NLO / N_tot ≈ 3.7·10⁻⁵ µb.
+
+- **Spektrum:** Das `logEph`-Histogramm ist dσ/dlog₁₀E_γ in µb pro Dekade (Wert = Bin-Inhalt / Bin-Breite).
+  σ in einem Bin der Breite Δ: σ_bin = (dσ/dlog₁₀E_γ) · Δ. Im Plot ist Δ = 0.1 Dekade, das Plateau liegt bei
+  0.692 µb/Dekade → 0.0692 µb pro Bin → **~1,850 Events pro 0.1 Dekade** (~18.5k pro Dekade).
+- **E_γ=0-Bin:** aus den integrierten Werten, nicht aus einem Histogramm.
+  Fuer einen Photon-Cut ε: σ(E_γ=0-Bin) = σ_NLO − R(E_γ > ε); fuer NLO0: σ = NLO0(ξ_c). Dann dieselbe Umrechnung.
+  Bei ε = 0.1 keV: 699.82 M Events; pro Dekade tieferem ε wandern ~18.5k Events vom E_γ=0-Bin ins Spektrum.
+- **Statistik:** Die Zahl ist ein Erwartungswert. Ein echtes Sample schwankt darum mit Poisson-Fehler √N,
+  z. B. ±43 (2 %) bei 1,850 Events pro Bin.
+- **Netto-Events:** Im E_γ=0-Bin stecken auch die negativ gewichteten Counter-Events (R bei E_γ = 0) bzw. negative
+  NLO0-Beitraege. „Events“ heisst dort positive minus negative Events (vgl. Entscheidung 1e: negative Events als eigenes
+  Sample, dann abziehen).
+- **Gueltigkeit:** Die Zahlen gelten fuer 100 GeV fest und 0.0316–4 mrad. Mit Strahlenergieverteilung und
+  AMBER-Kinematik (0.316–2 mrad) aendern sich σ_NLO und die Anteile → mit den neuen Laeufen neu rechnen.
+
+**Binbreite im Plot:**
+- Die farbigen Linien sind die einzelnen Laeufe in ihrer eigenen Aufloesung: 500 Bins von log₁₀(E/MeV) = −4 bis 5.1,
+  also **Δ = 0.0182 Dekade** (die 6 alten Cut-Laeufe). Die neuen Laeufe (Userfiles mit min −7) haben 500 Bins von −7
+  bis 5.1, also Δ = 0.0242 Dekade.
+- Alle Linien sind trotzdem auf „Events pro 0.1 Dekade“ skaliert (Dichte · 0.1), damit sie vergleichbar sind;
+  die blassen Baender sind auf echte 0.1-Dekaden-Bins zusammengefasst. In der Bildunterschrift erwaehnen.
+- Nicht gleich die echten Events pro feinem Bin: das waeren 0.0182/0.1 = 18 % davon (~340 Events pro Bin auf dem Plateau).
+
 ## `EVENT_DISTANCE`: warum eine Untergrenze E₀ im log E_γ-Term?
 
 - Ohne Photon (NLO0, Gegen-Events) ist E_γ = 0 → log = −∞: NaN in der Distanz oder (mit Ersatzwert −99) ~100 Dekaden Abstand zu jedem Photon-Event.
