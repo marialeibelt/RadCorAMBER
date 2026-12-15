@@ -47,6 +47,15 @@ VARS = [("logth5", "beam", r"photon angle to the incoming muon ($= z$ axis), lab
 KINDS = [("shape", r"$(1/\sigma)\,d\sigma/d\log_{10}\theta$"),
          ("abs", r"$d\sigma/d\log_{10}\theta$ [µb]")]
 TAGS = {"shape": "normalized", "abs": "not normalized"}
+
+
+def ylab(kind, xlabel, log=True):
+    """y label with the angle symbol of the panel, e.g. dsigma/dlog10(theta_gamma mu)."""
+    sym = xlabel.split("$")[1]
+    d = rf"d\log_{{10}}{sym}" if log else rf"d{sym}"
+    if kind == "shape":
+        return rf"$(1/\sigma)\,d\sigma/{d}$" + ("" if log else " [1/mrad]")
+    return rf"$d\sigma/{d}$ " + ("[µb]" if log else "[µb/mrad]")
 XTICKS = [1e-6, 1e-5, 1e-4, 1e-3, 1e-2, 1e-1]
 XTICKLABELS = ["1 µrad", "10 µrad", "0.1 mrad", "1 mrad", "10 mrad", "0.1 rad"]
 
@@ -112,7 +121,7 @@ def draw(ax, data, var, kind, xlabel, ylabel, pred=None, legend=True, pred_left=
     ax.set_xticklabels(XTICKLABELS)
     ax.minorticks_off()
     ax.set_ylim(0, 1.12 * max(np.max(d[var][1] / (d[var][2] if kind == "shape" else 1)) for d in data))
-    ax.set_ylabel(ylabel)
+    ax.set_ylabel(ylab(kind, VARS[[v[0] for v in VARS].index(var)][3]))
     if xlabel:
         ax.set_xlabel(xlabel)
     if legend:
@@ -155,7 +164,7 @@ def main():
                 x, y, area = d[var]
                 th = 10.0 ** x * 1e3                                       # mrad
                 yy = (y / area if kind == "shape" else y) / (th * np.log(10))
-                ax.plot(th, yy, color=d["col"], lw=1.6, label=d["lab"])
+                ax.step(th, yy, where="mid", color=d["col"], lw=1.6, label=d["lab"])
             if kind == "shape":
                 th = 10.0 ** pred[0] * 1e3
                 ax.plot(th, pred[1] / (th * np.log(10)), color="black", ls="--", lw=2.2, label="soft-photon limit")
@@ -165,11 +174,11 @@ def main():
             ax.spines["top"].set_visible(True)
             ax.set_xlim(0, 6)
             ax.set_ylim(bottom=0)
-            ax.set_ylabel(r"$(1/\sigma)\,d\sigma/d\theta$ [1/mrad]" if kind == "shape" else r"$d\sigma/d\theta$ [µb/mrad]")
+            ax.set_ylabel(ylab(kind, xlabel, log=False))
             if i == 1:
-                ax.set_xlabel(xlabel.replace("(log scale)", "[mrad]  (linear)"))
+                ax.set_xlabel(xlabel.replace("(log scale)", "[mrad]"))
         axes[0, j].set_title(title, fontsize=15, pad=12)
-    fig.suptitle("Photon angular distributions, linear axes (comparison to the log-scale version)", y=1.03)
+    fig.suptitle("Photon angular distributions for different lab photon-energy cuts (R only)", y=1.03)
     h = axes[0, 0].get_lines()
     fig.legend(h, [l.get_label() for l in h], title=r"$E_\gamma^{\mathrm{lab}}$ >", title_fontsize=14, fontsize=14,
                ncol=len(h), loc="upper center", bbox_to_anchor=(0.5, 1.0), frameon=True, facecolor="white",
