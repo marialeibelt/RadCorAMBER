@@ -133,6 +133,33 @@ Geplottet wird dσ/dlog₁₀θ (log-Achse, weil die Verteilung ueber ~3 Dekaden
   relativistische Abstrahlung, Kegel ~1/γ: Jackson Kap. 14.
 - Skript: `Code/plot_photon_angle_cuts.py` (Eikonalrechnung eingebaut).
 
+## Harte Photonen (> 10 MeV) in den Winkelverteilungen: schmaler und relativ zu μ' verschoben (15.12.)
+
+Ausgangsfrage (Maria): Warum liegen im normierten log-Plot alle McMule-Kurven ueber der Eikonalkurve, warum werden sie
+mit hoeherem Photon-Cut spitzer, und warum weichen sie im θ_γμ'-Panel staerker ab?
+
+- **Jede Kurve „E_γ > ε“ ist eine Mischung**: immer dieselben 3.33 µb Photonen > 10 MeV plus die weichen Photonen
+  zwischen ε und 10 MeV. Anteil harter Photonen: 100 % (Cut 10 MeV), 83 % (1 MeV), 49 % (0.1 keV).
+- **Breite** (Standardabweichung von log₁₀θ, aus den McMule-Histogrammen; weiche Slices = Differenz zweier Cut-Laeufe):
+
+  | Photonen | ⟨θ_γμ⟩ | Breite θ_γμ | ⟨θ_γμ'⟩ | Breite θ_γμ' |
+  |---|---|---|---|---|
+  | > 10 MeV (hart) | 1.199 mrad | 0.419 dec | 1.339 mrad | 0.415 dec |
+  | jede weiche Dekade 0.1 keV … 10 MeV | 1.19–1.22 mrad | 0.432–0.435 dec | 1.19–1.21 mrad | 0.431–0.435 dec |
+
+- **Harte Photonen sind ~3 % schmaler verteilt** (beide Winkel) → bei Flaeche 1 hoeherer Peak. Je hoeher der Cut, desto
+  groesser der harte Anteil → Kurve spitzer. Die Eikonalkurve beschreibt nur weiche Photonen → breiteste, niedrigste Kurve.
+  Ursache der schmaleren Verteilung: **noch offen**.
+- **Relativ zum auslaufenden Myon (θ_γμ') liegen harte Photonen weiter aussen** (⟨θ⟩ 1.34 statt 1.20 mrad), relativ zum
+  einlaufenden Myon (z-Achse) nicht. Deshalb liegen im θ_γμ'-Panel alle kumulativen Kurven sichtbar rechts der Eikonalkurve
+  (die 0.1 keV-Kurve enthaelt noch 49 % harte Photonen); der reine weiche Slice stimmt mit der Eikonalkurve auf ~1 % ueberein.
+- **Die Eikonalkurve gilt fuer beide Panels**: der Eikonalfaktor ist symmetrisch in p ↔ p'; explizit nachgerechnet
+  (Winkel um die p'-Achse statt um z): Unterschied ≤ 5·10⁻¹⁰ relativ (θ_s = 0.1, 1, 3 mrad).
+- **Hypothese (ungeprueft)** fuer die Verschiebung zu μ': nach einem harten Photon hat das auslaufende Myon weniger Energie
+  E', sein Abstrahlkegel ~m_μ/E' ist breiter; das einlaufende Myon hat immer volle 100 GeV.
+  → Test mit den Cut-Laeufen 100 MeV / 1 GeV / 10 GeV: ⟨θ_γμ'⟩ sollte mit dem Cut wachsen, ⟨θ_γμ⟩ nicht.
+- Konsequenz fuer ε: keine – alle weichen Dekaden haben dieselbe Form; der Effekt kommt allein von Photonen > 10 MeV.
+
 ## `EVENT_DISTANCE`: warum eine Untergrenze E₀ im log E_γ-Term?
 
 - Ohne Photon (NLO0, Gegen-Events) ist E_γ = 0 → log = −∞: NaN in der Distanz oder (mit Ersatzwert −99) ~100 Dekaden Abstand zu jedem Photon-Event.
