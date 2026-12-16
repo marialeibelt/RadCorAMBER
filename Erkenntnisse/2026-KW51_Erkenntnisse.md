@@ -210,6 +210,63 @@ Slices = Differenz benachbarter Cut-Laeufe; ⟨θ⟩ = 10^⟨log₁₀θ⟩, Bre
   vorher „niedrigster − hoechster Cut“, was mit dem neuen 10 GeV-Lauf harte Photonen eingemischt haette.
   Vorhersage unveraendert (⟨log₁₀θ⟩ −2.9206, Maximum 1.296 mrad).
 
+## Warum die Winkelverteilung weicher Photonen breiter ist als 1/γ – die „Mischung“ begruendet, und ab wann „weich“ (16.12.)
+
+Frage (Maria): „Es ist erklaert, weil der Plot es zeigt? Das ist keine Begruendung.“ – Richtig, der Plot ist nur die
+**Pruefung**. Die **Begruendung** ist die folgende Physik; der Plot zeigt, dass sie quantitativ reicht.
+
+**Die schwarze Kurve – wozu?** Unabhaengige Kontrolle: Winkelverteilung weicher Photonen aus der Lehrbuchformel
+(Eikonalfaktor), nicht aus McMule. Einziger McMule-Input ist die Verteilung der Myon-Streuwinkel θ_s. Stimmt sie, dann
+(a) rechnet McMule richtig und (b) ist die Lage des Maximums Physik und kein Fehler.
+
+**Begruendung in drei Schritten** (alle Zahlen aus der Eikonalformel, `eikonal_pattern` im Skript, 16.12.):
+
+1. **Ein Myon, das nicht abgelenkt wird, strahlt gar nicht.** Strahlung entsteht, weil sich die Bewegungsrichtung des
+   Myons aendert (Ablenkung um θ_s). Fuer θ_s → 0 ist der Eikonalfaktor null. Fuer kleine Ablenkung waechst die gesamte
+   Abstrahlung ∝ θ_s² (numerisch: konstant auf < 2 % bis θ_s = 0.3 mrad), danach langsamer.
+   → Stark gestreute Ereignisse strahlen viel mehr; deshalb gewichtet man mit der θ_s-Verteilung **der R-Ereignisse**
+   (Histogramm `th3`), nicht der Born-Ereignisse.
+2. **Die Form haengt von θ_s im Vergleich zu 1/γ = 1.06 mrad ab.** Es strahlen das einlaufende Myon (Richtung z) und
+   das auslaufende Myon (Richtung p', um θ_s gekippt), jeweils in einen Kegel der Breite ~1/γ.
+   - θ_s ≪ 1/γ: beide Kegel liegen praktisch aufeinander → ein einziger Kegel um z, pro log θ symmetrisch um 1/γ,
+     Maximum bei ~1/γ, Spitze extrem flach (±1.5 % zwischen 0.7/γ und 1.4/γ).
+   - θ_s ≫ 1/γ: zwei getrennte Kegel. Von z aus gesehen liegt der Kegel um p' bei θ ≈ θ_s (ueber den Azimut
+     verschmiert). Beispiel θ_s = 4 mrad: pro Raumwinkel Maximum bei ~1 mrad (Kegel um z, mit Loch nach vorne:
+     bei 0.1 mrad nur 23 %), pro log θ dominiert aber der aeussere Teil (Faktor θ²) → Maximum bei 3.25 mrad.
+   - Maxima dN/dlog₁₀θ fuer festes θ_s: 0.05 → 0.98, 0.3 → 0.88, 1 → 1.05, 2 → 1.62, 4 → 3.25, 8 → 7.2 mrad.
+3. **Die Mischung:** McMule (weiche Photonen) hat 54 % der Abstrahlung bei θ_s < 0.3 mrad, 27 % bei 0.3–1 mrad,
+   12 % bei 1–2 mrad, 7 % bei 2–4 mrad. Die ~20 % mit θ_s > 1/γ liegen weiter aussen (Maxima 1.3–2 mrad und mehr).
+   Weil die Spitze des Hauptanteils so flach ist, reicht diese Beimischung, um das Maximum auf **1.27–1.30 mrad** zu
+   schieben und die Verteilung nach rechts zu verbreitern.
+   **Pruefung:** genau diese Rechnung (gewichtet mit der McMule-θ_s-Verteilung) ergibt Maximum 1.30 vs. McMule
+   1.27 mrad, ⟨log₁₀θ⟩ −2.923 vs. −2.921, Abweichung ≤ ~1 %.
+
+**Was geklaert ist und was offen**
+
+| | Status |
+|---|---|
+| Weiche Photonen (≲ 100 MeV): Maximum bei 1.27 statt 1.06 mrad, Breite | **geklaert** (Schritte 1–3, Eikonal = McMule auf 1 %) |
+| Weiche Photonen: Form unabhaengig von der Energie (1 eV … 100 MeV) | **geklaert**: Eikonalfaktor haengt nicht von E_γ ab, nur von der Richtung |
+| Harte Photonen (≳ 100 MeV): andere Breite und Lage, θ_γμ ≠ θ_γμ' | **offen** (Hypothese m/E' widerlegt, s. vorheriger Abschnitt); Eikonalformel gilt dort nicht |
+
+**Ab wann ist ein Photon „weich“?**
+
+- **Theorie: kein fester Wert.** „Weich“ ist ein Grenzfall (E_γ → 0). Die Eikonalformel ist der fuehrende Term einer
+  Entwicklung in der Photonenergie; die Korrekturen sind um E_γ relativ zu den Energieskalen des Prozesses unterdrueckt.
+  Bedingung: das Photon aendert die Kinematik des Myons nicht merklich, hier also E_γ ≪ E_μ = 100 GeV.
+  Wo man die Grenze zieht, haengt davon ab, **welche Genauigkeit** man braucht.
+  (Welche Skala genau die Korrekturen bestimmt, ist hier nicht sauber hergeleitet; E_γ/E_μ ist eine Abschaetzung.)
+- Dasselbe sieht man an McMule: die FKS-Grenze ξ_c zwischen „weich“ und „hart“ ist **frei waehlbar**, das Ergebnis
+  NLO0 + R haengt nicht davon ab (gemessen: Steigung −0.0006 ± 0.0009 µb/Dekade). Gaebe es eine physikalische Grenze,
+  waere ξ_c nicht beliebig.
+- Der Photon-Cut ε ist **keine** Definition von „weich“, sondern eine Schwelle (Detektor/Analyse).
+- **Empirisch fuer unsere Kinematik** (E_μ = 100 GeV), aus den Cut-Laeufen:
+  - Winkelform: bis 10–100 MeV identisch mit der Eikonalform, ab 0.1–1 GeV nicht mehr.
+  - Wirkungsquerschnitt auf der log-Geraden: 100 MeV ja (−1.2 σ), 1 GeV −1.6 %, 10 GeV −34 %.
+  - → **weich ≈ E_γ ≲ 100 MeV ≈ 10⁻³ E_μ** (bei unserer statistischen Genauigkeit von ~0.1 %).
+  - Passt grob zu Korrekturen ~E_γ/E_μ (1 GeV = 1 % von E_μ → 1.6 % Abweichung), nicht genau geprueft.
+- Konsequenz: alle ε-Kandidaten (eV … MeV) liegen tief im weichen Bereich.
+
 ## `EVENT_DISTANCE`: warum eine Untergrenze E₀ im log E_γ-Term?
 
 - Ohne Photon (NLO0, Gegen-Events) ist E_γ = 0 → log = −∞: NaN in der Distanz oder (mit Ersatzwert −99) ~100 Dekaden Abstand zu jedem Photon-Event.
