@@ -303,7 +303,19 @@ Strahldatei, θ_μ = 0.316–2 mrad, ξ_c = 0.001), fertig 16.12. ~14:55.
   haette im AMBER-Fenster ~1 von 170 Events (~60 pro 10⁴) ein Photon > 1 MeV.
 - **Korrektur zum Meeting 16.12.:** „1.5 pro 10⁴ Events mit Photon > 1 MeV“ gilt fuer die **volle** Kinematik
   (0.03–4 mrad, das generierte Sample). Fuer Events **im Messfenster** (0.316–2 mrad) ist der Anteil ~40× groesser.
-- Gesamtkorrektur (NLO/LO) in AMBER-Kinematik: noch nicht bestimmt (kein LO-Lauf in dieser Kinematik).
+- **Gesamtkorrektur (NLO − LO)/LO in AMBER-Kinematik, 100 GeV fest: +1.27 %** (volle Kinematik: +0.48 %).
+  Kein direkter LO-Lauf in AMBER-Kinematik; LO indirekt aus dem alten Lauf `evtgen_14_11_xi1_AMBER_kinematic`
+  (NLO0 noch ohne A): LO = NLO0_alt − F = 251.0137 − 0.0721 = 250.94 µb. Relation in voller Kinematik geprueft
+  (`evtgen_18_11_complete`, dort LO direkt): NLO0_alt − F − LO = 0.0017 µb (7·10⁻⁸ relativ).
+  Kontrolle: LO + A + F + R(ξ_c=1) = 254.1357 vs. σ_NLO = 254.1358 µb.
+  Aufteilung: A (vermutlich Vakuumpolarisation) 2.946 µb = 1.17 %, F 0.03 %, R(ξ_c = 1) 0.07 % (F + R zusammen ~0.1 %).
+  Groesser als in voller Kinematik, weil das AMBER-Fenster bei groesserem Q² liegt (Vakuumpolarisation waechst mit Q²).
+  χ² der alten Pieces A/F/NLO0 ist riesig (7,000–40,000), die Fehler sind dort unzuverlaessig; selbst 200× groessere
+  Fehler (~6·10⁻⁴ µb) aendern die 1.27 % nicht.
+- **ξ_c aendert die Gesamtkorrektur nicht** (LO haengt nicht von ξ_c ab, NLO0 + R ist flach in ξ_c: Steigung
+  −0.0006 ± 0.0009 µb/Dekade). Nur die Aufteilung zwischen NLO0 und R verschiebt sich.
+- **Strahldatei:** σ_NLO steigt um 0.53 %. Ob LO um genauso viel steigt (dann bliebe die Korrektur gleich), ist **nicht
+  gerechnet** – dafuer braeuchte es einen LO-Lauf mit Strahldatei in AMBER-Kinematik.
 
 ## `EVENT_DISTANCE`: warum eine Untergrenze E₀ im log E_γ-Term?
 
