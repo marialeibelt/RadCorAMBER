@@ -1,4 +1,4 @@
-% Cover draft (standalone, one page).
+% Cover draft (standalone). Page 2: department line in small caps.
 % Compile from the Masterarbeit directory:  latexmk -pdf pages/cover_draft.tex
 % Not included in main.tex yet.
 \documentclass[a4paper]{article}
@@ -142,7 +142,7 @@
 \newcommand*{\toptum}{%
   \halo{($(current page.north)+(0,-5.2)$)}{9}{4.2}
   \node[anchor=north] at ($(current page.north)+(0,-2.6)$) {\includegraphics[height=26mm]{logos/tum_white_TEMP.pdf}};
-  \node[anchor=north, text=coverdeep] at ($(current page.north)+(0,-6.4)$) {\Large\color{\deptcol}\coverDept};}
+  \node[anchor=north, text=coverdeep] at ($(current page.north)+(0,-6.4)$) {\Large\deptshape\color{\deptcol}\coverDept};}
 % AMBER and McMule logos at the bottom, directly on the background
 % (AMBER_logo_transparent.png: AMBER_logo.pdf with only the white background made transparent)
 \newcommand*{\bottomlogos}{%
@@ -158,7 +158,7 @@
   \end{minipage}}
 
 % text colors of author, date, department line (set per page)
-\newcommand*{\titlesize}{\Huge}\newcommand*{\typecol}{coverrose}
+\newcommand*{\deptshape}{}\newcommand*{\titlesize}{\Huge}\newcommand*{\typecol}{coverrose}
 \newcommand*{\authorcol}{coverdeep}\newcommand*{\datecol}{coverdeep}\newcommand*{\deptcol}{coverdeep}
 % #1 author color, #2 date color, #3 department color
 \newcommand*{\coverpage}[3]{%
@@ -180,4 +180,6 @@
 \begin{document}
 % =========== cover: Master's Thesis, name and date rose; department line white ===========
 \renewcommand*{\typecol}{coverrose}\coverpage{coverrose}{coverrose}{white}
+% =========== same, department line in small caps (like Master's Thesis) ===========
+\newpage \renewcommand*{\deptshape}{\scshape}\coverpage{coverrose}{coverrose}{white}
 \end{document}
