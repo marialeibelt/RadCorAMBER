@@ -267,6 +267,44 @@ Frage (Maria): „Es ist erklaert, weil der Plot es zeigt? Das ist keine Begruen
   - Passt grob zu Korrekturen ~E_γ/E_μ (1 GeV = 1 % von E_μ → 1.6 % Abweichung), nicht genau geprueft.
 - Konsequenz: alle ε-Kandidaten (eV … MeV) liegen tief im weichen Bereich.
 
+## AMBER-Kinematik mit Strahldatei: Wirkungsquerschnitt, χ², Photonrate (16.12.)
+
+Lauf `evtgen_15_12_AMBERkin_beamfile_xi0001_NLO0R` (Userfile `userfile_AMBER_kinematic_beamfile.f95`: E_beam aus der
+Strahldatei, θ_μ = 0.316–2 mrad, ξ_c = 0.001), fertig 16.12. ~14:55.
+
+| Lauf | σ_NLO [µb] | χ²/it NLO0 | χ²/it R |
+|---|---|---|---|
+| AMBER-Kinematik + Strahldatei, ξ_c = 0.001 (neu) | **255.4825 ± 0.0003** | **18.7** | 1.14 |
+| AMBER-Kinematik, 100 GeV fest, ξ_c = 1 (`evtgen_25_11_AMBER_kinematic_NLO0corrected`) | 254.1358 ± 0.0002 | 64,321 | 0.96 |
+| volle Kinematik + Strahldatei, ξ_c = 0.001 (`evtgen_07_12_beamfile_xi0001_NLO0R`) | 26,344.497 ± 0.009 | 0.71 | 1.06 |
+| volle Kinematik, 100 GeV fest, ξ_c = 0.001 (`evtgen_03_12_xi0001_NLO0R`) | 26,207.264 ± 0.001 | 0.91 | 1.00 |
+
+- **Strahldatei erhoeht σ um ~0.52 %** (in beiden Kinematiken gleich: 255.48/254.14 und 26344.5/26207.3).
+- **χ² in AMBER-Kinematik: von 64,000 auf 18.7**, aber immer noch > 1 → der angegebene Fehler ist ~√18.7 ≈ 4× zu klein.
+  Selbst ×4 bleibt er bei ~5·10⁻⁶ relativ, fuer uns unerheblich. Volle Kinematik hat χ² ~1, das Problem kommt also vom
+  Winkelschnitt 0.316–2 mrad. Warum die Strahldatei hilft: **ungeprueft** – Vermutung: mit fester Strahlenergie ist der
+  Winkelschnitt eine scharfe Kante im Integrationsgebiet, mit Energieverteilung wird sie verschmiert.
+  (Zwei Dinge haben sich gleichzeitig geaendert, Strahldatei und ξ_c; einzeln nicht getrennt.)
+- **Photonrate im AMBER-Fenster ist ~40× hoeher als in der vollen Kinematik** (aus dem `logEph`-Histogramm von R;
+  oberhalb ~100 MeV physikalisch, da ξ_c = 0.001 ≙ ~100 MeV; Kontrolle volle Kinematik: R(E > 1 GeV) = 1.9154 µb vs.
+  Cut-Lauf 1.9166 µb):
+
+  | Photonen | AMBER-Kinematik | volle Kinematik |
+  |---|---|---|
+  | > 100 MeV | 0.968 µb = **38 pro 10⁴ Events** | 2.63 µb = 1.0 pro 10⁴ |
+  | > 1 GeV | 0.704 µb = 28 pro 10⁴ | 1.91 µb = 0.73 pro 10⁴ |
+  | > 10 GeV | 0.418 µb = 16 pro 10⁴ | 0.82 µb = 0.31 pro 10⁴ |
+  | pro Dekade (0.1–1 GeV) | 0.264 µb = 10 pro 10⁴ | 0.72 µb = 0.27 pro 10⁴ |
+
+  Grund (passt zum Eikonal-Abschnitt oben): ein Myon strahlt umso mehr, je staerker es abgelenkt wird (∝ θ_s² unter
+  1/γ = 1.06 mrad). Die volle Kinematik ist von winzigen Ablenkungen (< 0.3 mrad, kaum Strahlung) dominiert; das
+  AMBER-Fenster beginnt erst bei 0.316 mrad.
+  **Extrapolation (nicht gerechnet):** wenn die Dekaden unter 100 MeV wie in der vollen Kinematik flach weitergehen,
+  haette im AMBER-Fenster ~1 von 170 Events (~60 pro 10⁴) ein Photon > 1 MeV.
+- **Korrektur zum Meeting 16.12.:** „1.5 pro 10⁴ Events mit Photon > 1 MeV“ gilt fuer die **volle** Kinematik
+  (0.03–4 mrad, das generierte Sample). Fuer Events **im Messfenster** (0.316–2 mrad) ist der Anteil ~40× groesser.
+- Gesamtkorrektur (NLO/LO) in AMBER-Kinematik: noch nicht bestimmt (kein LO-Lauf in dieser Kinematik).
+
 ## `EVENT_DISTANCE`: warum eine Untergrenze E₀ im log E_γ-Term?
 
 - Ohne Photon (NLO0, Gegen-Events) ist E_γ = 0 → log = −∞: NaN in der Distanz oder (mit Ersatzwert −99) ~100 Dekaden Abstand zu jedem Photon-Event.
