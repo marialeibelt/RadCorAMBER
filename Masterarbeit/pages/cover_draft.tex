@@ -1,4 +1,4 @@
-% Cover draft (standalone). Page 2: department line in small caps.
+% Cover draft (standalone, one page).
 % Compile from the Masterarbeit directory:  latexmk -pdf pages/cover_draft.tex
 % Not included in main.tex yet.
 \documentclass[a4paper]{article}
@@ -158,7 +158,7 @@
   \end{minipage}}
 
 % text colors of author, date, department line (set per page)
-\newcommand*{\deptshape}{}\newcommand*{\titlesize}{\Huge}\newcommand*{\typecol}{coverrose}
+\newcommand*{\deptshape}{\scshape}\newcommand*{\titlesize}{\Huge}\newcommand*{\typecol}{coverrose}
 \newcommand*{\authorcol}{coverdeep}\newcommand*{\datecol}{coverdeep}\newcommand*{\deptcol}{coverdeep}
 % #1 author color, #2 date color, #3 department color
 \newcommand*{\coverpage}[3]{%
@@ -178,8 +178,6 @@
   \end{tikzpicture}}
 
 \begin{document}
-% =========== cover: Master's Thesis, name and date rose; department line white ===========
+% =========== cover: Master's Thesis, name and date rose; department line white, small caps ===========
 \renewcommand*{\typecol}{coverrose}\coverpage{coverrose}{coverrose}{white}
-% =========== same, department line in small caps (like Master's Thesis) ===========
-\newpage \renewcommand*{\deptshape}{\scshape}\coverpage{coverrose}{coverrose}{white}
 \end{document}
