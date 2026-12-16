@@ -1,4 +1,4 @@
-% Cover draft (standalone). Page 1: title \huge, page 2: title \Huge.
+% Cover draft (standalone). Pages 1-4: color variants of type line / name / date.
 % Compile from the Masterarbeit directory:  latexmk -pdf pages/cover_draft.tex
 % Not included in main.tex yet.
 \documentclass[a4paper]{article}
@@ -151,14 +151,14 @@
 % title text without box
 \newcommand*{\titletext}{%
   \begin{minipage}{15.5cm}\centering
-   {\LARGE\scshape\color{coverrose} \coverType\par}\vspace{10mm}
+   {\LARGE\scshape\color{\typecol} \coverType\par}\vspace{10mm}
    {\titlesize\bfseries \linespread{1.15}\selectfont \coverTitle\par}\vspace{16mm}
    {\LARGE\color{\authorcol} \coverAuthor\par}\vspace{4mm}
    {\large\color{\datecol} \coverDate\par}
   \end{minipage}}
 
 % text colors of author, date, department line (set per page)
-\newcommand*{\titlesize}{\huge}
+\newcommand*{\titlesize}{\Huge}\newcommand*{\typecol}{coverrose}
 \newcommand*{\authorcol}{coverdeep}\newcommand*{\datecol}{coverdeep}\newcommand*{\deptcol}{coverdeep}
 % #1 author color, #2 date color, #3 department color
 \newcommand*{\coverpage}[3]{%
@@ -168,6 +168,8 @@
     \begin{scope}[shift={(current page.south west)}] \diagramcloud{0.9} \end{scope}
     \halo{($(current page.center)+(0,-0.6)$)}{11.5}{8.5}
     \halo{($(current page.north)+(0,-6.85)$)}{10}{2.0}      % department line
+    \halo{($(current page.north)+(0,-3.9)$)}{6.2}{3.4}       % TUM logo (twice: stronger)
+    \halo{($(current page.north)+(0,-3.9)$)}{6.2}{3.4}
     \halo{($(current page.south west)+(4.2,3.2)$)}{4.6}{2.6}  % AMBER logo
     \halo{($(current page.south east)+(-2.98,3.2)$)}{2.9}{2.9} % McMule logo
     \toptum
@@ -176,8 +178,13 @@
   \end{tikzpicture}}
 
 \begin{document}
-% =========== cover: uniform cloud, no box, halo behind the text; department line white ===========
-\coverpage{coverdeep}{coverdeep}{white}
-% =========== same with larger title ===========
-\newpage \renewcommand*{\titlesize}{\Huge}\coverpage{coverdeep}{coverdeep}{white}
+% =========== color variants for "Master's Thesis" / name / date (department line white) ===========
+% 1: Master's Thesis rose, name + date dark
+\renewcommand*{\typecol}{coverrose}\coverpage{coverdeep}{coverdeep}{white}
+% 2: everything dark
+\newpage \renewcommand*{\typecol}{coverdeep}\coverpage{coverdeep}{coverdeep}{white}
+% 3: Master's Thesis + name rose, date dark
+\newpage \renewcommand*{\typecol}{coverrose}\coverpage{coverrose}{coverdeep}{white}
+% 4: Master's Thesis dark, name rose, date dark
+\newpage \renewcommand*{\typecol}{coverdeep}\coverpage{coverrose}{coverdeep}{white}
 \end{document}
