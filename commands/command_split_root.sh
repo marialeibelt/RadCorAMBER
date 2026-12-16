@@ -18,6 +18,9 @@ source "$CONFIG"
 : "${batchsize:?Missing batchsize}"
 : "${nparts:?Missing nparts}"
 : "${first_seed:?Missing first_seed}"
+# Optional: "_negative" splits the negative-weight samples (<name>_negative.root from lhe_to_root);
+# use a separate outputfolder for them (own TGEANT sample, subtracted in the analysis).
+root_suffix="${root_suffix:-}"
 
 for v in batchsize nparts first_seed; do
     if ! [[ "${!v}" =~ ^[0-9]+$ ]]; then
@@ -60,7 +63,7 @@ echo "============================================================"
 new_files=0
 for (( part=1; part<=nparts; part++ )); do
     seed=$((first_seed + part - 1))
-    inputfile="$runfolder/part_${part}/out/${root_prefix}_part_${part}_seed${seed}.root"
+    inputfile="$runfolder/part_${part}/out/${root_prefix}_part_${part}_seed${seed}${root_suffix}.root"
     tempfolder="$outputfolder/.working_part_${part}"
     marker="$outputfolder/.split_done_part_${part}"
     log="$outputfolder/logs/split_part_${part}.log"

@@ -8,6 +8,7 @@
 #include <cmath>
 #include <stdexcept>
 
+#include <memory>
 #include "TFile.h"
 #include "TTree.h"
 #include "TLorentzVector.h"
@@ -313,16 +314,13 @@ double findMaxWeight(
             );
         }
 
-        if (weight < 0.0) {
-
+        if (weight < 0.0)
             ++negativeEvents;
 
-            // Current strategy:
-            // negative NLO events are not used.
-            continue;
-        }
-
-        maxWeight = std::max(maxWeight, weight);
+        // Maximum of |weight| over ALL events: positive and negative events
+        // must be unweighted with the same reference weight, otherwise
+        // N(positive) - N(negative) is no longer proportional to sigma.
+        maxWeight = std::max(maxWeight, std::abs(weight));
     }
 
 
@@ -350,15 +348,19 @@ int main(int argc, char **argv) {
             pbeam / (Ebeam + mp);
 
 
-        if (argc != 3 && argc != 4) {
+        const std::string usage =
+            "Usage: ./lhe_to_root input.lhe output.root\n"
+            "                     [--weighted | --negative-output negative.root]\n"
+            "  default           : CU input; accept/reject unweighting with |w|/max|w|,\n"
+            "                      weight = 1; negative-weight events DROPPED (old behaviour)\n"
+            "  --negative-output : CU input; same unweighting, accepted negative-weight\n"
+            "                      events go to their own file (weight = -1) for a separate\n"
+            "                      TGEANT sample that is SUBTRACTED in the analysis\n"
+            "  --weighted        : N or C input; every event kept with its McMule\n"
+            "                      weight (also negative), no second unweighting\n";
 
-            std::cout
-                << "Usage: ./lhe_to_root input.lhe output.root [--weighted]\n"
-                << "  default     : CU input; accept/reject unweighting, weight = 1,\n"
-                << "                negative-weight events dropped\n"
-                << "  --weighted  : N or C input; every event kept with its McMule\n"
-                << "                weight (also negative), no second unweighting\n";
-
+        if (argc != 3 && argc != 4 && argc != 5) {
+            std::cout << usage;
             return 1;
         }
 
@@ -366,18 +368,31 @@ int main(int argc, char **argv) {
         const std::string inputFile = argv[1];
         const std::string outputFile = argv[2];
 
-        const bool weightedMode =
-            (argc == 4 && std::string(argv[3]) == "--weighted");
+        bool weightedMode = false;
+        std::string negativeFile;
 
-        if (argc == 4 && !weightedMode) {
-            std::cerr << "Unknown option: " << argv[3] << "\n";
+        if (argc == 4 && std::string(argv[3]) == "--weighted") {
+            weightedMode = true;
+        } else if (argc == 5 && std::string(argv[3]) == "--negative-output") {
+            negativeFile = argv[4];
+        } else if (argc != 3) {
+            std::cerr << "Unknown option(s).\n" << usage;
+            return 1;
+        }
+
+        const bool splitNegative = !negativeFile.empty();
+
+        if (splitNegative && negativeFile == outputFile) {
+            std::cerr << "Negative output must differ from the main output.\n";
             return 1;
         }
 
         std::cout
             << "Mode: "
             << (weightedMode ? "weighted (keep McMule weights)"
-                             : "unweighted (accept/reject, weight = 1)")
+                : splitNegative ? "unweighted (accept/reject, weight = +1), negative events -> "
+                                  + negativeFile + " (weight = -1)"
+                                : "unweighted (accept/reject, weight = 1), negative events dropped")
             << "\n";
 
 
@@ -431,7 +446,7 @@ int main(int argc, char **argv) {
             << "\n";
 
         std::cout
-            << "Maximum positive weight: "
+            << "Maximum |weight|: "
             << maxWeight
             << "\n";
 
@@ -444,7 +459,7 @@ int main(int argc, char **argv) {
         if (!weightedMode && maxWeight <= 0.0) {
 
             std::cerr
-                << "Error: no positive event weights found.\n";
+                << "Error: no non-zero event weights found.\n";
 
             return 1;
         }
@@ -701,6 +716,27 @@ int main(int argc, char **argv) {
         photonTree.Branch("energyBalance", &energyBalance);
 
 
+        // Negative-weight events (CU): own file, same tree layout.
+        // CloneTree(0) copies the branch structure and binds the clones to
+        // the SAME variables, so one set of variables fills either file.
+        std::unique_ptr<TFile> negOutfile;
+        TTree *negTree = nullptr;
+        TTree *negPhotonTree = nullptr;
+
+        if (splitNegative) {
+            negOutfile.reset(TFile::Open(negativeFile.c_str(), "RECREATE"));
+            if (!negOutfile || negOutfile->IsZombie()) {
+                std::cerr << "Could not create ROOT file " << negativeFile << "\n";
+                return 1;
+            }
+            negOutfile->cd();
+            negTree = tree.CloneTree(0);
+            negTree->SetTitle("McMule events with negative weight (subtract in the analysis)");
+            negPhotonTree = photonTree.CloneTree(0);
+            negPhotonTree->SetTitle("McMule photons of negative-weight events");
+        }
+
+
         // Photon quantities for one photon four-vector
         auto fillPhoton = [&](const TLorentzVector &g,
                               const TLorentzVector &k,
@@ -742,6 +778,8 @@ int main(int argc, char **argv) {
         // ==================================================
 
         long long acceptedEvents = 0;
+        long long acceptedNegativeEvents = 0;
+        bool isNegative = false;
 
         double minLabBeamEnergy = 1e300;
         double maxLabBeamEnergy = -1e300;
@@ -767,24 +805,28 @@ int main(int argc, char **argv) {
             // Weighted mode: keep every event with its weight
             // ------------------------------------------------
 
+            isNegative = false;
+
             if (weightedMode) {
                 weight = generatorWeight;
             } else {
 
             // ------------------------------------------------
-            // Current treatment of negative NLO events
+            // Negative NLO events: dropped (old) or own file
             // ------------------------------------------------
 
-            if (generatorWeight < 0.0)
+            isNegative = generatorWeight < 0.0;
+
+            if (isNegative && !splitNegative)
                 continue;
 
 
             // ------------------------------------------------
-            // Accept/reject unweighting
+            // Accept/reject unweighting (same rule for both signs)
             // ------------------------------------------------
 
             double probability =
-                generatorWeight / maxWeight;
+                std::abs(generatorWeight) / maxWeight;
 
             // Numerical safety
             if (probability > 1.0)
@@ -799,8 +841,8 @@ int main(int argc, char **argv) {
                 continue;
 
 
-            // Output event is unweighted
-            weight = 1.0;
+            // Output event is unweighted; sign kept for the subtraction
+            weight = isNegative ? -1.0 : 1.0;
 
             }  // end unweighted mode
 
@@ -897,7 +939,7 @@ int main(int argc, char **argv) {
             // Derived observables (lab frame)
             // ------------------------------------------------
 
-            entryInFile = acceptedEvents;
+            entryInFile = isNegative ? acceptedNegativeEvents : acceptedEvents;
 
             nPhotons = 0;
             hasPhoton = 0;
@@ -960,7 +1002,8 @@ int main(int argc, char **argv) {
             // One Photons-tree entry per photon
             for (const auto &g : photons) {
                 fillPhoton(g, k, kp, haveMuon);
-                photonTree.Fill();
+                if (isNegative) negPhotonTree->Fill();
+                else photonTree.Fill();
             }
 
             // Output tree keeps the hardest photon
@@ -975,9 +1018,13 @@ int main(int argc, char **argv) {
             }
 
 
-            ++acceptedEvents;
-
-            tree.Fill();
+            if (isNegative) {
+                ++acceptedNegativeEvents;
+                negTree->Fill();
+            } else {
+                ++acceptedEvents;
+                tree.Fill();
+            }
         }
 
 
@@ -992,6 +1039,19 @@ int main(int argc, char **argv) {
         photonTree.Write();
 
         outfile.Close();
+
+        if (splitNegative) {
+            negOutfile->cd();
+            negTree->Write();
+            negPhotonTree->Write();
+            negOutfile->Close();
+        }
+
+        std::cout
+            << "Events written: " << acceptedEvents
+            << (splitNegative ? ", negative events written: "
+                                + std::to_string(acceptedNegativeEvents) : std::string())
+            << "\n";
 
 
         // ==================================================
@@ -1012,11 +1072,17 @@ int main(int argc, char **argv) {
             << totalEvents << "\n"
             << "Negative events: "
             << negativeEvents << "\n"
-            << "Maximum positive weight: "
+            << "Maximum |weight|: "
             << maxWeight << "\n"
             << (weightedMode ? "Weighted events written: "
                              : "Unweighted events written: ")
             << acceptedEvents << "\n";
+
+        if (splitNegative) {
+            logFile
+                << "Negative-weight events written (weight = -1): "
+                << acceptedNegativeEvents << " -> " << negativeFile << "\n";
+        }
 
 
         if (totalEvents > 0) {

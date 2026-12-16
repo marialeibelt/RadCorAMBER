@@ -19,12 +19,17 @@ source "$CONFIG"
 : "${output_prefix:?Missing output_prefix}"
 # Generator mode of the LHE files: CU (default, unweighted), N or C (weighted -> keep McMule weights)
 mode="${mode:-CU}"
+# CU only: negative-weight events into their own ROOT file (<name>_negative.root, weight = -1),
+# for a separate TGEANT sample that is subtracted in the analysis (decision 15.12.).
+# keep_negative=no restores the old behaviour (negative events dropped).
+keep_negative="${keep_negative:-yes}"
+case "$keep_negative" in yes|no) ;; *) echo "ERROR: keep_negative must be yes or no" >&2; exit 1 ;; esac
 case "$mode" in
     CU) conv_flag=() ;;
-    N|C) conv_flag=(--weighted) ;;
+    N|C) conv_flag=(--weighted); keep_negative=no ;;
     *) echo "ERROR: mode must be CU, N or C (got $mode)" >&2; exit 1 ;;
 esac
-echo "Mode: $mode ${conv_flag[*]:-(unweighted)}"
+echo "Mode: $mode ${conv_flag[*]:-(unweighted)}, keep_negative=$keep_negative"
 [[ "$n_runs" =~ ^[1-9][0-9]*$ && "$base_seed" =~ ^[1-9][0-9]*$ ]] || {
     echo "ERROR: n_runs and base_seed must be positive integers" >&2; exit 1;
 }
@@ -63,6 +68,10 @@ for ((i=1; i<=n_runs; i++)); do
     lhe="$part/out/gen-${mode}-1-${xi}-${seed}.lhe"
     root="$part/out/${output_prefix}_part_${i}_seed${seed}.root"
     tmp_root="$part/out/.${output_prefix}_part_${i}_seed${seed}.partial.root"
+    neg_root="$part/out/${output_prefix}_part_${i}_seed${seed}_negative.root"
+    tmp_neg="$part/out/.${output_prefix}_part_${i}_seed${seed}_negative.partial.root"
+    neg_flag=()
+    [[ "$keep_negative" == yes ]] && neg_flag=(--negative-output "$tmp_neg")
     logdir="$part/log/lhe_to_root"
     logfile="$logdir/parse-${mode}-1-${xi}-${seed}.log"
     complete="$part/log/COMPLETE_${mode}_${seed}.ok"
@@ -87,17 +96,28 @@ for ((i=1; i<=n_runs; i++)); do
         fi
     fi
     [[ ! -e "$tmp_root" ]] || { echo "ERROR: stale partial file, inspect/remove first: $tmp_root" >&2; exit 1; }
+    if [[ "$keep_negative" == yes ]]; then
+        [[ ! -e "$neg_root" ]] || { echo "ERROR: negative ROOT exists without main ROOT; refusing overwrite: $neg_root" >&2; exit 1; }
+        [[ ! -e "$tmp_neg" ]] || { echo "ERROR: stale partial file, inspect/remove first: $tmp_neg" >&2; exit 1; }
+    fi
 
     mkdir -p "$logdir"
     echo "INPUT:  $lhe"
     echo "OUTPUT: $root"
+    [[ "$keep_negative" == yes ]] && echo "NEG:    $neg_root"
     echo "LOG:    $logfile"
     # pipefail is set: a nonzero converter exit status is not hidden by tee.
-    if "$BIN" "$lhe" "$tmp_root" "${conv_flag[@]}" 2>&1 | tee "$logfile"; then
+    if "$BIN" "$lhe" "$tmp_root" "${conv_flag[@]}" "${neg_flag[@]}" 2>&1 | tee "$logfile"; then
         if [[ ! -s "$tmp_root" ]]; then
             echo "ERROR: Converter exited 0 but produced no ROOT file: $tmp_root" >&2
             exit 1
         fi
+        if [[ "$keep_negative" == yes && ! -s "$tmp_neg" ]]; then
+            echo "ERROR: Converter exited 0 but produced no negative ROOT file: $tmp_neg" >&2
+            exit 1
+        fi
+        # negative file first: the success marker below covers both files
+        [[ "$keep_negative" == yes ]] && mv -- "$tmp_neg" "$neg_root"
         mv -- "$tmp_root" "$root"
         touch "$parsed_marker"
         echo "DONE: $root"
