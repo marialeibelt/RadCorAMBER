@@ -33,8 +33,8 @@
       \strng{authornamehash}{6b5e2ee874c50533bf238c2b4c8dc979}
       \strng{authorfullhash}{6b5e2ee874c50533bf238c2b4c8dc979}
       \strng{authorfullhashraw}{6b5e2ee874c50533bf238c2b4c8dc979}
-      \field{sortinit}{3}
-      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{title}{Super Proton Synchrotron}
@@ -51,10 +51,29 @@
       \endverb
     \endentry
   \enddatalist
-  \missing{Karl PAW25}
+  \missing{AMBERProposal}
+  \missing{AMBERStatusReport}
+  \missing{Antognini2013}
+  \missing{Bernauer2010}
+  \missing{Beyer2017}
+  \missing{Bezginov2019}
+  \missing{Bullis2026}
+  \missing{CODATA2010}
+  \missing{CODATA2018}
+  \missing{CODATA2022}
+  \missing{Fleurbaey2018}
+  \missing{KARL}
+  \missing{Lamb1947}
+  \missing{Lin2021}
   \missing{M.Depour}
+  \missing{MUSE}
+  \missing{Maisenbacher2026}
+  \missing{PRadII}
+  \missing{Pohl2010}
+  \missing{ULQ2}
   \missing{Vanderhaeghen2000}
   \missing{XXX}
+  \missing{Xiong2019}
 \endrefsection
 \endinput
 

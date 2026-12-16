@@ -2375,23 +2375,45 @@
     <bcf:datasource type="file" datatype="bibtex" glob="false">bibliography.bib</bcf:datasource>
   </bcf:bibdata>
   <bcf:section number="0">
-    <bcf:citekey order="1" intorder="1">Karl PAW25</bcf:citekey>
-    <bcf:citekey order="2" intorder="1">Karl PAW25</bcf:citekey>
-    <bcf:citekey order="3" intorder="1">LHC</bcf:citekey>
-    <bcf:citekey order="4" intorder="1">LHC</bcf:citekey>
-    <bcf:citekey order="5" intorder="1">XXX</bcf:citekey>
-    <bcf:citekey order="6" intorder="1">XXX</bcf:citekey>
-    <bcf:citekey order="7" intorder="1">XXX</bcf:citekey>
-    <bcf:citekey order="8" intorder="1">XXX</bcf:citekey>
-    <bcf:citekey order="9" intorder="1">XXX</bcf:citekey>
-    <bcf:citekey order="10" intorder="1">XXX</bcf:citekey>
-    <bcf:citekey order="11" intorder="1">XXX</bcf:citekey>
-    <bcf:citekey order="12" intorder="1">M.Depour</bcf:citekey>
-    <bcf:citekey order="13" intorder="1">M.Depour</bcf:citekey>
-    <bcf:citekey order="14" intorder="1">Vanderhaeghen2000</bcf:citekey>
-    <bcf:citekey order="15" intorder="1">Vanderhaeghen2000</bcf:citekey>
-    <bcf:citekey order="16" intorder="1">Vanderhaeghen2000</bcf:citekey>
-    <bcf:citekey order="17" intorder="1">Vanderhaeghen2000</bcf:citekey>
+    <bcf:citekey order="1" intorder="1">Lamb1947</bcf:citekey>
+    <bcf:citekey order="2" intorder="1">CODATA2010</bcf:citekey>
+    <bcf:citekey order="3" intorder="1">Bernauer2010</bcf:citekey>
+    <bcf:citekey order="4" intorder="1">Pohl2010</bcf:citekey>
+    <bcf:citekey order="5" intorder="1">Antognini2013</bcf:citekey>
+    <bcf:citekey order="6" intorder="1">KARL</bcf:citekey>
+    <bcf:citekey order="7" intorder="1">KARL</bcf:citekey>
+    <bcf:citekey order="8" intorder="1">Beyer2017</bcf:citekey>
+    <bcf:citekey order="8" intorder="2">Bezginov2019</bcf:citekey>
+    <bcf:citekey order="9" intorder="1">Fleurbaey2018</bcf:citekey>
+    <bcf:citekey order="10" intorder="1">Xiong2019</bcf:citekey>
+    <bcf:citekey order="11" intorder="1">Lin2021</bcf:citekey>
+    <bcf:citekey order="12" intorder="1">CODATA2018</bcf:citekey>
+    <bcf:citekey order="12" intorder="2">CODATA2022</bcf:citekey>
+    <bcf:citekey order="13" intorder="1">Maisenbacher2026</bcf:citekey>
+    <bcf:citekey order="13" intorder="2">Bullis2026</bcf:citekey>
+    <bcf:citekey order="14" intorder="1">PRadII</bcf:citekey>
+    <bcf:citekey order="15" intorder="1">ULQ2</bcf:citekey>
+    <bcf:citekey order="16" intorder="1">MUSE</bcf:citekey>
+    <bcf:citekey order="17" intorder="1">AMBERProposal</bcf:citekey>
+    <bcf:citekey order="18" intorder="1">LHC</bcf:citekey>
+    <bcf:citekey order="19" intorder="1">LHC</bcf:citekey>
+    <bcf:citekey order="20" intorder="1">XXX</bcf:citekey>
+    <bcf:citekey order="21" intorder="1">XXX</bcf:citekey>
+    <bcf:citekey order="22" intorder="1">AMBERStatusReport</bcf:citekey>
+    <bcf:citekey order="23" intorder="1">AMBERStatusReport</bcf:citekey>
+    <bcf:citekey order="24" intorder="1">KARL</bcf:citekey>
+    <bcf:citekey order="25" intorder="1">KARL</bcf:citekey>
+    <bcf:citekey order="26" intorder="1">XXX</bcf:citekey>
+    <bcf:citekey order="27" intorder="1">XXX</bcf:citekey>
+    <bcf:citekey order="28" intorder="1">XXX</bcf:citekey>
+    <bcf:citekey order="29" intorder="1">XXX</bcf:citekey>
+    <bcf:citekey order="30" intorder="1">XXX</bcf:citekey>
+    <bcf:citekey order="31" intorder="1">M.Depour</bcf:citekey>
+    <bcf:citekey order="32" intorder="1">M.Depour</bcf:citekey>
+    <bcf:citekey order="33" intorder="1">Vanderhaeghen2000</bcf:citekey>
+    <bcf:citekey order="34" intorder="1">Vanderhaeghen2000</bcf:citekey>
+    <bcf:citekey order="35" intorder="1">Vanderhaeghen2000</bcf:citekey>
+    <bcf:citekey order="36" intorder="1">Vanderhaeghen2000</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="none">

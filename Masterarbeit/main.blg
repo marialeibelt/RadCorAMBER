@@ -1,20 +1,39 @@
 [0] Config.pm:308> INFO - This is Biber 2.20
 [0] Config.pm:311> INFO - Logfile is 'main.blg'
-[65] biber:340> INFO - === Thu Oct 22, 2026, 15:27:24
-[79] Biber.pm:420> INFO - Reading 'main.bcf'
-[135] Biber.pm:994> INFO - Found 5 citekeys in bib section 0
-[145] Biber.pm:4463> INFO - Processing section 0
-[153] Biber.pm:4654> INFO - Looking for bibtex file 'bibliography.bib' for section 0
+[64] biber:340> INFO - === Wed Dec 16, 2026, 19:02:18
+[78] Biber.pm:420> INFO - Reading 'main.bcf'
+[135] Biber.pm:994> INFO - Found 24 citekeys in bib section 0
+[146] Biber.pm:4463> INFO - Processing section 0
+[154] Biber.pm:4654> INFO - Looking for bibtex file 'bibliography.bib' for section 0
 [154] bibtex.pm:1713> INFO - LaTeX decoding ...
-[162] bibtex.pm:1519> INFO - Found BibTeX data source 'bibliography.bib'
-[190] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
+[161] bibtex.pm:1519> INFO - Found BibTeX data source 'bibliography.bib'
 [190] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[190] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
 [190] Biber.pm:4283> INFO - Sorting list 'none/global//global/global/global' of type 'entry' with template 'none' and locale 'en-US'
 [190] Biber.pm:4289> INFO - No sort tailoring available for locale 'en-US'
 [195] bbl.pm:676> INFO - Writing 'main.bbl' with encoding 'UTF-8'
-[195] bbl.pm:779> INFO - Output to main.bbl
-[196] Biber.pm:131> WARN - I didn't find a database entry for 'Karl PAW25' (section 0)
-[196] Biber.pm:131> WARN - I didn't find a database entry for 'XXX' (section 0)
-[196] Biber.pm:131> WARN - I didn't find a database entry for 'M.Depour' (section 0)
-[196] Biber.pm:131> WARN - I didn't find a database entry for 'Vanderhaeghen2000' (section 0)
-[196] Biber.pm:133> INFO - WARNINGS: 4
+[196] bbl.pm:779> INFO - Output to main.bbl
+[196] Biber.pm:131> WARN - I didn't find a database entry for 'Lamb1947' (section 0)
+[196] Biber.pm:131> WARN - I didn't find a database entry for 'CODATA2010' (section 0)
+[196] Biber.pm:131> WARN - I didn't find a database entry for 'Bernauer2010' (section 0)
+[196] Biber.pm:131> WARN - I didn't find a database entry for 'Pohl2010' (section 0)
+[197] Biber.pm:131> WARN - I didn't find a database entry for 'Antognini2013' (section 0)
+[197] Biber.pm:131> WARN - I didn't find a database entry for 'KARL' (section 0)
+[197] Biber.pm:131> WARN - I didn't find a database entry for 'Beyer2017' (section 0)
+[197] Biber.pm:131> WARN - I didn't find a database entry for 'Bezginov2019' (section 0)
+[197] Biber.pm:131> WARN - I didn't find a database entry for 'Fleurbaey2018' (section 0)
+[197] Biber.pm:131> WARN - I didn't find a database entry for 'Xiong2019' (section 0)
+[198] Biber.pm:131> WARN - I didn't find a database entry for 'Lin2021' (section 0)
+[198] Biber.pm:131> WARN - I didn't find a database entry for 'CODATA2018' (section 0)
+[198] Biber.pm:131> WARN - I didn't find a database entry for 'CODATA2022' (section 0)
+[198] Biber.pm:131> WARN - I didn't find a database entry for 'Maisenbacher2026' (section 0)
+[198] Biber.pm:131> WARN - I didn't find a database entry for 'Bullis2026' (section 0)
+[199] Biber.pm:131> WARN - I didn't find a database entry for 'PRadII' (section 0)
+[199] Biber.pm:131> WARN - I didn't find a database entry for 'ULQ2' (section 0)
+[199] Biber.pm:131> WARN - I didn't find a database entry for 'MUSE' (section 0)
+[199] Biber.pm:131> WARN - I didn't find a database entry for 'AMBERProposal' (section 0)
+[199] Biber.pm:131> WARN - I didn't find a database entry for 'XXX' (section 0)
+[199] Biber.pm:131> WARN - I didn't find a database entry for 'AMBERStatusReport' (section 0)
+[200] Biber.pm:131> WARN - I didn't find a database entry for 'M.Depour' (section 0)
+[200] Biber.pm:131> WARN - I didn't find a database entry for 'Vanderhaeghen2000' (section 0)
+[200] Biber.pm:133> INFO - WARNINGS: 23

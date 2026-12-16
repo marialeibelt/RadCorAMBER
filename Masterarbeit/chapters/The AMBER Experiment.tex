@@ -4,67 +4,85 @@
 
 The AMBER (Apparatus for Meson and Baryon Experimental Research) experiment, designated NA66, is a fixed-target experiment located in the EHN2 experimental hall in the North Area of CERN, as shown in \autoref{fig:LHC}. It uses the M2 beam line of the Super Proton Synchrotron (SPS), which provides high-energy muon and hadron beams to the experiment.
 
-AMBER builds on the infrastructure and large-acceptance spectrometer of the former COMPASS experiment and extends it with detector systems developed for its new physics program. Its measurements cover several topics in hadron physics, including hadron structure, spectroscopy, and a high-precision determination of the proton charge radius.
-For the proton-radius measurement, AMBER studies muon--proton scattering at very small four-momentum transfers \(1\times10^{-3}\,\mathrm{GeV}^2 < Q^2 < 4\times10^{-2}\,\mathrm{GeV}^2\), where the electric form factor is particularly sensitive to the proton charge radius.
+AMBER builds on the infrastructure and large-acceptance spectrometer of the former COMPASS experiment and extends it with detector systems developed for its new physics program. Its physics program covers several topics in hadron physics, including hadron structure, spectroscopy, and a high-precision determination of the proton charge radius.
 
-\begin{figure}[h]
+For the proton-radius measurement, AMBER studies muon--proton scattering at very small four-momentum transfers \(1\times10^{-3}\,\mathrm{GeV}^2 < Q^2 < 4\times10^{-2}\,\mathrm{GeV}^2\), where the electric form factor is particularly sensitive to the proton charge radius. The goal is to measure the proton charge radius with a precision below \qty{0.01}{\femto\meter}.
+
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.8\textwidth]{figures/Cern-accelerator-complex.pdf}
-    \caption{Location of the AMBER experiment within the CERN accelerator complex. Figure adapted from \cite{LHC}.}
+    \includegraphics[width=0.8\textwidth]{figures/AMBER/AMBER_location.pdf}
+    \caption{Location of the AMBER experiment within the CERN accelerator complex. Figure adapted from~\cite{LHC}.}
     \label{fig:LHC}
 \end{figure}
 
+Since this thesis focuses on the proton-radius measurement, the following section describes only the experimental setup relevant for this measurement.
+
 \section{Experimental Setup for the Proton Radius Measurement}
-The proton-radius measurement is performed using a \(\SI{100}{GeV}\) muon beam. The beam is delivered to the detector in spills. A spill refers to a single period during which the beam is extracted from the accelerator and delivered to the experiment. For AMBER, a spill is approximately \(\qty{4.8}{\second}\) long. Therefore, an intensity of approximately \(4\times10^6\) muons per spill corresponds to an average rate of about \(8.3\times10^5\) muons per second that hit the target during the spill. 
+The proton-radius measurement is performed using a \(100\,\mathrm{GeV}\) muon beam. The beam is delivered to the detector in spills, where a spill refers to a single period during which the beam is extracted from the accelerator and delivered to the experiment. For AMBER, each spill lasts approximately \qty{4.8}{\second}, during which the target is hit by approximately \num{2e6} muons per second.
 
-The beam is directed onto an active hydrogen target operated at a pressure of \(\SI{20}{bar}\). The high gas pressure increases the target density and therefore the probability of muon--proton interactions. Since hydrogen provides a clean proton target, it allows the proton kinematics to be reconstructed without additional nuclear effects. 
+The beam is directed onto an active hydrogen target. Since hydrogen provides a clean proton target, it allows the proton kinematics to be reconstructed without additional nuclear effects. The muon scatters elastically off the proton, and the final state consists of a scattered muon and a recoil proton. In addition to elastic scattering, radiative processes can occur in which a real photon is emitted predominantly by either the incoming or outgoing muon.
 
-The recoil proton is reconstructed inside the target using a Time Projection Chamber (TPC), while the incoming and scattered muons are measured by dedicated tracking detectors and the downstream spectrometer. An overview of the experimental setup is shown in \autoref{fig:setup}.
+The recoil proton is reconstructed inside the target using a Time Projection Chamber (TPC), while the incoming and scattered muons are measured by dedicated tracking detectors and the downstream spectrometer. Measuring both the muon and the recoil proton allows the squared four-momentum transfer \(Q^2\) to be determined in two independent ways. From the measured four-momenta of the incoming and scattered muon, \(p_\mu\) and \(p_\mu'\), it follows as
+\begin{equation}
+    Q^2 = -\left(p_\mu - p_\mu'\right)^2.
+    \label{eq:Q2_muon}
+\end{equation}
+Alternatively, for a proton initially at rest, \(Q^2\) can be obtained from the kinetic energy \(T_p\) of the recoil proton measured in the TPC,
+\begin{equation}
+    Q^2 = 2\,m_p\,T_p,
+    \label{eq:Q2_proton}
+\end{equation}
+where \(m_p\) is the proton mass. For elastic scattering without photon emission, both expressions yield the same value. If a real photon is emitted, it carries away part of the four-momentum. The momentum transfer reconstructed from the muon via \autoref{eq:Q2_muon} then no longer equals the momentum transfer to the proton obtained via \autoref{eq:Q2_proton}.
 
-The direction of the incoming beam defines the longitudinal axis of the experiment. Detector components located before the interaction point with respect to the beam direction are referred to as upstream, whereas components located after the interaction point are called downstream.
+The direction of the incoming beam defines the longitudinal axis of the experiment. Detector components located before the interaction point with respect to the beam direction are referred to as \emph{upstream}, whereas components located after the interaction point are called \emph{downstream}.
 
-The main detector components relevant for the proton-radius measurement are described in the following.
+The main detector components relevant for the proton-radius measurement are described in the following and highlighted with different colors in \autoref{fig:setup}.
 
-\begin{figure}[h]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=1.\textwidth]{figures/setup.pdf}
-    \caption{Overview of the AMBER setup, with the detector components relevant for the proton-radius measurement labeled. Figure adapted from \cite{XXX}.}
+    \includegraphics[width=\textwidth]{figures/AMBER/PCRM_Setup.pdf}
+    \caption{Bottom: Overview of the AMBER spectrometer for the proton-radius measurement. Only the detector components relevant for this measurement are shown. Top: Arrangement of the four Unified Tracking Stations (UTS01--UTS04) around the TPC. Each station consists of a scintillating-fiber hodoscope (SFH) and a silicon-pixel detector (SPD). Figure adapted from~\cite{XXX}.}
     \label{fig:setup}
 \end{figure}
 
-\paragraph{Unified Tracking Stations}
-Four Unified Tracking Stations (UTS) surround the target region, with two stations located upstream and two downstream of the TPC. Their main purpose is to reconstruct the trajectories of the incoming and scattered muons and thereby determine the small muon scattering angles with high precision.
-
-Each UTS combines Silicon Pixel Detectors (SPD) based on ALPIDE Monolithic Active Pixel Sensors (MAPS) with Scintillating Fiber Hodoscopes (SFH). The ALPIDE sensors provide the high spatial resolution required for precise track reconstruction. Their small pixel size of approximately \(28\times28\,\mu\mathrm{m}^2\) allows the position of the traversing muon to be measured accurately.
-
-The SFH complement the pixel detectors by providing precise timing information. This is particularly important because the comparatively long integration time of the ALPIDE sensors can result in hits from several beam particles being recorded within the same time window. The time information provided by the SFH allows these ambiguities to be resolved and helps to associate the reconstructed muon tracks with the corresponding event in the TPC.
+\paragraph{Beam Momentum Station}
+The momentum of each incoming muon is measured by the Beam Momentum Station (BMS), located approximately \qtyrange{60}{140}{\meter} upstream of the target. It consists of tracking planes (BMS01--BMS06) positioned before and after a bending magnet (B6) of the M2 beam line. From the deflection of the muon track in this magnet, the momentum of the incoming muon is determined.
 
 \paragraph{Time Projection Chamber}
+The TPC (in green) is shown in detail in \autoref{fig:TPC} and serves as an active hydrogen target. It is operated with highly pressurized hydrogen gas and is divided into two drift cells. The high gas pressure increases the target density and therefore the probability of muon--proton interactions. Thin carbon-fiber composite windows are used where the muon beam enters and leaves the TPC to minimize interactions of the beam particles with detector material.
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.5\textwidth]{figures/AMBER/TPC.pdf}
+    \caption{Rendering of the Time Projection Chamber. Figure taken from~\cite{AMBERStatusReport}.}
+    \label{fig:TPC}
+\end{figure}
+When a charged recoil proton traverses the hydrogen gas, it ionizes the gas molecules and creates electron--ion pairs along its trajectory. A high voltage of up to \qty{100}{\kilo\volt} generates the electric drift field, causing the liberated electrons to drift towards the segmented readout anode. A wire grid, the so-called Frisch grid, separates the drift volume from the anode. Without this grid, the drifting electrons would already induce a signal on the anode while moving through the drift volume. The grid ensures that a signal is induced only once the electrons pass it, making the signal amplitude independent of the ionization position.
 
-The TPC serves as an active hydrogen target. It is operated with hydrogen gas at a pressure of \qty{20}{\bar} and is divided into two drift cells, each with a length of \qty{40}{\centi\meter}. In total, the system contains approximately \qty{20}{\meter\cubed} of hydrogen. Thin carbon-fiber composite windows are used where the muon beam enters and leaves the TPC in order to minimize interactions of the beam particles with detector material.
+The anode is segmented into pads, allowing the position and arrival time of the electrons to be measured and the three-dimensional proton track to be reconstructed. For low-energy recoil protons that stop within the active gas volume, the total deposited ionization energy directly measures their kinetic energy \(T_p\), whereas for higher-energy protons leaving the active volume, \(T_p\) can be inferred from the specific energy loss \(\mathrm{d}E/\mathrm{d}x\) along the track. In both cases, the TPC provides direct access to the recoil-proton kinematics and thus to the momentum transfer \(Q^2\) via \autoref{eq:Q2_proton}.
 
-When a charged recoil proton traverses the hydrogen gas, it ionizes the gas molecules and creates electron--ion pairs along its trajectory. A high voltage of approximately \qty{100}{\kilo\volt} generates the electric drift field, causing the liberated electrons to drift towards the readout plane. A Frisch grid is placed in front of the anode to shield it from the drifting electrons until they reach the readout region. This reduces the dependence of the measured signal on the position at which the ionization was produced and improves the energy and time resolution.
+\paragraph{Unified Tracking Stations}
+Four Unified Tracking Stations (UTS) surround the target region, with two stations located upstream and two downstream of the TPC, as shown at the top of \autoref{fig:setup}. The two stations on each side are separated by approximately \qty{2.6}{\meter}, while the TPC between them has a length of approximately \qty{1.7}{\meter}, resulting in a total length of the tracking system of about \qty{8}{\meter}, including the spacing around the TPC. Between the stations, the muons travel through a helium-filled beam pipe to reduce multiple scattering. The main purpose of the UTS is to reconstruct the trajectories of the incoming and scattered muons and thereby determine the small muon scattering angles with high precision.
 
-The anode is segmented into pads, allowing the position and arrival time of the electrons to be measured and the three-dimensional proton track to be reconstructed. 
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.7\textwidth]{figures/AMBER/UTS.pdf}
+    \caption{Rendering of one Unified Tracking Station. Figure taken from~\cite{KARL}.}
+    \label{fig:UTS}
+\end{figure}
 
-In addition to the track direction, the energy deposited by the proton provides information about its kinetic energy. For an initial proton at rest, the squared four-momentum transfer is directly related to the recoil-proton kinetic energy. The TPC therefore provides direct access to the recoil-proton kinematics and to the momentum transfer of the scattering process.
+\autoref{fig:UTS} shows a rendering of one UTS. Each UTS combines Silicon Pixel Detectors (SPD, in dark blue) based on ALPIDE Monolithic Active Pixel Sensors (MAPS) with Scintillating Fiber Hodoscopes (SFH, in orange). The ALPIDE sensors provide the high spatial resolution required for precise track reconstruction. Their small pixel size of approximately \(28\times28\,\mu\mathrm{m}^2\) allows the position of the traversing muon to be measured accurately.
 
-To maintain stable detector operation, the hydrogen is continuously recirculated and filtered, keeping impurity levels below approximately \(1\,\mathrm{ppm}\).
+The SFHs complement the pixel detectors by providing precise timing information. This is particularly important because the comparatively long integration time of the ALPIDE sensors can result in hits from several beam particles being recorded within the same time window. The timing information provided by the SFHs resolves these ambiguities and helps associate the reconstructed muon tracks with the corresponding event in the TPC.
 
 \paragraph{Spectrometer Magnets}
+Downstream of the target region, the AMBER spectrometer contains two dipole magnets, SM1 and SM2. For the proton-radius measurement, only SM2 (in red) is active. The deflection in SM2, together with downstream tracking detectors such as the Gas Electron Multiplier (GEM) stations, allows the momentum of the scattered muon to be reconstructed.
 
-Downstream of the target region, the AMBER spectrometer contains two dipole magnets, SM1 and SM2. For the proton-radius measurement, the first magnet, SM1, is switched off, while the second dipole magnet, SM2, is operated. The deflection in SM2, together with downstream tracking detectors such as the GEM stations, allows the momentum of the scattered muon to be reconstructed.
+Since elastic muon--proton scattering in the investigated low-\(Q^2\) region is strongly forward-peaked, precise reconstruction of both the small scattering angles and the high-momentum outgoing muon is essential.
 
-Since elastic muon--proton scattering in the investigated low-\(Q^2\) region is strongly forward-peaked, precise reconstruction of the small scattering angles and the high-momentum outgoing muon is essential.
+\paragraph{Electromagnetic Calorimeter}
+Among the calorimeters in the AMBER spectrometer, only the electromagnetic calorimeter ECAL2 (in blue) is used for the proton-radius measurement. It is located downstream of SM2. Electrons and photons entering the calorimeter produce electromagnetic showers in the detector material, and the energy deposited by these showers is used to determine their energy.
 
-\paragraph{Electromagnetic and Hadronic Calorimeters}
-
-The AMBER spectrometer features a two-stage calorimeter system containing two electromagnetic calorimeters (ECAL1 and ECAL2) and two hadronic calorimeters (HCAL1 and HCAL2). The calorimeters measure the energy of particles through the detection of the energy deposited in active detector material.
-
-Electromagnetic calorimeters are primarily sensitive to electrons and photons, which produce electromagnetic showers in the detector material, whereas hadronic calorimeters are designed to measure strongly interacting particles.
-
-For the proton-radius measurement, ECAL2 is particularly important because it provides sensitivity to photons emitted in radiative muon--proton scattering. Such photon emission modifies the kinematics of the observed final state and therefore has to be taken into account in the determination of radiative corrections. Although ECAL2 did not provide data for the proton-radius run before Long Shutdown 3, future measurements will be important for comparisons with theoretical predictions and the simulation framework developed in this thesis.
+ECAL2 is particularly important for this thesis because it provides sensitivity to photons emitted in radiative muon--proton scattering. Such photon emission modifies the kinematics of the observed final state and therefore must be taken into account in the determination of radiative corrections. A measurement of these photons allows a direct comparison with the simulation of radiative effects developed in this thesis.
 
 \paragraph{Muon Filters}
-
-Muon identification is provided by the downstream AMBER spectrometer. Dedicated muon-filter systems consist of thick absorber material followed by tracking detectors. Hadrons and electromagnetic shower components are strongly attenuated in the absorber, whereas high-energy muons can penetrate the material. Tracks detected downstream of the absorber can therefore be matched to reconstructed spectrometer tracks to identify the scattered muon.
+Muon identification is performed at the downstream end of the AMBER spectrometer by two muon filters, Muon Filter 2 and Muon Filter 3 (in grey). Each consists of thick absorber material followed by tracking detectors. Hadrons and electromagnetic shower components are strongly attenuated in the absorber, whereas high-energy muons penetrate the material. Tracks detected downstream of the absorber can therefore be matched to reconstructed spectrometer tracks to identify the scattered muon.
