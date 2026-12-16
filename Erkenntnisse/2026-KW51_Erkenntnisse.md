@@ -317,6 +317,32 @@ Strahldatei, θ_μ = 0.316–2 mrad, ξ_c = 0.001), fertig 16.12. ~14:55.
 - **Strahldatei:** σ_NLO steigt um 0.53 %. Ob LO um genauso viel steigt (dann bliebe die Korrektur gleich), ist **nicht
   gerechnet** – dafuer braeuchte es einen LO-Lauf mit Strahldatei in AMBER-Kinematik.
 
+## ξ_c-Scan komplett: NLO0 + R ist von ξ_c = 1 bis 10⁻¹¹ flach (16.12. abends)
+
+Laeufe `evtgen_15_12_xi*_NLO0R` (volle Kinematik 0.0316–4 mrad, 100 GeV fest), dazu ξ_c = 1, 0.1, 0.001 aus den
+aelteren Laeufen; ξ_c = 10⁻⁵, 10⁻⁸, 10⁻¹⁰, 10⁻¹¹ fertig 16.12. 20:11. Werte aus `Code/plot_soft_photon_crosscheck_energy.py`.
+
+| ξ_c | R [µb] | NLO0 + R − σ_NLO [µb] | χ²/it NLO0 | χ²/it R |
+|---|---|---|---|---|
+| 1 | 0.56094 | 0.00000 ± 0.00192 (Referenz) | | |
+| 10⁻⁵ | 4.01958 | −0.00337 ± 0.00190 | 1.061 | 0.827 |
+| 10⁻⁸ | 6.10135 | +0.00188 ± 0.00198 | 1.143 | 0.994 |
+| 10⁻¹⁰ | 7.48559 | +0.00292 ± 0.00207 | 0.908 | 1.097 |
+| 10⁻¹¹ | 8.17853 | +0.00317 ± 0.00218 | 0.888 | 1.108 |
+
+(Die uebrigen ξ_c-Werte stehen in der Tabelle der Zusammenfassung vom 16.12. / im Plot.)
+
+- **Summe flach:** Fit ueber alle 12 Punkte: Steigung −0.00009 ± 0.00017 µb/Dekade, χ²/ndf 8.79/10.
+  Alle Summen innerhalb ±0.0034 µb um σ_NLO = 26207.262 µb (~1.3·10⁻⁷ relativ).
+- **Steigungen:** R(ξ_c) −0.69234 ± 0.00012 (χ²/ndf 12.6/10), NLO0 +0.69226 ± 0.00012 (χ²/ndf 1.31/10) µb/Dekade –
+  heben sich auf, wie von FKS verlangt.
+- **ξ_c = 10⁻⁵ (Vorschlag ε = 1 MeV):** Summe −1.8 σ, der groesste Pull der 12 Punkte; das kommt aus R (4.01958 gegen
+  ~4.0227 erwartet aus den Nachbarn, ~−2.4 σ). Bei 12 Punkten ist ein Pull dieser Groesse normal, und χ²/it beider Teile
+  ist unauffaellig. Der unabhaengige Kontrolllauf R(E_γ > 1 MeV, ξ_c = 0.001) = 4.02450 und der Photon-Cut-Wert
+  4.02268 µb bei 1 MeV liegen auf der Geraden. → ξ_c = 10⁻⁵ ist sauber.
+- **Folgerung:** McMule rechnet bis ξ_c = 10⁻¹¹ (E_γ ~ 1 eV) numerisch stabil. Fuer die Wahl von ε/ξ_c gibt es damit keine
+  numerische Einschraenkung; die Wahl ist rein physikalisch (Detektorschwelle, Photon-Cut-Variante B).
+
 ## `EVENT_DISTANCE`: warum eine Untergrenze E₀ im log E_γ-Term?
 
 - Ohne Photon (NLO0, Gegen-Events) ist E_γ = 0 → log = −∞: NaN in der Distanz oder (mit Ersatzwert −99) ~100 Dekaden Abstand zu jedem Photon-Event.
