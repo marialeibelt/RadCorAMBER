@@ -1,12 +1,12 @@
 # Fdb version 4
-["biber main"] 1797444137.81591 "main.bcf" "main.bbl" "main" 1797444217.16716 0
+["biber main"] 1797444137.81591 "main.bcf" "main.bbl" "main" 1797448464.66546 0
   "bibliography.bib" 1796663253.98875 470 7bc0ad7b1d5e2488caf68aa77a120e2a ""
-  "main.bcf" 1797444216.90667 110395 180e60bf74a5888009b08552d20e0c6b "pdflatex"
+  "main.bcf" 1797448464.42549 110395 180e60bf74a5888009b08552d20e0c6b "pdflatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1797444212.5302 "/nfs/freenas/tuph/e18/project/prm/mleibelt/AMBER_Repo/AMBER_RadCor/Masterarbeit/main.tex" "main.pdf" "main" 1797444217.16751 0
+["pdflatex"] 1797448460.07121 "/nfs/freenas/tuph/e18/project/prm/mleibelt/AMBER_Repo/AMBER_RadCor/Masterarbeit/main.tex" "main.pdf" "main" 1797448464.66588 2
   "/cvmfs/sft.cern.ch/lcg/external/texlive/2025/texmf-dist/fonts/enc/dvips/base/8r.enc" 1165713224 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
   "/cvmfs/sft.cern.ch/lcg/external/texlive/2025/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc" 1136849721 2971 def0b6c1f0b107b3b936def894055589 ""
   "/cvmfs/sft.cern.ch/lcg/external/texlive/2025/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
@@ -398,10 +398,10 @@
   "/cvmfs/sft.cern.ch/lcg/external/texlive/2025/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1751296992 5523581 b563b8c79931e36c8f65eb5977fba894 ""
   "/cvmfs/sft.cern.ch/lcg/external/texlive/2025/texmf-var/web2c/pdftex/pdflatex.fmt" 1751297051 3600028 2c20a4754b484350df456825adb875ca ""
   "/cvmfs/sft.cern.ch/lcg/external/texlive/2025/texmf.cnf" 1751296985 455 5b996dcaa0eb4ef14a83b026bc0a008c ""
-  "/nfs/freenas/tuph/e18/project/prm/mleibelt/AMBER_Repo/AMBER_RadCor/Masterarbeit/main.tex" 1792595210.26558 1509 b0d2e351cfa028568f42fd58ff3d0cea ""
+  "/nfs/freenas/tuph/e18/project/prm/mleibelt/AMBER_Repo/AMBER_RadCor/Masterarbeit/main.tex" 1797448459.81347 1450 b70f56fde11f5ec9ebbe15dd2d62fdb9 ""
   "chapters/Conclusion.tex" 1787656801.09098 84 017c9d8e25c5b89139bc6429665ad57f ""
   "chapters/Discussion.tex" 1787656801.09298 211 501e639abd02315234483b37e37aed38 ""
-  "chapters/Introduction.tex" 1797444207.98263 9663 7f6a026c195508af81193585f86e0807 ""
+  "chapters/Introduction.tex" 1797444251.94985 9663 7f6a026c195508af81193585f86e0807 ""
   "chapters/NLO_Section_Only.tex" 1792676020.65111 15688 e1e0162745ab46660263566b4c629f66 ""
   "chapters/Results.tex" 1787656801.09598 332 710d4df144b9b3988c4b1084a1ae0852 ""
   "chapters/Simulation with McMule.tex" 1787656801.09798 154 9bc05e7f033c84771f3f66a3fdea5911 ""
@@ -418,11 +418,11 @@
   "figures/Theory/GEprotonq4.pdf" 1786983040.39473 11277 5a12392b78306513f3f04b04b760b2d0 ""
   "figures/Theory/GMProtonq4.pdf" 1786983040.39673 10159 0a07ff74f51f5c495e041da785af7694 ""
   "logos/tum.pdf" 1784871612 230879 eb1c3a1a80bd3179fe0bcb97210ec484 ""
-  "main.aux" 1797444216.89367 30804 53c0cd3d360422e1ce1e6caf633151b7 "pdflatex"
+  "main.aux" 1797448464.41249 30804 3c75b44457baf6336fe21605aebd1de0 "pdflatex"
   "main.bbl" 1797444138.82227 2324 ae292c425e5a5933c49217e2a3a9a97b "biber main"
-  "main.run.xml" 1797444216.90767 2409 e7d3cba0ae15bde834553935cba36b31 "pdflatex"
-  "main.tex" 1792595210.26558 1509 b0d2e351cfa028568f42fd58ff3d0cea ""
-  "main.toc" 1797444216.90867 3961 f3c53d972bf9ebea66c6622a14139658 "pdflatex"
+  "main.run.xml" 1797448464.42749 2409 e7d3cba0ae15bde834553935cba36b31 "pdflatex"
+  "main.tex" 1797448459.81347 1450 b70f56fde11f5ec9ebbe15dd2d62fdb9 ""
+  "main.toc" 1797448464.42749 3961 f3c53d972bf9ebea66c6622a14139658 "pdflatex"
   "pages/abstract.tex" 1787656801.15398 46 2532cf40420ab07c30e755b1c0d320f6 ""
   "pages/title.tex" 1787656801.15498 1016 f35195fad035bd2a8675d84a63c8aa0e ""
   "settings.tex" 1786983040.44773 8915 e383a5b2f791e435a55116b94db1bee3 ""

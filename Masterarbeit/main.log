@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex 2025.6.30)  16 DEC 2026 19:03
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex 2025.6.30)  16 DEC 2026 20:14
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1782,63 +1782,63 @@ Class scrbook Info: loading recommended package `bookmark'.
 (scrbook)           `bookmarkpackage=false' before \begin{document} and
 (scrbook)           you can avoid this message adding:
 (scrbook)             \usepackage{bookmark}
-(scrbook)           before \begin{document} on input line 20.
+(scrbook)           before \begin{document} on input line 19.
  (/cvmfs/sft.cern.ch/lcg/external/texlive/2025/texmf-dist/tex/latex/bookmark/bookmark.sty
 Package: bookmark 2023-12-10 v1.31 PDF bookmarks (HO)
  (/cvmfs/sft.cern.ch/lcg/external/texlive/2025/texmf-dist/tex/latex/bookmark/bkm-pdftex.def
 File: bkm-pdftex.def 2023-12-10 v1.31 bookmark driver for pdfTeX and luaTeX (HO)
 \BKM@id=\count569
 ))
-LaTeX Font Info:    Trying to load font information for T1+pplx on input line 20.
+LaTeX Font Info:    Trying to load font information for T1+pplx on input line 19.
  (/cvmfs/sft.cern.ch/lcg/external/texlive/2025/texmf-dist/tex/latex/psnfss/t1pplx.fd
 File: t1pplx.fd 2004/09/06 font definitions for T1/pplx.
 ) (./main.aux)
 \openout1 = `main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 20.
-LaTeX Font Info:    ... okay on input line 20.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 20.
-LaTeX Font Info:    ... okay on input line 20.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 20.
-LaTeX Font Info:    ... okay on input line 20.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 20.
-LaTeX Font Info:    ... okay on input line 20.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 20.
-LaTeX Font Info:    ... okay on input line 20.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 20.
-LaTeX Font Info:    ... okay on input line 20.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 20.
-LaTeX Font Info:    ... okay on input line 20.
-LaTeX Font Info:    Checking defaults for LGR/cmr/m/n on input line 20.
-LaTeX Font Info:    Trying to load font information for LGR+cmr on input line 20.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 19.
+LaTeX Font Info:    ... okay on input line 19.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 19.
+LaTeX Font Info:    ... okay on input line 19.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 19.
+LaTeX Font Info:    ... okay on input line 19.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 19.
+LaTeX Font Info:    ... okay on input line 19.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 19.
+LaTeX Font Info:    ... okay on input line 19.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 19.
+LaTeX Font Info:    ... okay on input line 19.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 19.
+LaTeX Font Info:    ... okay on input line 19.
+LaTeX Font Info:    Checking defaults for LGR/cmr/m/n on input line 19.
+LaTeX Font Info:    Trying to load font information for LGR+cmr on input line 19.
  (/cvmfs/sft.cern.ch/lcg/external/texlive/2025/texmf-dist/tex/latex/cbfonts-fd/lgrcmr.fd
 File: lgrcmr.fd 2017/07/29 v1.2 Greek European Computer Regular
 )
-LaTeX Font Info:    ... okay on input line 20.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 20.
-LaTeX Font Info:    ... okay on input line 20.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 20.
-LaTeX Font Info:    ... okay on input line 20.
-Package nag Info: pgf.sty is broken: disabling dollar check on input line 20.
-Package nag Info: Command \bf not defined, skipping amendment on input line 20.
-Package nag Info: Command \it not defined, skipping amendment on input line 20.
-Package nag Info: Command \rm not defined, skipping amendment on input line 20.
-Package nag Info: Command \sc not defined, skipping amendment on input line 20.
-Package nag Info: Command \sf not defined, skipping amendment on input line 20.
-Package nag Info: Command \sl not defined, skipping amendment on input line 20.
-Package nag Info: Command \tt not defined, skipping amendment on input line 20.
-Package nag Info: Command \RaggedLeft not defined, skipping amendment on input line 20.
-Package nag Info: Command \RaggedRight not defined, skipping amendment on input line 20.
-Package scrbase Info: activating english \partname on input line 20.
-Package scrbase Info: activating english \chaptername on input line 20.
-Package scrbase Info: activating english \appendixname on input line 20.
-Package scrbase Info: activating english \figurename on input line 20.
-Package scrbase Info: activating english \tablename on input line 20.
-Package scrbase Info: activating english \contentsname on input line 20.
-Package scrbase Info: activating english \listfigurename on input line 20.
-Package scrbase Info: activating english \listtablename on input line 20.
-Package scrbase Info: activating english \bibname on input line 20.
-Package scrbase Info: activating english \indexname on input line 20.
+LaTeX Font Info:    ... okay on input line 19.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 19.
+LaTeX Font Info:    ... okay on input line 19.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 19.
+LaTeX Font Info:    ... okay on input line 19.
+Package nag Info: pgf.sty is broken: disabling dollar check on input line 19.
+Package nag Info: Command \bf not defined, skipping amendment on input line 19.
+Package nag Info: Command \it not defined, skipping amendment on input line 19.
+Package nag Info: Command \rm not defined, skipping amendment on input line 19.
+Package nag Info: Command \sc not defined, skipping amendment on input line 19.
+Package nag Info: Command \sf not defined, skipping amendment on input line 19.
+Package nag Info: Command \sl not defined, skipping amendment on input line 19.
+Package nag Info: Command \tt not defined, skipping amendment on input line 19.
+Package nag Info: Command \RaggedLeft not defined, skipping amendment on input line 19.
+Package nag Info: Command \RaggedRight not defined, skipping amendment on input line 19.
+Package scrbase Info: activating english \partname on input line 19.
+Package scrbase Info: activating english \chaptername on input line 19.
+Package scrbase Info: activating english \appendixname on input line 19.
+Package scrbase Info: activating english \figurename on input line 19.
+Package scrbase Info: activating english \tablename on input line 19.
+Package scrbase Info: activating english \contentsname on input line 19.
+Package scrbase Info: activating english \listfigurename on input line 19.
+Package scrbase Info: activating english \listtablename on input line 19.
+Package scrbase Info: activating english \bibname on input line 19.
+Package scrbase Info: activating english \indexname on input line 19.
 Package biblatex Info: Trying to load language 'english'...
 Package biblatex Info: ... file 'english.lbx' found.
  (/cvmfs/sft.cern.ch/lcg/external/texlive/2025/texmf-dist/tex/latex/biblatex/lbx/english.lbx
@@ -2028,8 +2028,8 @@ Package biblatex Warning: The following entry could not be found
 (biblatex)                LaTeX afterwards.
 
 )
-Package biblatex Info: Reference section=0 on input line 20.
-Package biblatex Info: Reference segment=0 on input line 20.
+Package biblatex Info: Reference section=0 on input line 19.
+Package biblatex Info: Reference segment=0 on input line 19.
  (/cvmfs/sft.cern.ch/lcg/external/texlive/2025/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
 \scratchcounter=\count570
@@ -2050,26 +2050,26 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 48
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Live
 ))
 \c@lstlisting=\count576
-Package tocbasic Info: setting babel extension for `lol' on input line 20.
+Package tocbasic Info: setting babel extension for `lol' on input line 19.
 \scr@dte@lstlisting@maxnumwidth=\skip130
 
 
-Package tikz-feynman Warning: LuaTeX is required if you wish to have vertices automatically placed. You can disable this warning by setting /tikzfeynman/warn luatex=false on input line 20.
+Package tikz-feynman Warning: LuaTeX is required if you wish to have vertices automatically placed. You can disable this warning by setting /tikzfeynman/warn luatex=false on input line 19.
 
 Package pgfplots notification 'compat/show suggested version=true': document has been generated with the most recent feature set (\pgfplotsset{compat=1.18}).
 
 Package microtype Info: Patching varwidth to enable character protrusion.
 \MT@vwid@leftmargin=\dimen393
 \MT@vwid@rightmargin=\dimen394
-LaTeX Info: Redefining \microtypecontext on input line 20.
-Package microtype Info: Applying patch `item' on input line 20.
-Package microtype Info: Applying patch `toc' on input line 20.
-Package microtype Info: Applying patch `eqnum' on input line 20.
+LaTeX Info: Redefining \microtypecontext on input line 19.
+Package microtype Info: Applying patch `item' on input line 19.
+Package microtype Info: Applying patch `toc' on input line 19.
+Package microtype Info: Applying patch `eqnum' on input line 19.
 
-Package microtype Warning: Unable to apply patch `footnote' on input line 20.
+Package microtype Warning: Unable to apply patch `footnote' on input line 19.
 
-Package microtype Info: Applying patch `verbatim' on input line 20.
-LaTeX Info: Redefining \microtypesetup on input line 20.
+Package microtype Info: Applying patch `verbatim' on input line 19.
+LaTeX Info: Redefining \microtypesetup on input line 19.
 Package microtype Info: Generating PDF output.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
@@ -2080,7 +2080,7 @@ Package microtype Info: Using default expansion set `alltext-nott'.
 LaTeX Warning: Command \showhyphens   has changed.
                Check if current package is valid.
 
-LaTeX Info: Redefining \showhyphens on input line 20.
+LaTeX Info: Redefining \showhyphens on input line 19.
 Package microtype Info: No adjustment of tracking.
 Package microtype Info: No adjustment of interword spacing.
 Package microtype Info: No adjustment of character kerning.
@@ -2098,7 +2098,7 @@ Package caption Info: supertabular package is loaded.
 Package caption Info: threeparttable package is loaded.
 Package caption Info: wrapfig package is loaded.
 Package caption Info: End \AtBeginDocument code.
-Package hyperref Info: Link coloring OFF on input line 20.
+Package hyperref Info: Link coloring OFF on input line 19.
  (/cvmfs/sft.cern.ch/lcg/external/texlive/2025/texmf-dist/tex/latex/pdflscape/pdflscape.sty
 Package: pdflscape 2025-06-23 v0.14 Display of landscape pages in PDF
  (/cvmfs/sft.cern.ch/lcg/external/texlive/2025/texmf-dist/tex/latex/pdflscape/pdflscape-nometadata.sty
@@ -2113,13 +2113,13 @@ Package lscapeenhanced Info: \landscape patched to make \textheight change optio
 Package pdflscape Info: Auto-detected driver: pdftex on input line 81.
 ))
 
-Package chemgreek Info: Activating mapping `textalpha' on line 20.
+Package chemgreek Info: Activating mapping `textalpha' on line 19.
 
  (/cvmfs/sft.cern.ch/lcg/external/texlive/2025/texmf-dist/tex/latex/translations/translations-basic-dictionary-english.trsl
 File: translations-basic-dictionary-english.trsl (english translation file `translations-basic-dictionary')
 )
-Package translations Info: loading dictionary `translations-basic-dictionary' for `english'. on input line 20.
-Package nag Info: Command \hc@caption not defined, skipping amendment on input line 20.
+Package translations Info: loading dictionary `translations-basic-dictionary' for `english'. on input line 19.
+Package nag Info: Command \hc@caption not defined, skipping amendment on input line 19.
  (./pages/title.tex
 <logos/tum.pdf, id=7, 54.02504pt x 28.452pt>
 File: logos/tum.pdf Graphic file (type pdf)
@@ -2172,6 +2172,31 @@ LaTeX Font Info:    Font shape `U/msb/m/n' will be
 LaTeX Font Info:    Font shape `U/msb/m/n' will be
 (Font)              scaled to size 6.25204pt on input line 37.
 
+./pages/title.tex:46: Undefined control sequence.
+<inserted text> \getNote 
+                         {}
+l.46 ...ries\color{pink}\MakeUppercase{\getNote{}}
+                                                  }\\
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+
+./pages/title.tex:46: LaTeX Error: There's no line here to end.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.46 ...s\color{pink}\MakeUppercase{\getNote{}}}\\
+                                                  
+Your command was ignored.
+Type  I <command> <return>  to replace it with another command,
+or  <return>  to continue without it.
+
+
 
 [1
 
@@ -2190,7 +2215,7 @@ Package microtype Info: Loading generic protrusion settings for font family
 
 
 {/cvmfs/sft.cern.ch/lcg/external/texlive/2025/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc}]
-Package tocbasic Info: character protrusion at toc deactivated on input line 28.
+Package tocbasic Info: character protrusion at toc deactivated on input line 27.
  (./main.toc)
 \tf@toc=\write5
 \openout5 = `main.toc'.
@@ -2541,13 +2566,13 @@ Package logreq Info: Writing requests to 'main.run.xml'.
 Here is how much of TeX's memory you used:
  70133 strings out of 467888
  1612742 string characters out of 5423126
- 2812832 words of memory out of 5000000
+ 2812796 words of memory out of 5000000
  96955 multiletter control sequences out of 15000+600000
  710240 words of font info for 437 fonts, out of 8000000 for 9000
  1145 hyphenation exceptions out of 8191
  111i,20n,115p,10979b,2461s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </cvmfs/sft.cern.ch/lcg/external/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></cvmfs/sft.cern.ch/lcg/external/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></cvmfs/sft.cern.ch/lcg/external/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></cvmfs/sft.cern.ch/lcg/external/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></cvmfs/sft.cern.ch/lcg/external/texlive/2025/texmf-dist/fonts/type1/public/mathpazo/fplmr.pfb></cvmfs/sft.cern.ch/lcg/external/texlive/2025/texmf-dist/fonts/type1/public/mathpazo/fplmri.pfb></cvmfs/sft.cern.ch/lcg/external/texlive/2025/texmf-dist/fonts/type1/public/fpl/fplrc8a.pfb></cvmfs/sft.cern.ch/lcg/external/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfsx1095.pfb></cvmfs/sft.cern.ch/lcg/external/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfsx1200.pfb></cvmfs/sft.cern.ch/lcg/external/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfsx1440.pfb></cvmfs/sft.cern.ch/lcg/external/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfsx2074.pfb></cvmfs/sft.cern.ch/lcg/external/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sftt1095.pfb></cvmfs/sft.cern.ch/lcg/external/texlive/2025/texmf-dist/fonts/type1/urw/palatino/uplb8a.pfb></cvmfs/sft.cern.ch/lcg/external/texlive/2025/texmf-dist/fonts/type1/urw/palatino/uplbi8a.pfb></cvmfs/sft.cern.ch/lcg/external/texlive/2025/texmf-dist/fonts/type1/urw/palatino/uplr8a.pfb></cvmfs/sft.cern.ch/lcg/external/texlive/2025/texmf-dist/fonts/type1/urw/palatino/uplri8a.pfb>
-Output written on main.pdf (41 pages, 2153684 bytes).
+Output written on main.pdf (41 pages, 2152619 bytes).
 PDF statistics:
  779 PDF objects out of 1000 (max. 8388607)
  633 compressed objects within 7 object streams

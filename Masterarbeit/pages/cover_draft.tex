@@ -1,0 +1,183 @@
+% Cover draft (standalone). Page 1: title \huge, page 2: title \Huge.
+% Compile from the Masterarbeit directory:  latexmk -pdf pages/cover_draft.tex
+% Not included in main.tex yet.
+\documentclass[a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage[margin=0pt]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{decorations.pathmorphing,decorations.markings,calc,fadings}
+% radial fading: opaque in the middle, transparent at the edge
+\tikzfading[name=halofade, inner color=transparent!0, outer color=transparent!100]
+\pagestyle{empty}
+
+% ---------------- colors ----------------
+\definecolor{coverbg}{RGB}{252,222,233}   % light pink background
+\definecolor{coverrose}{RGB}{196,64,118}  % accent
+\definecolor{coverdeep}{RGB}{122,28,72}   % text
+\colorlet{diag}{white}
+
+% ---------------- thesis data (same as main.tex) ----------------
+\newcommand*{\coverTitle}{Simulation of Radiative Effects\\[2mm] for the AMBER Proton Radius\\[2mm] Measurement with McMule}
+\newcommand*{\coverAuthor}{Maria Leibelt}
+\newcommand*{\coverType}{Master's Thesis}
+\newcommand*{\coverDept}{Department of Physics \textperiodcentered{} Technical University of Munich}
+\newcommand*{\coverDate}{March 2027}
+
+% ---------------- line styles ----------------
+\tikzset{
+  fer/.style={draw=diag, line width=1.1pt, postaction={decorate},
+    decoration={markings, mark=at position 0.55 with {\arrow[diag]{latex}}}},
+  pro/.style={draw=diag, line width=2.4pt, postaction={decorate},
+    decoration={markings, mark=at position 0.55 with {\arrow[diag,scale=0.8]{latex}}}},
+  pho/.style={draw=diag, line width=1.0pt, decorate,
+    decoration={snake, amplitude=1.4pt, segment length=4.5pt}},
+  dot/.style={circle, fill=diag, inner sep=1.1pt},
+}
+
+% common skeleton: muon line on top, proton line at the bottom
+\newcommand*{\legs}{%
+  \coordinate (i1) at (-1.5,1.3); \coordinate (A) at (0,0.7); \coordinate (f1) at (1.5,1.3);
+  \coordinate (i2) at (-1.5,-1.3); \coordinate (B) at (0,-0.7); \coordinate (f2) at (1.5,-1.3);}
+
+% ---------------- one-loop and real-emission diagrams ----------------
+\tikzset{
+  born/.pic={\legs
+    \path[fer] (i1)--(A); \path[fer] (A)--(f1);
+    \path[pro] (i2)--(B); \path[pro] (B)--(f2);
+    \path[pho] (A)--(B);},
+  muvertex/.pic={\legs
+    \coordinate (a) at ($(i1)!0.45!(A)$); \coordinate (b) at ($(A)!0.55!(f1)$);
+    \path[fer] (i1)--(a); \draw[diag,line width=1.1pt] (a)--(A)--(b); \path[fer] (b)--(f1);
+    \path[pro] (i2)--(B); \path[pro] (B)--(f2);
+    \path[pho] (A)--(B);
+    \path[pho] (a) to[bend left=75] (b);},
+  muself/.pic={\legs
+    \coordinate (a) at ($(i1)!0.15!(A)$); \coordinate (b) at ($(i1)!0.75!(A)$);
+    \draw[diag,line width=1.1pt] (i1)--(A); \path[fer] (A)--(f1);
+    \path[pro] (i2)--(B); \path[pro] (B)--(f2);
+    \path[pho] (A)--(B);
+    \path[pho] (a) to[bend left=90] (b);},
+  vacpol/.pic={\legs
+    \path[fer] (i1)--(A); \path[fer] (A)--(f1);
+    \path[pro] (i2)--(B); \path[pro] (B)--(f2);
+    \path[pho] (A)--(0,0.3); \path[pho] (0,-0.3)--(B);
+    \draw[diag, line width=1.1pt] (0,0) circle (0.3);
+    \draw[diag, -latex] (-0.3,0.02)--(-0.3,-0.02); \draw[diag, -latex] (0.3,-0.02)--(0.3,0.02);},
+  provertex/.pic={\legs
+    \coordinate (a) at ($(i2)!0.45!(B)$); \coordinate (b) at ($(B)!0.55!(f2)$);
+    \path[fer] (i1)--(A); \path[fer] (A)--(f1);
+    \path[pro] (i2)--(a); \draw[diag,line width=2.4pt] (a)--(B)--(b); \path[pro] (b)--(f2);
+    \path[pho] (A)--(B);
+    \path[pho] (a) to[bend right=75] (b);},
+  box/.pic={
+    \coordinate (i1) at (-1.6,1.2); \coordinate (A1) at (-0.6,0.8); \coordinate (A2) at (0.6,0.8); \coordinate (f1) at (1.6,1.2);
+    \coordinate (i2) at (-1.6,-1.2); \coordinate (B1) at (-0.6,-0.8); \coordinate (B2) at (0.6,-0.8); \coordinate (f2) at (1.6,-1.2);
+    \path[fer] (i1)--(A1); \path[fer] (A1)--(A2); \path[fer] (A2)--(f1);
+    \path[pro] (i2)--(B1); \path[pro] (B1)--(B2); \path[pro] (B2)--(f2);
+    \path[pho] (A1)--(B1); \path[pho] (A2)--(B2);},
+  crossedbox/.pic={
+    \coordinate (i1) at (-1.6,1.2); \coordinate (A1) at (-0.6,0.8); \coordinate (A2) at (0.6,0.8); \coordinate (f1) at (1.6,1.2);
+    \coordinate (i2) at (-1.6,-1.2); \coordinate (B1) at (-0.6,-0.8); \coordinate (B2) at (0.6,-0.8); \coordinate (f2) at (1.6,-1.2);
+    \path[fer] (i1)--(A1); \path[fer] (A1)--(A2); \path[fer] (A2)--(f1);
+    \path[pro] (i2)--(B1); \path[pro] (B1)--(B2); \path[pro] (B2)--(f2);
+    \path[pho] (A1)--(B2); \path[pho] (A2)--(B1);},
+  isr/.pic={\legs
+    \coordinate (a) at ($(i1)!0.5!(A)$);
+    \path[fer] (i1)--(a); \path[fer] (a)--(A); \path[fer] (A)--(f1);
+    \path[pro] (i2)--(B); \path[pro] (B)--(f2);
+    \path[pho] (A)--(B);
+    \path[pho] (a)--++(0.9,1.0);},
+  fsr/.pic={\legs
+    \coordinate (b) at ($(A)!0.5!(f1)$);
+    \path[fer] (i1)--(A); \path[fer] (A)--(b); \path[fer] (b)--(f1);
+    \path[pro] (i2)--(B); \path[pro] (B)--(f2);
+    \path[pho] (A)--(B);
+    \path[pho] (b)--++(1.2,0.75);},
+  probrems/.pic={\legs
+    \coordinate (b) at ($(B)!0.5!(f2)$);
+    \path[fer] (i1)--(A); \path[fer] (A)--(f1);
+    \path[pro] (i2)--(B); \path[pro] (B)--(b); \path[pro] (b)--(f2);
+    \path[pho] (A)--(B);
+    \path[pho] (b)--++(1.1,-0.9);},
+}
+
+% ---------------- background cloud of diagrams ----------------
+% #1: overall opacity
+\newcommand*{\diagramcloud}[1]{%
+  \pgfmathsetseed{1608}
+  \begin{scope}[opacity=#1]
+  \foreach \row in {0,...,7} {
+    \foreach \col in {0,...,4} {
+      \pgfmathsetmacro{\x}{\col*4.9 + mod(\row,2)*2.45 + rand*0.8}
+      \pgfmathsetmacro{\y}{\row*3.9 + 1.4 + rand*0.6}
+      \pgfmathsetmacro{\ang}{rand*35}
+      \pgfmathsetmacro{\sc}{0.75 + 0.3*rnd}
+      \pgfmathtruncatemacro{\k}{mod(\row*5+\col*3,10)}
+      \ifcase\k
+        \pic[rotate=\ang, scale=\sc, transform shape] at (\x,\y) {born};\or
+        \pic[rotate=\ang, scale=\sc, transform shape] at (\x,\y) {muvertex};\or
+        \pic[rotate=\ang, scale=\sc, transform shape] at (\x,\y) {fsr};\or
+        \pic[rotate=\ang, scale=\sc, transform shape] at (\x,\y) {vacpol};\or
+        \pic[rotate=\ang, scale=\sc, transform shape] at (\x,\y) {box};\or
+        \pic[rotate=\ang, scale=\sc, transform shape] at (\x,\y) {isr};\or
+        \pic[rotate=\ang, scale=\sc, transform shape] at (\x,\y) {muself};\or
+        \pic[rotate=\ang, scale=\sc, transform shape] at (\x,\y) {crossedbox};\or
+        \pic[rotate=\ang, scale=\sc, transform shape] at (\x,\y) {provertex};\or
+        \pic[rotate=\ang, scale=\sc, transform shape] at (\x,\y) {probrems};\fi
+    }
+  }
+  \end{scope}}
+
+% ---------------- page elements ----------------
+% soft pink halo (fades out to the edge of the ellipse)
+\newcommand*{\halo}[3]{% #1 center, #2 x radius, #3 y radius
+  \fill[coverbg, path fading=halofade] #1 ellipse (#2 and #3);
+  \fill[coverbg, path fading=halofade] #1 ellipse (#2 and #3);}
+% TUM logo large at the top, department line below
+% TEMP: tum_white_TEMP.pdf is self-recolored from tum.pdf; replace by the official file (ToDo KW51 point 7)
+\newcommand*{\toptum}{%
+  \halo{($(current page.north)+(0,-5.2)$)}{9}{4.2}
+  \node[anchor=north] at ($(current page.north)+(0,-2.6)$) {\includegraphics[height=26mm]{logos/tum_white_TEMP.pdf}};
+  \node[anchor=north, text=coverdeep] at ($(current page.north)+(0,-6.4)$) {\Large\color{\deptcol}\coverDept};}
+% AMBER and McMule logos at the bottom, directly on the background
+% (AMBER_logo_transparent.png: AMBER_logo.pdf with only the white background made transparent)
+\newcommand*{\bottomlogos}{%
+  \node[anchor=west] at ($(current page.south west)+(2.0,3.2)$) {\includegraphics[height=17mm]{logos/AMBER_logo_transparent.png}};
+  \node[anchor=east] at ($(current page.south east)+(-2.0,3.2)$) {\includegraphics[height=25mm]{logos/McMule_logo.pdf}};}
+% title text without box
+\newcommand*{\titletext}{%
+  \begin{minipage}{15.5cm}\centering
+   {\LARGE\scshape\color{coverrose} \coverType\par}\vspace{10mm}
+   {\titlesize\bfseries \linespread{1.15}\selectfont \coverTitle\par}\vspace{16mm}
+   {\LARGE\color{\authorcol} \coverAuthor\par}\vspace{4mm}
+   {\large\color{\datecol} \coverDate\par}
+  \end{minipage}}
+
+% text colors of author, date, department line (set per page)
+\newcommand*{\titlesize}{\huge}
+\newcommand*{\authorcol}{coverdeep}\newcommand*{\datecol}{coverdeep}\newcommand*{\deptcol}{coverdeep}
+% #1 author color, #2 date color, #3 department color
+\newcommand*{\coverpage}[3]{%
+  \renewcommand*{\authorcol}{#1}\renewcommand*{\datecol}{#2}\renewcommand*{\deptcol}{#3}%
+  \begin{tikzpicture}[remember picture, overlay]
+    \fill[coverbg] (current page.south west) rectangle (current page.north east);
+    \begin{scope}[shift={(current page.south west)}] \diagramcloud{0.9} \end{scope}
+    \halo{($(current page.center)+(0,-0.6)$)}{11.5}{8.5}
+    \halo{($(current page.north)+(0,-6.85)$)}{10}{2.0}      % department line
+    \halo{($(current page.south west)+(4.2,3.2)$)}{4.6}{2.6}  % AMBER logo
+    \halo{($(current page.south east)+(-2.98,3.2)$)}{2.9}{2.9} % McMule logo
+    \toptum
+    \node[text=coverdeep] at ($(current page.center)+(0,-0.6)$) {\titletext};
+    \bottomlogos
+  \end{tikzpicture}}
+
+\begin{document}
+% =========== cover: uniform cloud, no box, halo behind the text; department line white ===========
+\coverpage{coverdeep}{coverdeep}{white}
+% =========== same with larger title ===========
+\newpage \renewcommand*{\titlesize}{\Huge}\coverpage{coverdeep}{coverdeep}{white}
+\end{document}
