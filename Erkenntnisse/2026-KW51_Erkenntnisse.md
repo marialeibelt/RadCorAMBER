@@ -160,6 +160,56 @@ mit hoeherem Photon-Cut spitzer, und warum weichen sie im θ_γμ'-Panel staerke
   → Test mit den Cut-Laeufen 100 MeV / 1 GeV / 10 GeV: ⟨θ_γμ'⟩ sollte mit dem Cut wachsen, ⟨θ_γμ⟩ nicht.
 - Konsequenz fuer ε: keine – alle weichen Dekaden haben dieselbe Form; der Effekt kommt allein von Photonen > 10 MeV.
 
+## Neue Cut-Laeufe 100 MeV / 1 GeV / 10 GeV / 10 eV / 1 eV: Ergebnisse (16.12., Claude ueber Nacht)
+
+Alle 6 neuen Cut-Laeufe (inkl. Kontrolllauf ξ_c = 0.001) fertig, VEGAS χ²/it 0.80–1.19 (alle 12 Cut-Laeufe).
+Plots in `15_12_soft_photon/` neu erzeugt.
+
+**1. Photon-Cut-Gerade (Plot `15_12_soft_photon_crosscheck_energy.png`)**
+
+| ε | R(E_γ > ε) [µb] | Gerade (Fit ε ≤ 10 MeV) | Abweichung |
+|---|---|---|---|
+| 10 GeV | 0.829 | 1.255 | −0.43 µb (−34 %) |
+| 1 GeV | 1.917 | 1.947 | −0.030 µb (−1.6 %, 15 σ) |
+| 100 MeV | 2.636 | 2.639 | −1.2 σ |
+
+- Der weiche Logarithmus (−0.692 µb/Dekade) gilt bis **ε ≈ 100 MeV**; ab 1 GeV faellt R unter die Gerade, bei 10 GeV
+  deutlich (Naehe Endpunkt 99.89 GeV) – wie erwartet (s. Abschnitt „Cross-Check auf gemeinsamer Energieachse“).
+- Neue weiche Punkte 10 eV und 1 eV liegen auf der Geraden (Pulls +0.5, −1.1). Fit (8 Punkte 1 eV–10 MeV):
+  Steigung −0.69205 ± 0.00035 µb/Dekade, χ²/ndf = 11.6/6 (p = 0.07); groesster Pull +2.5 beim 10 keV-Lauf (der Lauf mit
+  den Hochgewicht-Ereignissen, s. Einzelbin-Ausreisser).
+- Kontrolllauf R(E > 1 MeV, ξ_c = 0.001) = 4.02450 ± 0.00214 µb vs. ξ_c = 1: 4.02268 ± 0.00214 µb → 0.6 σ, konsistent
+  (der Photon-Cut macht das Ergebnis ξ_c-unabhaengig).
+
+**2. Hypothese „Myon nach hartem Photon hat breiteren Kegel“: so nicht bestaetigt**
+
+Slices = Differenz benachbarter Cut-Laeufe; ⟨θ⟩ = 10^⟨log₁₀θ⟩, Breite = Standardabweichung von log₁₀θ:
+
+| Photonen | Flaeche [µb] | ⟨θ_γμ⟩ [mrad] | Breite | ⟨θ_γμ'⟩ [mrad] | Breite |
+|---|---|---|---|---|---|
+| > 10 GeV | 0.830 | 0.957 ± 0.001 | 0.387 | 1.398 ± 0.002 | 0.385 |
+| 1–10 GeV | 1.093 | 1.361 ± 0.004 | 0.395 | 1.431 ± 0.012 | 0.396 |
+| 0.1–1 GeV | 0.717 | 1.274 ± 0.007 | 0.453 | 1.271 ± 0.018 | 0.448 |
+| 10–100 MeV | 0.692 | 1.208 ± 0.006 | 0.436 | 1.208 ± 0.006 | 0.436 |
+| weiche Dekaden 1 eV … 10 MeV | je ~0.69 | 1.19–1.22 | 0.431–0.434 | 1.19–1.21 | 0.431–0.435 |
+
+- **10–100 MeV ist noch voellig „weich“** (gleiche Form wie alle weichen Dekaden). Abweichungen erst ab ~100 MeV.
+- ⟨θ_γμ'⟩ waechst zwar mit der Photonenergie (1.21 → 1.27 → 1.43 → 1.40 mrad), aber **⟨θ_γμ⟩ aendert sich ebenfalls**
+  (1.21 → 1.27 → 1.36 → **0.96** mrad). Die Vorhersage „θ_γμ bleibt gleich“ ist damit widerlegt.
+- Die fruehere Zahl „> 10 MeV: ⟨θ_γμ⟩ = 1.199 mrad (wie weich)“ war Zufall der Mittelung: die Slices liegen ober- und
+  unterhalb und mitteln sich auf ~1.2 mrad.
+- Groessenordnung spricht auch gegen m/E' allein: fuer E_γ = 1–10 GeV ist E' ≥ 90 GeV, der Kegel m/E' also hoechstens
+  ~10 % breiter; beobachtet sind +18 % in ⟨θ_γμ'⟩.
+- Breite: 0.1–1 GeV **breiter** (0.45), ab 1 GeV **schmaler** (0.39) als weich (0.43).
+- Ursache: **offen.** Fuer Photonen > 10 GeV liegt das Photon naeher an der Strahlachse als am auslaufenden Myon
+  (0.96 vs 1.40 mrad). Nicht geprueft, nur Kandidaten fuer eine spaetere Untersuchung: Abstrahlung vom einlaufenden vs.
+  auslaufenden Myon ist bei harten Photonen nicht mehr symmetrisch; Rueckstoss des harten Photons auf das Myon; Schnitt
+  auf den Myonwinkel (0.0316–4 mrad).
+- **Konsequenz fuer ε: weiterhin keine** – alles unterhalb ~100 MeV hat dieselbe Winkelform.
+- Eikonal-Gewichtung im Skript korrigiert: Gewicht jetzt fest aus dem weichen Slice (niedrigster Cut − 10 MeV);
+  vorher „niedrigster − hoechster Cut“, was mit dem neuen 10 GeV-Lauf harte Photonen eingemischt haette.
+  Vorhersage unveraendert (⟨log₁₀θ⟩ −2.9206, Maximum 1.296 mrad).
+
 ## `EVENT_DISTANCE`: warum eine Untergrenze E₀ im log E_γ-Term?
 
 - Ohne Photon (NLO0, Gegen-Events) ist E_γ = 0 → log = −∞: NaN in der Distanz oder (mit Ersatzwert −99) ~100 Dekaden Abstand zu jedem Photon-Event.

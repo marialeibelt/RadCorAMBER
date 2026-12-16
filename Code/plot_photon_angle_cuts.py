@@ -13,7 +13,7 @@ x axis: theta on a log scale (one axis, in angle units).
 Black dashed curve (normalized panels): soft-photon (eikonal) limit, muon radiation only (proton neglected),
   -J^2 = 2 p.p'/((p.k)(p'.k)) - m^2/(p.k)^2 - m^2/(p'.k)^2,  p along z (100 GeV), p' at the muon scattering angle
   theta_s, averaged over the photon azimuth. For every theta_s the pattern is normalized to area 1 and weighted with
-  the McMule theta_s distribution (histogram th3) of the soft photons only: R(E > lowest cut) - R(E > highest cut).
+  the McMule theta_s distribution (histogram th3) of the soft photons only: R(E > lowest cut) - R(E > 10 MeV).
   The pattern is symmetric in p <-> p', so the same curve applies to theta_{gamma mu} and theta_{gamma mu'}.
   Cross-check 15.12. (0.1 keV - 10 MeV slice): peak 1.30 vs 1.27 mrad, <log10 theta> -2.923 vs -2.921,
   max. deviation ~1 % of the peak height.
@@ -56,6 +56,7 @@ def ylab(kind, xlabel, log=True):
     if kind == "shape":
         return rf"$(1/\sigma)\,d\sigma/{d}$" + ("" if log else " [1/mrad]")
     return rf"$d\sigma/{d}$ " + ("[µb]" if log else "[µb/mrad]")
+SOFT_MAX = 10.0   # MeV: upper end of the soft slice used to weight the eikonal curve
 XTICKS = [1e-6, 1e-5, 1e-4, 1e-3, 1e-2, 1e-1]
 XTICKLABELS = ["1 µrad", "10 µrad", "0.1 mrad", "1 mrad", "10 mrad", "0.1 rad"]
 
@@ -64,7 +65,7 @@ def load():
     data, lines = [], []
     for c, lab, r in S.available_cuts():
         rec = S.record(r, "mp2mpR")
-        d = {"lab": lab, "col": S.color_for(c), "rec": rec}
+        d = {"eps": c, "lab": lab, "col": S.color_for(c), "rec": rec}
         for name, *_ in VARS:
             x, y = S.hist(rec, name)[:, :2].T
             area = np.sum(y) * (x[1] - x[0])
@@ -91,8 +92,9 @@ def eikonal_pattern(lt, ths, nphi=256):
 
 def eikonal_prediction(data, lt):
     """Normalized soft-photon prediction, weighted with the McMule muon-angle distribution of the soft photons."""
-    ths = S.hist(data[-1]["rec"], "th3")
-    w = ths[:, 1] - (S.hist(data[0]["rec"], "th3")[:, 1] if len(data) > 1 else 0.0)
+    soft = [d for d in data if d["eps"] <= SOFT_MAX]           # harder cuts would mix hard photons into the weight
+    ths = S.hist(soft[-1]["rec"], "th3")
+    w = ths[:, 1] - (S.hist(soft[0]["rec"], "th3")[:, 1] if len(soft) > 1 else 0.0)
     xs, ws = ths[:, 0].reshape(-1, 10).mean(1), w.reshape(-1, 10).sum(1)   # 50 theta_s bins
     pred = np.zeros_like(lt)
     for t, wi in zip(xs, ws):
