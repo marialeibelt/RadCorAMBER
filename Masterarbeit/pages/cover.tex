@@ -9,7 +9,12 @@
 \usepackage{graphicx}
 \usepackage{xcolor}
 \usepackage{tikz}
-\usetikzlibrary{decorations.pathmorphing,decorations.markings,calc}
+\usetikzlibrary{decorations.pathmorphing,decorations.markings,calc,fadings}
+% radial fading: opaque in the middle, transparent at the rim; smoothstep profile (21 stops) so that
+% no ring/edge is visible where the fade ends or where halos overlap
+\pgfdeclareradialshading{halofadeshade}{\pgfpointorigin}{%
+  color(0.00bp)=(pgftransparent!0.0); color(1.25bp)=(pgftransparent!0.7); color(2.50bp)=(pgftransparent!2.8); color(3.75bp)=(pgftransparent!6.1); color(5.00bp)=(pgftransparent!10.4); color(6.25bp)=(pgftransparent!15.6); color(7.50bp)=(pgftransparent!21.6); color(8.75bp)=(pgftransparent!28.2); color(10.00bp)=(pgftransparent!35.2); color(11.25bp)=(pgftransparent!42.5); color(12.50bp)=(pgftransparent!50.0); color(13.75bp)=(pgftransparent!57.5); color(15.00bp)=(pgftransparent!64.8); color(16.25bp)=(pgftransparent!71.8); color(17.50bp)=(pgftransparent!78.4); color(18.75bp)=(pgftransparent!84.4); color(20.00bp)=(pgftransparent!89.6); color(21.25bp)=(pgftransparent!93.9); color(22.50bp)=(pgftransparent!97.2); color(23.75bp)=(pgftransparent!99.3); color(25.00bp)=(pgftransparent!100.0); color(50bp)=(pgftransparent!100)}
+\pgfdeclarefading{halofade}{\pgfuseshading{halofadeshade}}
 \pagestyle{empty}
 
 % ---------------- colors ----------------
@@ -104,19 +109,10 @@
 }
 
 % ---------------- background cloud of diagrams ----------------
-% Diagrams near the text and the logos are drawn fainter, each with one constant opacity
-% (no transparency gradients: PDF viewers such as VS Code render those with visible rings).
-% Zone: rectangle with center (cx,cy) and half sizes (hx,hy) in cm (page coordinates, origin bottom left),
-% enlarged by ~1.2 cm for the size of a diagram. Diagram centers inside: invisible; then fading in over margin m:
-% factor s(u) = 3u^2 - 2u^3, u = min(1, distance of the diagram center from the rectangle / m).
-\newcommand*{\fadezone}[5]{% #1 cx, #2 cy, #3 hx, #4 hy, #5 m
-  \pgfmathsetmacro{\ddx}{max(abs(\x-#1)-#3, 0)}%
-  \pgfmathsetmacro{\ddy}{max(abs(\y-#2)-#4, 0)}%
-  \pgfmathsetmacro{\u}{min(1, sqrt(\ddx*\ddx + \ddy*\ddy)/#5)}%
-  \pgfmathsetmacro{\op}{\op*(3*\u*\u - 2*\u*\u*\u)}}
-% #1: opacity far away from text and logos
+% #1: overall opacity
 \newcommand*{\diagramcloud}[1]{%
   \pgfmathsetseed{1608}
+  \begin{scope}[opacity=#1]
   \foreach \row in {0,...,7} {
     \foreach \col in {0,...,4} {
       \pgfmathsetmacro{\x}{\col*4.9 + mod(\row,2)*2.45 + rand*0.8}
@@ -124,32 +120,30 @@
       \pgfmathsetmacro{\ang}{rand*35}
       \pgfmathsetmacro{\sc}{0.75 + 0.3*rnd}
       \pgfmathtruncatemacro{\k}{mod(\row*5+\col*3,10)}
-      \pgfmathsetmacro{\op}{#1}%
-      \fadezone{10.5}{14.2}{7.5}{5.5}{2.5}%  title block
-      \fadezone{10.5}{25.75}{3.65}{2.55}{2.5}% TUM logo
-      \fadezone{10.5}{23.0}{8.4}{1.5}{2.0}%   department line
-      \fadezone{4.85}{3.35}{3.9}{2.1}{2.0}%   AMBER logo
-      \fadezone{17.8}{3.25}{2.2}{2.4}{2.0}%   McMule logo
-      \ifdim\op pt>0.03pt
       \ifcase\k
-        \pic[rotate=\ang, scale=\sc, transform shape, opacity=\op] at (\x,\y) {born};\or
-        \pic[rotate=\ang, scale=\sc, transform shape, opacity=\op] at (\x,\y) {muvertex};\or
-        \pic[rotate=\ang, scale=\sc, transform shape, opacity=\op] at (\x,\y) {fsr};\or
-        \pic[rotate=\ang, scale=\sc, transform shape, opacity=\op] at (\x,\y) {vacpol};\or
-        \pic[rotate=\ang, scale=\sc, transform shape, opacity=\op] at (\x,\y) {box};\or
-        \pic[rotate=\ang, scale=\sc, transform shape, opacity=\op] at (\x,\y) {isr};\or
-        \pic[rotate=\ang, scale=\sc, transform shape, opacity=\op] at (\x,\y) {muself};\or
-        \pic[rotate=\ang, scale=\sc, transform shape, opacity=\op] at (\x,\y) {crossedbox};\or
-        \pic[rotate=\ang, scale=\sc, transform shape, opacity=\op] at (\x,\y) {provertex};\or
-        \pic[rotate=\ang, scale=\sc, transform shape, opacity=\op] at (\x,\y) {probrems};\fi
-      \fi
+        \pic[rotate=\ang, scale=\sc, transform shape] at (\x,\y) {born};\or
+        \pic[rotate=\ang, scale=\sc, transform shape] at (\x,\y) {muvertex};\or
+        \pic[rotate=\ang, scale=\sc, transform shape] at (\x,\y) {fsr};\or
+        \pic[rotate=\ang, scale=\sc, transform shape] at (\x,\y) {vacpol};\or
+        \pic[rotate=\ang, scale=\sc, transform shape] at (\x,\y) {box};\or
+        \pic[rotate=\ang, scale=\sc, transform shape] at (\x,\y) {isr};\or
+        \pic[rotate=\ang, scale=\sc, transform shape] at (\x,\y) {muself};\or
+        \pic[rotate=\ang, scale=\sc, transform shape] at (\x,\y) {crossedbox};\or
+        \pic[rotate=\ang, scale=\sc, transform shape] at (\x,\y) {provertex};\or
+        \pic[rotate=\ang, scale=\sc, transform shape] at (\x,\y) {probrems};\fi
     }
-  }}
+  }
+  \end{scope}}
 
 % ---------------- page elements ----------------
+% soft pink halo (fades out to the edge of the ellipse)
+\newcommand*{\halo}[3]{% #1 center, #2 x radius, #3 y radius
+  \fill[coverbg, path fading=halofade] #1 ellipse (#2 and #3);
+  \fill[coverbg, path fading=halofade] #1 ellipse (#2 and #3);}
 % TUM logo large at the top, department line below
 % TEMP: tum_white_TEMP.pdf is self-recolored from tum.pdf; replace by the official file (ToDo KW51 point 7)
 \newcommand*{\toptum}{%
+  \halo{($(current page.north)+(0,-5.2)$)}{10.8}{5.04}
   \node[anchor=north] at ($(current page.north)+(0,-2.6)$) {\includegraphics[height=26mm]{logos/tum_white_TEMP.pdf}};
   \node[anchor=north, text=coverdeep] at ($(current page.north)+(0,-6.4)$) {\Large\deptshape\color{\deptcol}\coverDept};}
 % AMBER and McMule logos at the bottom, directly on the background
@@ -175,6 +169,12 @@
   \begin{tikzpicture}[remember picture, overlay]
     \fill[coverbg] (current page.south west) rectangle (current page.north east);
     \begin{scope}[shift={(current page.south west)}] \diagramcloud{0.9} \end{scope}
+    \halo{($(current page.center)+(0,-0.6)$)}{13.8}{10.2}
+    \halo{($(current page.north)+(0,-6.85)$)}{12}{2.4}      % department line
+    \halo{($(current page.north)+(0,-3.9)$)}{7.44}{4.08}       % TUM logo (twice: stronger)
+    \halo{($(current page.north)+(0,-3.9)$)}{7.44}{4.08}
+    \halo{($(current page.south west)+(4.2,3.2)$)}{5.52}{3.12}  % AMBER logo
+    \halo{($(current page.south east)+(-2.98,3.2)$)}{3.48}{3.48} % McMule logo
     \toptum
     \node[text=coverdeep] at ($(current page.center)+(0,-0.6)$) {\titletext};
     \bottomlogos
