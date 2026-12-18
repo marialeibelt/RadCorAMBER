@@ -19,7 +19,7 @@ the xi_c fits use all points (R(xi_c) is linear in log xi_c by construction).
 New runs from softphoton_runs.py are included automatically once they are finished.
 
 Output: McMule_Results/Figures/15_12_soft_photon/15_12_soft_photon_crosscheck_energy.png (+ values .txt)
-        and ..._pulls.png with a pull panel (point - own fit) / error below (Maria 18.12.: keep both).
+        and ..._pulls.png / ..._residuals.png with a panel below: (point - own fit) / error, or point - fit in ub.
 """
 import sys
 from pathlib import Path
@@ -81,13 +81,15 @@ def main():
         for xi_, yi, ei, ui in zip(x, y, e, use):
             pull = (yi - (p[0] * xi_ + p[1])) / ei
             lines.append(f"    x = {xi_:+.3f}  y = {yi:+.5f} +- {ei:.5f} ub  pull {pull:+.2f}" + ("" if ui else "  (not in fit)"))
-    for with_pulls in (False, True):
-        draw(series, fits, xc, xx, with_pulls)
+    for panel in (None, "pulls", "residuals"):
+        draw(series, fits, xc, xx, panel)
     (OUT / "15_12_soft_photon_crosscheck_energy.txt").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
 
 
-def draw(series, fits, xc, xx, with_pulls):
+def draw(series, fits, xc, xx, panel):
+    """panel: None (one panel), 'pulls' ((point - fit) / error) or 'residuals' (point - fit in ub, with error bars)."""
+    with_pulls = panel is not None
     xmin = min(xc.min(), xx.min()) - 0.4
     xmax = max(xc.max(), xx.max()) + 0.4
     grid = np.linspace(xmin, xmax, 100)
@@ -136,7 +138,7 @@ def draw(series, fits, xc, xx, with_pulls):
     for a in ([ax, axp] if with_pulls else [ax]):
         a.grid(True, alpha=0.7, lw=0.9)
     name = "15_12_soft_photon_crosscheck_energy"
-    if with_pulls:
+    if panel == "pulls":
         # pulls (point - own fit) / own error, only for the points in the fit; all series at their true x
         # (no shift, Maria 18.12.), small markers of equal size
         axp.axhspan(-1, 1, color=COLORS["BAND"], alpha=0.35, lw=0, zorder=0)
@@ -153,6 +155,17 @@ def draw(series, fits, xc, xx, with_pulls):
         axp.tick_params(labelsize=14)
         ax.tick_params(axis="x", labelbottom=False)
         name += "_pulls"
+    elif panel == "residuals":
+        # residuals point - own fit in ub with the point's error bar (Maria 18.12.: deviation in ub easier to read than
+        # pulls); only the points in the fit, no shift in x
+        axp.axhline(0, color=COLORS["REF"], lw=1)
+        for (x, y, e, use, label, color, marker, ls, z), (p, *_) in zip(series, fits):
+            res = y - (p[0] * x + p[1])
+            axp.errorbar(x[use], res[use], yerr=e[use], fmt=marker, color=color, ms=6, capsize=3, lw=1.2, zorder=z)
+        axp.set_ylabel("point − fit [µb]", fontsize=15)
+        axp.tick_params(labelsize=14)
+        ax.tick_params(axis="x", labelbottom=False)
+        name += "_residuals"
 
     fig.savefig(OUT / f"{name}.png")
     plt.close(fig)
