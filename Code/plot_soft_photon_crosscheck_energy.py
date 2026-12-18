@@ -36,7 +36,6 @@ import softphoton_runs as S  # noqa: E402
 apply_style()
 OUT = S.BASE / "McMule_Results/Figures/15_12_soft_photon"
 SOFT_MAX = 100.0  # MeV: photon-cut points used in the fit (soft log holds up to ~100 MeV, Erkenntnisse KW51)
-MK_OPEN = dict(mfc="none", mew=2.2)  # photon-cut circles: open with thick rim (R(xi_c) square visible inside)
 ENAMES = {-6: "1 eV", -5: "10 eV", -4: "0.1 keV", -3: "1 keV", -2: "10 keV", -1: "0.1 MeV", 0: "1 MeV",
           1: "10 MeV", 2: "100 MeV", 3: "1 GeV", 4: "10 GeV", 5: "100 GeV"}
 
@@ -101,14 +100,13 @@ def draw(series, fits, xc, xx, with_pulls):
     for (x, y, e, use, label, color, marker, ls, z), (p, pe, chi2, ndf) in zip(series, fits):
         # all fit lines below all markers (else the dashed line shows through the open circle); photon cut line on top
         ax.plot(grid, p[0] * grid + p[1], ls=ls, color=color, lw=2, zorder=2 + 0.1 * z)
-        mk = MK_OPEN if marker == "o" else {}
-        # open circle smaller than the square below (square stays visible around it). Circles without error line:
+        circ = marker == "o"
+        # filled circle smaller than the square below (square stays visible around it). Circles without error line:
         # the errors (~0.002 ub) are < 1 px, but the line is drawn with its width and shows as a dash in the circle
         # (the errors are in the pull panel)
-        ax.errorbar(x, y, yerr=e, fmt=marker, color=color, ms=7 if mk else 10, capsize=0 if mk else 4,
-                    elinewidth=0 if mk else None,
-                    zorder=z + 1, **mk)
-        h, = ax.plot([], [], ls=ls, color=color, lw=2, marker=marker, ms=7 if mk else 9, **mk,
+        ax.errorbar(x, y, yerr=e, fmt=marker, color=color, ms=7 if circ else 10, capsize=0 if circ else 4,
+                    elinewidth=0 if circ else None, zorder=z + 1)
+        h, = ax.plot([], [], ls=ls, color=color, lw=2, marker=marker, ms=7 if circ else 9,
                      label=f"{label}\n   slope ({p[0]:+.5f} ± {pe[0]:.5f}) µb per decade")
         handles.append(h)
     ax.axhline(0, color=COLORS["REF"], lw=1)
@@ -142,15 +140,14 @@ def draw(series, fits, xc, xx, with_pulls):
     name = "15_12_soft_photon_crosscheck_energy"
     if with_pulls:
         # pulls (point - own fit) / own error, only for the points in the fit; all series at their true x
-        # (no shift, Maria 18.12.), small markers, photon cut as open circle so the square below stays visible
+        # (no shift, Maria 18.12.), small markers of equal size
         axp.axhspan(-1, 1, color=COLORS["BAND"], alpha=0.35, lw=0, zorder=0)
         for yy in (-2, 2):
             axp.axhline(yy, color=COLORS["REF"], lw=0.8, ls=":")
         axp.axhline(0, color=COLORS["REF"], lw=1)
         for (x, y, e, use, label, color, marker, ls, z), (p, *_) in zip(series, fits):
             pull = (y - (p[0] * x + p[1])) / e
-            mk = dict(MK_OPEN, mew=1.5) if marker == "o" else {}   # outer diameter ~ the other markers (6)
-            axp.plot(x[use], pull[use], marker, color=color, ms=4.6 if mk else 6, zorder=z, **mk)
+            axp.plot(x[use], pull[use], marker, color=color, ms=6, zorder=z)
         lim = 3.5
         axp.set_ylim(-lim, lim)
         axp.set_yticks([-3, -2, -1, 0, 1, 2, 3])
