@@ -101,11 +101,9 @@ def draw(series, fits, xc, xx, with_pulls):
         # all fit lines below all markers (else the dashed line shows through the open circle); photon cut line on top
         ax.plot(grid, p[0] * grid + p[1], ls=ls, color=color, lw=2, zorder=2 + 0.1 * z)
         circ = marker == "o"
-        # filled circle smaller than the square below (square stays visible around it). Circles without error line:
-        # the errors (~0.002 ub) are < 1 px, but the line is drawn with its width and shows as a dash in the circle
-        # (the errors are in the pull panel)
-        ax.errorbar(x, y, yerr=e, fmt=marker, color=color, ms=7 if circ else 10, capsize=0 if circ else 4,
-                    elinewidth=0 if circ else None, zorder=z + 1)
+        # filled circle smaller than the square below (square stays visible around it)
+        ax.errorbar(x, y, yerr=e, fmt=marker, color=color, ms=7 if circ else 10, capsize=4,
+                    zorder=z + 1)
         h, = ax.plot([], [], ls=ls, color=color, lw=2, marker=marker, ms=7 if circ else 9,
                      label=f"{label}\n   slope ({p[0]:+.5f} ± {pe[0]:.5f}) µb per decade")
         handles.append(h)
