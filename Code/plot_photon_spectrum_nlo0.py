@@ -147,15 +147,14 @@ def main():
     hc_ = [Patch(facecolor=S.color_for(c), alpha=0.6, edgecolor=S.color_for(c), label=lab)
            for c, lab, _ in reversed(cuts)]                                    # ascending energy
     hc_.append(Patch(facecolor=ABOVE_GRAY, alpha=0.6, edgecolor=ABOVE_GRAY, label=f"> {cuts[0][1]}"))
-    lg1 = ab.legend(handles=hc_, loc="upper left", bbox_to_anchor=(0.01, 0.985), ncol=3, fontsize=16,
+    lg1 = ab.legend(handles=hc_, loc="upper left", bbox_to_anchor=(0.01, 0.985), ncol=2, fontsize=16,
                     title=r"photon cut $E_\gamma^{min}$:", title_fontsize=17, alignment="left",
                     frameon=True, facecolor="white", edgecolor="#888888", framealpha=1.0)
     ab.add_artist(lg1)
     hx_ = [Line2D([], [], color=S.color_for(xc * S.E_PER_XI), lw=4, ls=(0, (2, 1)),
                   label=rf"{S.fmt_pow10(xc)}  (≈ {ename(xc * S.E_PER_XI)})") for xc, _ in xis]
-    hx_.append(Line2D([], [], ls="none", label=r"(≈ $E_\gamma^{min}$ for forward photons)"))
-    ab.legend(handles=hx_, loc="upper right", bbox_to_anchor=(0.99, 0.985), ncol=1, fontsize=16,
-              title=r"NLO0, $\xi_c$:", title_fontsize=17, alignment="left",
+    ab.legend(handles=hx_, loc="upper right", bbox_to_anchor=(0.99, 0.985), ncol=2, fontsize=16,
+              title=r"NLO0, $\xi_c$  (≈ $E_\gamma^{min}$ for forward photons):", title_fontsize=17, alignment="left",
               frameon=True, facecolor="white", edgecolor="#888888", framealpha=1.0)
 
     fig.suptitle(rf"$\mu p \to \mu p$ at NLO: $E_\gamma^{{\mathrm{{lab}}}}$ = 0 bin and photon spectrum "
