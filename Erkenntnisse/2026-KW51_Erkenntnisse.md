@@ -376,51 +376,39 @@ aelteren Laeufen; ξ_c = 10⁻⁵, 10⁻⁸, 10⁻¹⁰, 10⁻¹¹ fertig 16.12.
 - **Im Code nachgesehen:** `mp2mpF` (= NLO0) in `mcmule-event-generator/src/integrands.f95` (Z. 1421–1428) setzt das Schleifen-Matrixelement
   `mp2mpl`, das Born-Matrixelement `mp2mp` und `xieik = xinormcut·(1 − (m_e+m_μ)²/s)`. `pre/auto_mat_el.f95` (Z. 156 ff.) addiert dazu
   `ieik_all(xieik, √s, …)` · α/(2π) · Born = das **analytisch integrierte Eikonal**, also die weichen reellen Photonen von 0 bis ξ_c.
-- **NLO0(ξ_c) = virtuelle Loops (haengen nicht von ξ_c ab) + weiche reelle Emission bis ξ_c in Eikonal-Naeherung**, analytisch integriert:
-  kein Photon im Event, Born-Kinematik. Die IR-Divergenzen von Loops und Eikonal heben sich dabei auf, deshalb ist NLO0 endlich.
-- **R(ξ_c)** = echte Photon-Events bei allen Energien (Gewicht = reelles Matrixelement, haengt nicht von ξ_c ab) + fuer ξ < ξ_c negative
-  Gegen-Events (E_γ = 0, Born-Kinematik), die genau das abziehen, was NLO0 schon analytisch enthaelt.
-- ξ_c verschiebt nur, wo die weichen reellen Photonen verbucht werden (0.692 µb pro Dekade zwischen NLO0 und R), die Summe bleibt gleich.
-- **Partner eines Gegen-Events ist das echte Photon-Event desselben Phasenraumpunkts, nicht NLO0** (Klaerung 18.12.): Fuer jeden
-  Punkt mit ξ < ξ_c schreibt R zwei Events, das echte (positiv, echte Kinematik) und das Gegen-Event (negativ, E_γ = 0, Born-Kinematik).
-  Zusammen [f(ξ) − f(0)]/ξ, endlich auch fuer ξ → 0 → deshalb ist FKS numerisch stabil. NLO0 ist ein eigenes Piece mit eigenen positiven
-  Events, die das analytische +∫₀^{ξ_c} f(0) dξ/ξ enthalten. Gegen-Events gibt es nur fuer ξ < ξ_c, und sie sind immer negativ.
-  „Uebrig“ bleibt ein Gegen-Event nur, wenn es und sein Partner durch ε in verschiedenen Samples landen (ξ_c zu gross).
-- **Zusammenfassung ξ_c und Photon-Cut ε (Maria 18.12., korrigiert):**
-  - **ξ_c** ist der Wert, bis zu dem zu jedem echten Photon-Event (ξ < ξ_c) ein negatives Gegen-Event (E_γ = 0) erzeugt wird.
-    Wie viele Gegen-Events es gibt, haengt nur von ξ_c ab, nicht von ε.
-  - Variante B teilt in Photon-Sample (R mit E_γ > ε) und Rest-Sample (NLO0 + R mit E_γ ≤ ε). Drei Faelle:
-  - **ξ_c passt zu ε (ξ_c = ε/100.5 GeV):** Gegen-Events und ihre echten Partner liegen beide im Rest-Sample und heben sich dort auf
-    → R-Anteil im Rest-Sample ≈ 0 (−0.003 µb bei ε = 1 MeV). (Nicht „NLO0 + R hebt sich weg“: die Summe ist σ_NLO.)
-  - **ξ_c zu klein:** Echte Photon-Events zwischen ξ_c und ε haben kein Gegen-Event → **positive** echte Photon-Events bleiben im
-    Rest-Sample uebrig; fuer den Detektor unsichtbar, weil unter ε. Dafuer ist NLO0 um denselben Betrag kleiner (+4.156 µb bei ξ_c = 10⁻¹¹).
-    (Keine „positiven Gegen-Events“: Gegen-Events sind immer negativ.)
-  - **ξ_c zu gross:** Gegen-Events fuer Photonen zwischen ε und ξ_c liegen im Rest-Sample, ihre echten Partner im Photon-Sample
-    → der **R-Anteil im Rest-Sample ist negativ** (−1.383 µb bei ξ_c = 10⁻³), ausgeglichen erst durch das Photon-Sample.
-  - In allen Faellen stimmt die Summe (und jedes Sample fuer sich: Rest-Sample = σ_NLO − R(E_γ > ε)). Ein Mismatch ist nur unpraktisch
-    (mehr Events, die sich aufheben, bei zu grossem ξ_c negative Events, die durch TGEANT und abgezogen werden muessen), nicht falsch –
-    solange negative Events nicht verworfen werden.
-- ⚠️ **Korrektur 18.12. (spaet): Woran heben sich die uebrigen Gegen-Events bei zu grossem ξ_c auf?** Nicht an ihren Partnern im
-  Photon-Sample, sondern **im Rest-Sample am analytischen Eikonal-Teil von NLO0 fuer den Bereich ε … ξ_c**: gleiche Formel f(0)/ξ, gleiche
-  Born-Kinematik, gleiches Sample, entgegengesetztes Vorzeichen. Kriterium = gleiche Kinematik (gleicher Bin / gleiche CU-Zelle).
-  Zahlen: Rest-Sample − σ_NLO = −2.637 − 1.383 = **−4.020 µb** (ξ_c = 10⁻³) gegen −4.023 − 0.003 = **−4.026 µb** (ξ_c = 10⁻⁵).
-  Folge: Die Aussagen oben „Gegen-Events ohne Partner“ / „negative Events, die durch TGEANT muessen“ (~37,000 bei 700 M, nur im Chat)
-  waren zu einfach. Beim Cell-Unweighting liegen diese Gegen-Events zwischen vielen positiven NLO0-Events gleicher Kinematik
-  (gleicher Photon-Term in `EVENT_DISTANCE`) und gehen dort **vermutlich** groesstenteils auf (Folgerung, nicht gemessen; Test waere
-  CU des Rest-Samples bei ξ_c = 10⁻³ gegen 10⁻⁵). Der Effizienzvorteil des Matchings ist damit vermutlich kleiner als behauptet.
-  Sicher bleibt: weniger Hin-und-her-Rechnen im Rest-Sample (R-Anteil −0.003 statt −1.383 µb), klare Bedeutung der Samples,
-  keine Annahme ueber das Unweighting noetig.
-- **Bekomme ich mehr/weniger echte Photonen, wenn ε nicht zu ξ_c passt? (Frage Maria 18.12.)**
-  - Mit **Variante B: nein.** Das Photon-Sample R(E_γ > ε) haengt nicht von ξ_c ab. Beleg: R(E_γ > 1 MeV) mit ξ_c = 0.001 ergibt
-    4.02450 ± 0.00214 µb, mit ξ_c = 1 4.02268 ± 0.00214 µb (0.6 σ). Ein Mismatch aendert nur die Zusammensetzung des Rest-Samples:
-    ξ_c zu gross → viele negative Gegen-Events ohne Partner (−1.383 µb bei ξ_c = 10⁻³); ξ_c zu klein → viele echte Photonen unter ε
-    plus ein umso negativeres NLO0 (+4.156 µb R-Anteil bei ξ_c = 10⁻¹¹). Die Summe stimmt immer.
-  - **Nur naiv** (NLO0 + R(E_γ > ε), Gegen-Events weggeworfen): ε < ξ_c · 100.5 GeV zaehlt Photonen zwischen ε und ξ_c doppelt,
-    ε > ξ_c · 100.5 GeV verliert die Photonen dazwischen.
-  - „Realistischer“ ist das Matching nicht: In der Natur gibt es die Photonen unter ε auch. Mit Matching stehen sie nur als analytischer
-    Beitrag in NLO0 (ohne Photon, ohne Rueckstoss). Das ist erlaubt, weil sie unter der Nachweisschwelle (~100–200 MeV) liegen.
-    Rueckstoss auf das Myon: hoechstens ε/E_μ ~ 10⁻⁵ bei ε = 1 MeV (Abschaetzung). Der Vorteil des Matchings ist Effizienz
-    (wenige negative Gewichte) und eine klare Trennung „Photon ueber ε“ / „kein Photon ueber ε“.
+- **Grundlagen**
+  - **NLO0(ξ_c)** = Born + virtuelle Loops + **weiche reelle Photonen bis ξ_c**, analytisch in Eikonal-Naeherung (kein Photon im Event,
+    Born-Kinematik). Die IR-Pole von Loops und Eikonal heben sich auf.
+  - **R(ξ_c)** = echte Photon-Events bei allen Energien (Gewicht = reelles Matrixelement, unabhaengig von ξ_c) + fuer jedes echte Photon
+    mit ξ < ξ_c ein **negatives Gegen-Event** (E_γ = 0, Born-Kinematik, aus demselben Phasenraumpunkt). Es zieht ab, was NLO0 analytisch
+    schon enthaelt. Echtes Event + Gegen-Event = [f(ξ) − f(0)]/ξ, endlich fuer ξ → 0 → FKS ist numerisch stabil.
+  - Gegen-Events heben sich mit allem auf, was **dieselbe Kinematik** hat (gleicher Bin / gleiche CU-Zelle; Observable muss IR-sicher sein):
+    mit ihrem echten weichen Photon-Event oder mit dem Eikonal-Teil von NLO0. Im E_γ-Spektrum selbst heben sie sich nicht auf
+    (alle im E_γ = 0-Bin).
+  - ξ_c verschiebt 0.692 µb pro Dekade zwischen NLO0 und R; die Summe bleibt gleich.
+  - **Variante B:** Photon-Sample = R mit E_γ > ε; Rest-Sample = NLO0 + R mit E_γ ≤ ε.
+- **Die drei Faelle** (Zahlen bei ε = 1 MeV):
+
+| ξ_c | was passiert | Ausgleich |
+|---|---|---|
+| **passt** (10⁻⁵ = ε/100.5 GeV) | Gegen-Events und ihre echten Photonen liegen beide im Rest-Sample | R-Anteil im Rest-Sample ≈ 0 (−0.003 µb) |
+| **zu gross** (10⁻³) | zusaetzliche Gegen-Events fuer ε … ξ_c im Rest-Sample (R-Anteil −1.383 µb) | NLO0-Gewicht entsprechend groesser (+1.386 µb), gleiche Kinematik → heben sich im Rest-Sample auf |
+| **zu klein** (10⁻¹¹) | echte Photonen zwischen ξ_c und ε ohne Gegen-Event bleiben im Rest-Sample (+4.156 µb), fuer den Detektor unsichtbar | NLO0 entsprechend kleiner (−4.152 µb), weil es diese Photonen nicht enthaelt |
+
+  Rest-Sample − σ_NLO: −4.020 (10⁻³), −4.026 (10⁻⁵) µb – gleich innerhalb der Statistik.
+- **Was immer gleich bleibt:** Photon-Sample (Beleg: R(E_γ > 1 MeV) = 4.02450 ± 0.00214 µb bei ξ_c = 0.001 gegen 4.02268 ± 0.00214 µb
+  bei ξ_c = 1, 0.6 σ), Summe des Rest-Samples (= σ_NLO − R(E_γ > ε)) und σ_NLO. ξ_c verschiebt nur die innere Zusammensetzung des
+  Rest-Samples. Ein Mismatch ist **nicht falsch**, solange keine negativen Events verworfen werden.
+- **Falsch wird es nur naiv** (NLO0 + R(E_γ > ε), Gegen-Events weggeworfen): ε < ξ_c · 100.5 GeV zaehlt die Photonen dazwischen doppelt,
+  ε > ξ_c · 100.5 GeV verliert sie.
+- **Warum trotzdem matchen:** weniger Hin-und-her-Rechnen im Rest-Sample, klare Bedeutung der Samples („Photon ueber ε“ / „kein Photon
+  ueber ε“). Moegliche Einsparung an negativen Events nach dem Unweighting: vermutlich klein, nicht gemessen (Test waere CU des
+  Rest-Samples bei ξ_c = 10⁻³ gegen 10⁻⁵). „Realistischer“ ist das Matching nicht: Die Photonen unter ε gibt es in der Natur auch,
+  mit Matching stehen sie nur analytisch (ohne Rueckstoss, ≤ ε/E_μ ~ 10⁻⁵, Abschaetzung) in NLO0 – erlaubt, weil unter der Nachweisschwelle.
+- **Warum ε = 1 MeV (ξ_c = 10⁻⁵):** weit unter der Detektorschwelle (~100–200 MeV); im eikonalen Bereich (≤ ~100 MeV), wo das Matching
+  aufgeht; numerisch kein Problem (ξ_c-Scan bis 10⁻¹¹ flach).
+- (Fruehere Fassung dieses Abschnitts sagte, uebrige Gegen-Events bei zu grossem ξ_c haetten ihren Partner nur im Photon-Sample und
+  blieben als negative Events uebrig; korrigiert 18.12.: sie heben sich im Rest-Sample am Eikonal-Teil von NLO0 auf.)
 - **Fuer die Arbeit:** Im FKS-Teil erklaeren; Quelle (McMule-FKS-Paper) steht noch nicht in `bibliography.bib` → heraussuchen und pruefen.
 
 ## Was ist ein Pull? (Plot `15_12_soft_photon_crosscheck_energy_pulls.png`, 18.12.)
