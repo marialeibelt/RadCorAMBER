@@ -345,6 +345,29 @@ aelteren Laeufen; ξ_c = 10⁻⁵, 10⁻⁸, 10⁻¹⁰, 10⁻¹¹ fertig 16.12.
 - **Folgerung:** McMule rechnet bis ξ_c = 10⁻¹¹ (E_γ ~ 1 eV) numerisch stabil. Fuer die Wahl von ε/ξ_c gibt es damit keine
   numerische Einschraenkung; die Wahl ist rein physikalisch (Detektorschwelle, Photon-Cut-Variante B).
 
+## NLO0 enthaelt einen weichen reellen Anteil – muss in die Arbeit (18.12.)
+
+- **Im Code nachgesehen:** `mp2mpF` (= NLO0) in `mcmule-event-generator/src/integrands.f95` (Z. 1421–1428) setzt das Schleifen-Matrixelement
+  `mp2mpl`, das Born-Matrixelement `mp2mp` und `xieik = xinormcut·(1 − (m_e+m_μ)²/s)`. `pre/auto_mat_el.f95` (Z. 156 ff.) addiert dazu
+  `ieik_all(xieik, √s, …)` · α/(2π) · Born = das **analytisch integrierte Eikonal**, also die weichen reellen Photonen von 0 bis ξ_c.
+- **NLO0(ξ_c) = virtuelle Loops (haengen nicht von ξ_c ab) + weiche reelle Emission bis ξ_c in Eikonal-Naeherung**, analytisch integriert:
+  kein Photon im Event, Born-Kinematik. Die IR-Divergenzen von Loops und Eikonal heben sich dabei auf, deshalb ist NLO0 endlich.
+- **R(ξ_c)** = echte Photon-Events bei allen Energien (Gewicht = reelles Matrixelement, haengt nicht von ξ_c ab) + fuer ξ < ξ_c negative
+  Gegen-Events (E_γ = 0, Born-Kinematik), die genau das abziehen, was NLO0 schon analytisch enthaelt.
+- ξ_c verschiebt nur, wo die weichen reellen Photonen verbucht werden (0.692 µb pro Dekade zwischen NLO0 und R), die Summe bleibt gleich.
+- **Bekomme ich mehr/weniger echte Photonen, wenn ε nicht zu ξ_c passt? (Frage Maria 18.12.)**
+  - Mit **Variante B: nein.** Das Photon-Sample R(E_γ > ε) haengt nicht von ξ_c ab. Beleg: R(E_γ > 1 MeV) mit ξ_c = 0.001 ergibt
+    4.02450 ± 0.00214 µb, mit ξ_c = 1 4.02268 ± 0.00214 µb (0.6 σ). Ein Mismatch aendert nur die Zusammensetzung des Rest-Samples:
+    ξ_c zu gross → viele negative Gegen-Events ohne Partner (−1.383 µb bei ξ_c = 10⁻³); ξ_c zu klein → viele echte Photonen unter ε
+    plus ein umso negativeres NLO0 (+4.156 µb R-Anteil bei ξ_c = 10⁻¹¹). Die Summe stimmt immer.
+  - **Nur naiv** (NLO0 + R(E_γ > ε), Gegen-Events weggeworfen): ε < ξ_c · 100.5 GeV zaehlt Photonen zwischen ε und ξ_c doppelt,
+    ε > ξ_c · 100.5 GeV verliert die Photonen dazwischen.
+  - „Realistischer“ ist das Matching nicht: In der Natur gibt es die Photonen unter ε auch. Mit Matching stehen sie nur als analytischer
+    Beitrag in NLO0 (ohne Photon, ohne Rueckstoss). Das ist erlaubt, weil sie unter der Nachweisschwelle (~100–200 MeV) liegen.
+    Rueckstoss auf das Myon: hoechstens ε/E_μ ~ 10⁻⁵ bei ε = 1 MeV (Abschaetzung). Der Vorteil des Matchings ist Effizienz
+    (wenige negative Gewichte) und eine klare Trennung „Photon ueber ε“ / „kein Photon ueber ε“.
+- **Fuer die Arbeit:** Im FKS-Teil erklaeren; Quelle (McMule-FKS-Paper) steht noch nicht in `bibliography.bib` → heraussuchen und pruefen.
+
 ## Was ist ein Pull? (Plot `15_12_soft_photon_crosscheck_energy_pulls.png`, 18.12.)
 
 - **Pull = (Messwert − Fit) / Fehler des Punktes.** Einheitenlos: die Abweichung in Vielfachen der eigenen
