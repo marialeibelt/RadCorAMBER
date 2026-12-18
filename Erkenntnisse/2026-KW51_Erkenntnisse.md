@@ -381,6 +381,11 @@ aelteren Laeufen; ξ_c = 10⁻⁵, 10⁻⁸, 10⁻¹⁰, 10⁻¹¹ fertig 16.12.
 - **R(ξ_c)** = echte Photon-Events bei allen Energien (Gewicht = reelles Matrixelement, haengt nicht von ξ_c ab) + fuer ξ < ξ_c negative
   Gegen-Events (E_γ = 0, Born-Kinematik), die genau das abziehen, was NLO0 schon analytisch enthaelt.
 - ξ_c verschiebt nur, wo die weichen reellen Photonen verbucht werden (0.692 µb pro Dekade zwischen NLO0 und R), die Summe bleibt gleich.
+- **Partner eines Gegen-Events ist das echte Photon-Event desselben Phasenraumpunkts, nicht NLO0** (Klaerung 18.12.): Fuer jeden
+  Punkt mit ξ < ξ_c schreibt R zwei Events, das echte (positiv, echte Kinematik) und das Gegen-Event (negativ, E_γ = 0, Born-Kinematik).
+  Zusammen [f(ξ) − f(0)]/ξ, endlich auch fuer ξ → 0 → deshalb ist FKS numerisch stabil. NLO0 ist ein eigenes Piece mit eigenen positiven
+  Events, die das analytische +∫₀^{ξ_c} f(0) dξ/ξ enthalten. Gegen-Events gibt es nur fuer ξ < ξ_c, und sie sind immer negativ.
+  „Uebrig“ bleibt ein Gegen-Event nur, wenn es und sein Partner durch ε in verschiedenen Samples landen (ξ_c zu gross).
 - **Bekomme ich mehr/weniger echte Photonen, wenn ε nicht zu ξ_c passt? (Frage Maria 18.12.)**
   - Mit **Variante B: nein.** Das Photon-Sample R(E_γ > ε) haengt nicht von ξ_c ab. Beleg: R(E_γ > 1 MeV) mit ξ_c = 0.001 ergibt
     4.02450 ± 0.00214 µb, mit ξ_c = 1 4.02268 ± 0.00214 µb (0.6 σ). Ein Mismatch aendert nur die Zusammensetzung des Rest-Samples:
