@@ -17,6 +17,7 @@ the xi_c fits use all points (R(xi_c) is linear in log xi_c by construction).
 New runs from softphoton_runs.py are included automatically once they are finished.
 
 Output: McMule_Results/Figures/15_12_soft_photon/15_12_soft_photon_crosscheck_energy.png (+ values .txt)
+        and ..._pulls.png with a pull panel (point - own fit) / error below (Maria 18.12.: keep both).
 """
 import sys
 from pathlib import Path
@@ -59,39 +60,56 @@ def main():
     nx = np.array([S.value(r, "mp2mpNLO0") for _, r in xis])
     sx = np.array([S.value(r, "mp2mpNLO0", "mp2mpR") for _, r in xis])
 
+    # (x, y, err, used in fit, label, color, marker, linestyle, zorder): the photon-cut series is drawn on top
+    # (dashed line) of R(xi_c) (solid line), so both stay visible where they coincide (Maria 18.12.)
     series = [
-        (xc, rc[:, 0], rc[:, 1], xc <= np.log10(SOFT_MAX) + 1e-9,
-         r"R($E_\gamma^{\mathrm{lab}}$ > ε)", COLORS["SUM"], "o", "-"),
         (xx, rx[:, 0], rx[:, 1], np.ones(len(xx), bool),
-         r"R($\xi_c$)", COLORS["R"], "s", "--"),
+         r"R($\xi_c$)", COLORS["R"], "s", "-", 3),
         (xx, nx[:, 0] - sig, np.hypot(nx[:, 1], sig_e), np.ones(len(xx), bool),
-         r"NLO0($\xi_c$) − $\sigma_{NLO}$", COLORS["F"], "^", "--"),
+         r"NLO0($\xi_c$) − $\sigma_{NLO}$", COLORS["F"], "^", "--", 3),
         (xx, sx[:, 0] - sig, np.hypot(sx[:, 1], sig_e), np.ones(len(xx), bool),
-         r"(NLO0 + R)($\xi_c$) − $\sigma_{NLO}$", COLORS["LO"], "D", ":"),
+         r"(NLO0 + R)($\xi_c$) − $\sigma_{NLO}$", COLORS["LO"], "D", ":", 3),
+        (xc, rc[:, 0], rc[:, 1], xc <= np.log10(SOFT_MAX) + 1e-9,
+         r"R($E_\gamma^{\mathrm{lab}}$ > ε)", COLORS["SUM"], "o", "--", 5),
     ]
+    fits = [fit(x[u], y[u], e[u]) for x, y, e, u, *_ in series]
+    lines = [f"sigma_NLO = {sig:.4f} +- {sig_e:.4f} ub"]
+    for (x, y, e, use, label, *_), (p, pe, chi2, ndf) in zip(series, fits):
+        lines.append(f"{label}: slope {p[0]:+.5f} +- {pe[0]:.5f} ub/decade, chi2/ndf {chi2:.2f}/{ndf}")
+        for xi_, yi, ei, ui in zip(x, y, e, use):
+            pull = (yi - (p[0] * xi_ + p[1])) / ei
+            lines.append(f"    x = {xi_:+.3f}  y = {yi:+.5f} +- {ei:.5f} ub  pull {pull:+.2f}" + ("" if ui else "  (not in fit)"))
+    for with_pulls in (False, True):
+        draw(series, fits, xc, xx, with_pulls)
+    (OUT / "15_12_soft_photon_crosscheck_energy.txt").write_text("\n".join(lines) + "\n")
+    print("\n".join(lines))
+
+
+def draw(series, fits, xc, xx, with_pulls):
     xmin = min(xc.min(), xx.min()) - 0.4
     xmax = max(xc.max(), xx.max()) + 0.4
     grid = np.linspace(xmin, xmax, 100)
-
-    fig, ax = plt.subplots(figsize=(13, 8.5))
-    lines = [f"sigma_NLO = {sig:.4f} +- {sig_e:.4f} ub"]
+    if with_pulls:
+        fig, (ax, axp) = plt.subplots(2, 1, figsize=(13, 11), sharex=True,
+                                      gridspec_kw=dict(height_ratios=[3, 1.1], hspace=0.06))
+    else:
+        fig, ax = plt.subplots(figsize=(13, 8.5))
     handles = []
-    for x, y, e, use, label, color, marker, ls in series:
-        p, pe, chi2, ndf = fit(x[use], y[use], e[use])
-        ax.errorbar(x, y, yerr=e, fmt=marker, color=color, ms=10, capsize=4, zorder=3)
-        h, = ax.plot(grid, p[0] * grid + p[1], ls=ls, color=color, lw=2, marker=marker, ms=9,
-                     markevery=[], label=f"{label}\n   slope ({p[0]:+.4f} ± {pe[0]:.4f}) µb per decade")
+    for (x, y, e, use, label, color, marker, ls, z), (p, pe, chi2, ndf) in zip(series, fits):
+        ax.plot(grid, p[0] * grid + p[1], ls=ls, color=color, lw=2, zorder=z)
+        ax.errorbar(x, y, yerr=e, fmt=marker, color=color, ms=10, capsize=4, zorder=z + 1)
+        h, = ax.plot([], [], ls=ls, color=color, lw=2, marker=marker, ms=9,
+                     label=f"{label}\n   slope ({p[0]:+.4f} ± {pe[0]:.4f}) µb per decade")
         handles.append(h)
-        lines.append(f"{label}: slope {p[0]:+.5f} +- {pe[0]:.5f} ub/decade, chi2/ndf {chi2:.2f}/{ndf}")
-        for xi_, yi, ei in zip(x, y, e):
-            lines.append(f"    x = {xi_:+.3f}  y = {yi:+.5f} +- {ei:.5f} ub")
     ax.axhline(0, color=COLORS["REF"], lw=1)
 
     # bottom axis: boundary energy (photon cut eps, or xi_c * 100.5 GeV)
     ticks = np.arange(int(np.ceil(xmin)), int(np.floor(xmax)) + 1)
-    ax.set_xticks(ticks)
-    ax.set_xticklabels([ENAMES.get(int(t), "") for t in ticks], fontsize=14)
-    ax.set_xlabel(r"photon cut ε  (≈ $\xi_c \cdot 100.5$ GeV for forward photons)", fontsize=15)
+    xlab = r"photon cut ε  (≈ $\xi_c \cdot 100.5$ GeV for forward photons)"
+    axb = axp if with_pulls else ax
+    axb.set_xticks(ticks)
+    axb.set_xticklabels([ENAMES.get(int(t), "") for t in ticks], fontsize=14)
+    axb.set_xlabel(xlab, fontsize=15)
     # top axis: xi_c at the same positions
     top = ax.secondary_xaxis("top", functions=(lambda v: v, lambda v: v))
     xi_dec = [10.0 ** k for k in range(-12, 1) if xmin <= np.log10(10.0 ** k * S.E_PER_XI) <= xmax]
@@ -101,18 +119,36 @@ def main():
     ax.set_xlim(xmin, xmax)
     ax.set_ylabel("cross section [µb]")
     ax.set_title("Photon cut and FKS boundary", pad=20)
-    leg_cut = ax.legend(handles=handles[:1], fontsize=12, loc="lower right", title="photon cut ε:",
+    leg_cut = ax.legend(handles=handles[3:], fontsize=12, loc="lower right", title="photon cut ε:",
                         title_fontsize=13, alignment="left", frameon=True, facecolor="white", framealpha=1.0)
     ax.add_artist(leg_cut)
-    ax.legend(handles=handles[1:], fontsize=12, loc="upper right", title=r"FKS boundary $\xi_c$:",
+    ax.legend(handles=handles[:3], fontsize=12, loc="upper right", title=r"FKS boundary $\xi_c$:",
               title_fontsize=13, alignment="left", frameon=True, facecolor="white", framealpha=1.0)
     ax.tick_params(labelsize=14)
 
-    fig.savefig(OUT / "15_12_soft_photon_crosscheck_energy.png")
+    name = "15_12_soft_photon_crosscheck_energy"
+    if with_pulls:
+        # pulls (point - own fit) / own error, only for the points in the fit; series shifted slightly in x
+        # so that points at the same energy do not hide each other
+        axp.axhspan(-1, 1, color=COLORS["BAND"], alpha=0.35, lw=0, zorder=0)
+        for yy in (-2, 2):
+            axp.axhline(yy, color=COLORS["REF"], lw=0.8, ls=":")
+        axp.axhline(0, color=COLORS["REF"], lw=1)
+        dodge = [-0.12, -0.04, 0.04, 0.12]
+        for k, ((x, y, e, use, label, color, marker, ls, z), (p, *_)) in enumerate(zip(series, fits)):
+            pull = (y - (p[0] * x + p[1])) / e
+            axp.plot(x[use] + dodge[k], pull[use], marker, color=color, ms=8, zorder=z)
+        lim = 3.5
+        axp.set_ylim(-lim, lim)
+        axp.set_yticks([-3, -2, -1, 0, 1, 2, 3])
+        axp.set_ylabel("pull [σ]", fontsize=15)
+        axp.tick_params(labelsize=14)
+        ax.tick_params(axis="x", labelbottom=False)
+        name += "_pulls"
+
+    fig.savefig(OUT / f"{name}.png")
     plt.close(fig)
-    lines.append(f"Saved {OUT / '15_12_soft_photon_crosscheck_energy.png'}")
-    (OUT / "15_12_soft_photon_crosscheck_energy.txt").write_text("\n".join(lines) + "\n")
-    print("\n".join(lines))
+    print(f"Saved {OUT / (name + '.png')}")
 
 
 if __name__ == "__main__":

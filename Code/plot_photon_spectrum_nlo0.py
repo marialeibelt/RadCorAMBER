@@ -151,9 +151,37 @@ def main():
                     title=r"photon cut $E_\gamma^{min}$:", title_fontsize=17, alignment="left",
                     frameon=True, facecolor="white", edgecolor="#888888", framealpha=1.0)
     ab.add_artist(lg1)
+    # labels "10^k  (≈ E)" with the "≈" aligned within each legend column. mathtext has no \phantom/\hspace and a
+    # hair space is ~1/10 em, too coarse; so the 10^k part is padded with the combination of hair spaces (U+200A) and
+    # mathtext \: (+4/18 em) / \! (-3/18 em) that comes closest to the widest prefix of its column (measured at the
+    # save dpi, error < 1 px)
+    ncol_x = 2
+    dpi0 = fig.dpi
+    fig.set_dpi(plt.rcParams["savefig.dpi"] if plt.rcParams["savefig.dpi"] != "figure" else dpi0)  # measure as saved
+    rend = fig.canvas.get_renderer()
+
+    def _w(txt):
+        t = fig.text(0, 0, txt + "(", fontsize=16)
+        width = t.get_window_extent(rend).width
+        t.remove()
+        return width
+
+    xis_asc = list(reversed(xis))                                        # ascending energy, like the cuts
+    core = [S.fmt_pow10(xc).strip("$") for xc, _ in xis_asc]
+    base = [f"${c}$  " for c in core]
+    pre = list(base)
+    nrow = -(-len(pre) // ncol_x)
+    for c0 in range(0, len(pre), nrow):                                  # legend columns are filled column-wise
+        col = range(c0, min(c0 + nrow, len(pre)))
+        target = max(_w(base[i]) for i in col)
+        for i in col:
+            cands = (f"${core[i]}" + r"\:" * b + r"\!" * c + "$  " + "\u200a" * a
+                     for a in range(9) for b in range(5) for c in range(5))
+            pre[i] = min(cands, key=lambda t: abs(_w(t) - target))
+    fig.set_dpi(dpi0)
     hx_ = [Line2D([], [], color=S.color_for(xc * S.E_PER_XI), lw=4, ls=(0, (2, 1)),
-                  label=rf"{S.fmt_pow10(xc)}  (≈ {ename(xc * S.E_PER_XI)})") for xc, _ in xis]
-    ab.legend(handles=hx_, loc="upper right", bbox_to_anchor=(0.99, 0.985), ncol=2, fontsize=16,
+                  label=rf"{pre[i]}(≈ {ename(xc * S.E_PER_XI)})") for i, (xc, _) in enumerate(xis_asc)]
+    ab.legend(handles=hx_, loc="upper right", bbox_to_anchor=(0.99, 0.985), ncol=ncol_x, fontsize=16,
               title=r"NLO0, $\xi_c$  (≈ $E_\gamma^{min}$ for forward photons):", title_fontsize=17, alignment="left",
               frameon=True, facecolor="white", edgecolor="#888888", framealpha=1.0)
 
