@@ -12,7 +12,9 @@ instead of "change relative to the first point":
   - NLO0(xi_c) - sigma_NLO     [ub]  mirror image of R(xi_c)
   - (NLO0 + R)(xi_c) - sigma_NLO     stays 0 (FKS: independent of xi_c)
   sigma_NLO = (NLO0 + R)(xi_c = 1).
-Linear fits in log10(E) with the own errors of the points; the photon-cut fit only uses eps <= 10 MeV (soft region),
+Errors: only the own error of each point. The error of sigma_NLO is the same for all points (one common shift) and is
+absorbed by the fit offset; adding it to every point (until 18.12.) made the NLO0 errors ~3x too large (chi2/ndf 1.3/10).
+Linear fits in log10(E) with the own errors of the points; the photon-cut fit only uses eps <= 100 MeV (soft region),
 the xi_c fits use all points (R(xi_c) is linear in log xi_c by construction).
 New runs from softphoton_runs.py are included automatically once they are finished.
 
@@ -33,7 +35,8 @@ import softphoton_runs as S  # noqa: E402
 
 apply_style()
 OUT = S.BASE / "McMule_Results/Figures/15_12_soft_photon"
-SOFT_MAX = 10.0   # MeV: photon-cut points used in the fit
+SOFT_MAX = 100.0  # MeV: photon-cut points used in the fit (soft log holds up to ~100 MeV, Erkenntnisse KW51)
+MK_OPEN = dict(mfc="none", mew=3)  # photon-cut circles: open with thick rim (R(xi_c) square visible inside)
 ENAMES = {-6: "1 eV", -5: "10 eV", -4: "0.1 keV", -3: "1 keV", -2: "10 keV", -1: "0.1 MeV", 0: "1 MeV",
           1: "10 MeV", 2: "100 MeV", 3: "1 GeV", 4: "10 GeV", 5: "100 GeV"}
 
@@ -65,9 +68,9 @@ def main():
     series = [
         (xx, rx[:, 0], rx[:, 1], np.ones(len(xx), bool),
          r"R($\xi_c$)", COLORS["R"], "s", "-", 3),
-        (xx, nx[:, 0] - sig, np.hypot(nx[:, 1], sig_e), np.ones(len(xx), bool),
+        (xx, nx[:, 0] - sig, nx[:, 1], np.ones(len(xx), bool),
          r"NLO0($\xi_c$) − $\sigma_{NLO}$", COLORS["F"], "^", "--", 3),
-        (xx, sx[:, 0] - sig, np.hypot(sx[:, 1], sig_e), np.ones(len(xx), bool),
+        (xx, sx[:, 0] - sig, sx[:, 1], np.ones(len(xx), bool),
          r"(NLO0 + R)($\xi_c$) − $\sigma_{NLO}$", COLORS["LO"], "D", ":", 3),
         (xc, rc[:, 0], rc[:, 1], xc <= np.log10(SOFT_MAX) + 1e-9,
          r"R($E_\gamma^{\mathrm{lab}}$ > ε)", COLORS["SUM"], "o", "--", 5),
@@ -97,9 +100,10 @@ def draw(series, fits, xc, xx, with_pulls):
     handles = []
     for (x, y, e, use, label, color, marker, ls, z), (p, pe, chi2, ndf) in zip(series, fits):
         ax.plot(grid, p[0] * grid + p[1], ls=ls, color=color, lw=2, zorder=z)
-        ax.errorbar(x, y, yerr=e, fmt=marker, color=color, ms=10, capsize=4, zorder=z + 1)
-        h, = ax.plot([], [], ls=ls, color=color, lw=2, marker=marker, ms=9,
-                     label=f"{label}\n   slope ({p[0]:+.4f} ± {pe[0]:.4f}) µb per decade")
+        mk = MK_OPEN if marker == "o" else {}
+        ax.errorbar(x, y, yerr=e, fmt=marker, color=color, ms=12 if mk else 10, capsize=4, zorder=z + 1, **mk)
+        h, = ax.plot([], [], ls=ls, color=color, lw=2, marker=marker, ms=11 if mk else 9, **mk,
+                     label=f"{label}\n   slope ({p[0]:+.5f} ± {pe[0]:.5f}) µb per decade")
         handles.append(h)
     ax.axhline(0, color=COLORS["REF"], lw=1)
 
@@ -128,16 +132,16 @@ def draw(series, fits, xc, xx, with_pulls):
 
     name = "15_12_soft_photon_crosscheck_energy"
     if with_pulls:
-        # pulls (point - own fit) / own error, only for the points in the fit; series shifted slightly in x
-        # so that points at the same energy do not hide each other
+        # pulls (point - own fit) / own error, only for the points in the fit; all series at their true x
+        # (no shift, Maria 18.12.), small markers, photon cut as open circle so the square below stays visible
         axp.axhspan(-1, 1, color=COLORS["BAND"], alpha=0.35, lw=0, zorder=0)
         for yy in (-2, 2):
             axp.axhline(yy, color=COLORS["REF"], lw=0.8, ls=":")
         axp.axhline(0, color=COLORS["REF"], lw=1)
-        dodge = [-0.12, -0.04, 0.04, 0.12]
-        for k, ((x, y, e, use, label, color, marker, ls, z), (p, *_)) in enumerate(zip(series, fits)):
+        for (x, y, e, use, label, color, marker, ls, z), (p, *_) in zip(series, fits):
             pull = (y - (p[0] * x + p[1])) / e
-            axp.plot(x[use] + dodge[k], pull[use], marker, color=color, ms=8, zorder=z)
+            mk = dict(MK_OPEN, mew=2) if marker == "o" else {}
+            axp.plot(x[use], pull[use], marker, color=color, ms=9 if mk else 6, zorder=z, **mk)
         lim = 3.5
         axp.set_ylim(-lim, lim)
         axp.set_yticks([-3, -2, -1, 0, 1, 2, 3])

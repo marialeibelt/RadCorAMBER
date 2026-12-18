@@ -336,12 +336,49 @@ aelteren Laeufen; ξ_c = 10⁻⁵, 10⁻⁸, 10⁻¹⁰, 10⁻¹¹ fertig 16.12.
   Alle Summen innerhalb ±0.0034 µb um σ_NLO = 26207.262 µb (~1.3·10⁻⁷ relativ).
 - **Steigungen:** R(ξ_c) −0.69234 ± 0.00012 (χ²/ndf 12.6/10), NLO0 +0.69226 ± 0.00012 (χ²/ndf 1.31/10) µb/Dekade –
   heben sich auf, wie von FKS verlangt.
-- **ξ_c = 10⁻⁵ (Vorschlag ε = 1 MeV):** Summe −1.8 σ, der groesste Pull der 12 Punkte; das kommt aus R (4.01958 gegen
+- ⚠️ **Korrektur 18.12.:** Fehler und Pulls in diesem Abschnitt waren mit dem Fehler von σ_NLO aufgeblaeht (s. „Was ist ein Pull?“);
+  richtig: Summe flach mit −0.00007 ± 0.00012 µb/Dekade, χ²/ndf 17.4/10, Pull bei ξ_c = 10⁻⁵ **−3.3 σ** (NLO0 −2.0, R −2.8).
+- **ξ_c = 10⁻⁵ (Vorschlag ε = 1 MeV):** Summe −1.8 σ gegenueber σ_NLO, der groesste der 12 Punkte; das kommt aus R (4.01958 gegen
   ~4.0227 erwartet aus den Nachbarn, ~−2.4 σ). Bei 12 Punkten ist ein Pull dieser Groesse normal, und χ²/it beider Teile
   ist unauffaellig. Der unabhaengige Kontrolllauf R(E_γ > 1 MeV, ξ_c = 0.001) = 4.02450 und der Photon-Cut-Wert
   4.02268 µb bei 1 MeV liegen auf der Geraden. → ξ_c = 10⁻⁵ ist sauber.
 - **Folgerung:** McMule rechnet bis ξ_c = 10⁻¹¹ (E_γ ~ 1 eV) numerisch stabil. Fuer die Wahl von ε/ξ_c gibt es damit keine
   numerische Einschraenkung; die Wahl ist rein physikalisch (Detektorschwelle, Photon-Cut-Variante B).
+
+## Was ist ein Pull? (Plot `15_12_soft_photon_crosscheck_energy_pulls.png`, 18.12.)
+
+- **Pull = (Messwert − Fit) / Fehler des Punktes.** Einheitenlos: die Abweichung in Vielfachen der eigenen
+  Standardabweichung σ des Punktes. Pull 1 heisst: der Punkt liegt genau einen Fehlerbalken neben der Fitgeraden
+  (bei den Photon-Cut-Punkten sind das ~0.002 µb).
+- **Erwartung, wenn Fit und Fehler stimmen:** die Pulls streuen wie eine Standard-Normalverteilung um 0:
+  ~68 % in ±1, ~95 % in ±2, nur ~3 von 1000 ausserhalb ±3.
+  - Alle Pulls ≪ 1 → Fehler zu gross angegeben.
+  - Viele Pulls > 2 oder ein Trend (z. B. alle Pulls rechts positiv) → Fehler zu klein oder die Gerade beschreibt die Daten nicht.
+- **χ² = Summe der Pulls²**, ndf = Anzahl Punkte − 2 Fitparameter; χ²/ndf ≈ 1 heisst: die Punkte liegen so gut auf der Geraden,
+  wie es die Statistik erlaubt.
+- **Warum die Pulls „gross“ aussehen, obwohl der Fit mit dem Auge perfekt ist:** die y-Achse oben ueberspannt ~17 µb, die Fehler
+  sind ~0.002 µb (1/8000 davon). Eine Abweichung von 1 σ ist oben unsichtbar; das Pull-Panel vergroessert genau diese
+  Abweichungen auf die Skala der Fehler. Pulls um ±1 sind also nicht „gross“, sondern genau das, was bei korrekten Fehlern
+  herauskommen muss.
+- **Pulls bewerten keinen Cut:** ein kleiner Pull bei einem ε (z. B. 10 eV) ist Zufall der Statistik dieses Laufs, kein Zeichen,
+  dass dieser Cut „besser“ ist.
+- **Fehler von σ_NLO nicht zu jedem Punkt addieren:** NLO0(ξ_c) − σ_NLO und (NLO0 + R)(ξ_c) − σ_NLO ziehen von allen Punkten dieselbe Zahl
+  ab. Deren Fehler verschiebt alle Punkte gemeinsam und steckt im Achsenabschnitt des Fits, nicht in der Streuung. Bis 18.12. war er im
+  Skript zu jedem Punkt addiert: NLO0-Fehler 0.0014 statt 0.0004 µb, deshalb χ²/ndf = 1.3/10 (p = 0.999, verdaechtig gut).
+  Merke: ein p sehr nahe 1 heisst fast immer, dass die Fehler zu gross sind.
+- **Stand 18.12.** (korrigierte Fehler; Photon-Cut-Fit jetzt 1 eV–100 MeV, 9 Punkte, weil der weiche Logarithmus bis ~100 MeV gilt,
+  s. „Neue Cut-Laeufe“): 4 von 45 Pulls ueber 2 σ (erwartet ~2):
+  ξ_c = 10⁻⁵: NLO0 −2.0, R −2.8, (NLO0 + R) **−3.3**; Photon-Cut 10 keV +2.6.
+  Bei ξ_c = 10⁻⁵ liegen also beide Teile tief. −3.3 σ irgendwo unter 12 Punkten passiert zufaellig in ~1 % der Faelle.
+  Ein echter Fehler nur bei 10⁻⁵, aber nicht bei 10⁻⁴ und 10⁻⁶, ist physikalisch unplausibel (FKS-Summe sonst ueber 11 Dekaden flach);
+  pruefen liesse es sich mit einer Wiederholung von ξ_c = 10⁻⁵ mit anderem Seed (noch nicht gemacht).
+
+| Fit | Steigung [µb/Dekade] | χ²/ndf | p |
+|---|---|---|---|
+| R(E_γ > ε), 1 eV–100 MeV | −0.69222 ± 0.00029 | 12.4/7 | 0.09 |
+| R(ξ_c) | −0.69234 ± 0.00012 | 12.6/10 | 0.25 |
+| NLO0(ξ_c) − σ_NLO | +0.69226 ± 0.00004 | 13.8/10 | 0.18 |
+| (NLO0 + R)(ξ_c) − σ_NLO | −0.00007 ± 0.00012 | 17.4/10 | 0.07 |
 
 ## `EVENT_DISTANCE`: warum eine Untergrenze E₀ im log E_γ-Term?
 
