@@ -400,6 +400,16 @@ aelteren Laeufen; ξ_c = 10⁻⁵, 10⁻⁸, 10⁻¹⁰, 10⁻¹¹ fertig 16.12.
   - In allen Faellen stimmt die Summe (und jedes Sample fuer sich: Rest-Sample = σ_NLO − R(E_γ > ε)). Ein Mismatch ist nur unpraktisch
     (mehr Events, die sich aufheben, bei zu grossem ξ_c negative Events, die durch TGEANT und abgezogen werden muessen), nicht falsch –
     solange negative Events nicht verworfen werden.
+- ⚠️ **Korrektur 18.12. (spaet): Woran heben sich die uebrigen Gegen-Events bei zu grossem ξ_c auf?** Nicht an ihren Partnern im
+  Photon-Sample, sondern **im Rest-Sample am analytischen Eikonal-Teil von NLO0 fuer den Bereich ε … ξ_c**: gleiche Formel f(0)/ξ, gleiche
+  Born-Kinematik, gleiches Sample, entgegengesetztes Vorzeichen. Kriterium = gleiche Kinematik (gleicher Bin / gleiche CU-Zelle).
+  Zahlen: Rest-Sample − σ_NLO = −2.637 − 1.383 = **−4.020 µb** (ξ_c = 10⁻³) gegen −4.023 − 0.003 = **−4.026 µb** (ξ_c = 10⁻⁵).
+  Folge: Die Aussagen oben „Gegen-Events ohne Partner“ / „negative Events, die durch TGEANT muessen“ (~37,000 bei 700 M, nur im Chat)
+  waren zu einfach. Beim Cell-Unweighting liegen diese Gegen-Events zwischen vielen positiven NLO0-Events gleicher Kinematik
+  (gleicher Photon-Term in `EVENT_DISTANCE`) und gehen dort **vermutlich** groesstenteils auf (Folgerung, nicht gemessen; Test waere
+  CU des Rest-Samples bei ξ_c = 10⁻³ gegen 10⁻⁵). Der Effizienzvorteil des Matchings ist damit vermutlich kleiner als behauptet.
+  Sicher bleibt: weniger Hin-und-her-Rechnen im Rest-Sample (R-Anteil −0.003 statt −1.383 µb), klare Bedeutung der Samples,
+  keine Annahme ueber das Unweighting noetig.
 - **Bekomme ich mehr/weniger echte Photonen, wenn ε nicht zu ξ_c passt? (Frage Maria 18.12.)**
   - Mit **Variante B: nein.** Das Photon-Sample R(E_γ > ε) haengt nicht von ξ_c ab. Beleg: R(E_γ > 1 MeV) mit ξ_c = 0.001 ergibt
     4.02450 ± 0.00214 µb, mit ξ_c = 1 4.02268 ± 0.00214 µb (0.6 σ). Ein Mismatch aendert nur die Zusammensetzung des Rest-Samples:
