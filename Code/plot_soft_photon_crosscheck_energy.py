@@ -19,7 +19,7 @@ the xi_c fits use all points (R(xi_c) is linear in log xi_c by construction).
 New runs from softphoton_runs.py are included automatically once they are finished.
 
 Output: McMule_Results/Figures/15_12_soft_photon/15_12_soft_photon_crosscheck_energy.png (+ values .txt)
-        and ..._pulls.png / ..._residuals.png with a panel below: (point - own fit) / error, or point - fit in ub.
+        and ..._pulls.png / ..._residuals.png with a panel below: (point - own fit) / error, or point - fit in nb.
 """
 import sys
 from pathlib import Path
@@ -156,13 +156,13 @@ def draw(series, fits, xc, xx, panel):
         ax.tick_params(axis="x", labelbottom=False)
         name += "_pulls"
     elif panel == "residuals":
-        # residuals point - own fit in ub with the point's error bar (Maria 18.12.: deviation in ub easier to read than
+        # residuals point - own fit in nb with the point's error bar (Maria 18.12.: deviation in ub easier to read than
         # pulls); only the points in the fit, no shift in x
         axp.axhline(0, color=COLORS["REF"], lw=1)
         for (x, y, e, use, label, color, marker, ls, z), (p, *_) in zip(series, fits):
-            res = y - (p[0] * x + p[1])
-            axp.errorbar(x[use], res[use], yerr=e[use], fmt=marker, color=color, ms=6, capsize=3, lw=1.2, zorder=z)
-        axp.set_ylabel("point − fit [µb]", fontsize=15)
+            res = (y - (p[0] * x + p[1])) * 1e3                      # ub -> nb
+            axp.errorbar(x[use], res[use], yerr=e[use] * 1e3, fmt=marker, color=color, ms=6, capsize=3, lw=1.2, zorder=z)
+        axp.set_ylabel("point − fit [nb]", fontsize=15)
         axp.tick_params(labelsize=14)
         ax.tick_params(axis="x", labelbottom=False)
         name += "_residuals"
