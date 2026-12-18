@@ -74,6 +74,32 @@ Jedes ungewichtete Event traegt dann σ_NLO / N_tot ≈ 3.7·10⁻⁵ µb.
   die blassen Baender sind auf echte 0.1-Dekaden-Bins zusammengefasst. In der Bildunterschrift erwaehnen.
 - Nicht gleich die echten Events pro feinem Bin: das waeren 0.0182/0.1 = 18 % davon (~340 Events pro Bin auf dem Plateau).
 
+## Warum NLO0 bei ξ_c = 1 („≈ 100 GeV“) N_tot nicht erreicht – muss in die Arbeit (18.12.)
+
+Plot `15_12_photon_spectrum_nlo0.png`, Laeufe mit festen 100 GeV (kein Beamspread). Werte aus `15_12_soft_photon_crosscheck_energy.txt`.
+
+- Der Strich „≈ 100 GeV“ ist NLO0(ξ_c = 1) = σ_NLO − R(ξ_c = 1) = σ_NLO − **0.561 µb** → bei 700 M **~15,000 Events unter N_tot**.
+- **Grund:** NLO0(ξ_c = 1) enthaelt alle reellen Photonen bis ξ_max (E_γ bis 99.89 GeV), aber nur in **Eikonal-Naeherung**
+  (0.692 µb pro Dekade, s. „NLO0 enthaelt einen weichen reellen Anteil“). Das echte Spektrum ist bei harten Photonen groesser.
+  Der Ueberschuss steckt in R(ξ_c = 1) und fehlt deshalb im E_γ = 0-Bin.
+- **Zerlegung (Abschaetzung, ξ ↔ E_γ fuer Vorwaertsphotonen):** echtes Spektrum pro Dekade aus den Photon-Cut-Laeufen minus Eikonal 0.692 µb:
+
+| Dekade E_γ^lab | echt [µb] | − Eikonal [µb] | Ueberschuss [µb] |
+|---|---|---|---|
+| 1 eV – 100 MeV | 0.688–0.700 | 0.692 | ~0 (Statistik) |
+| 0.1 – 1 GeV | 0.720 | 0.692 | +0.028 (+4 %) |
+| 1 – 10 GeV | 1.087 | 0.692 | +0.395 (+57 %) |
+| 10 – 100 GeV | 0.829 | 0.692 | +0.137 |
+| **Summe** | | | **0.560** ≈ R(ξ_c = 1) = 0.561 |
+
+- **Die Luecke sind also nicht „Events mit einem 100-GeV-Photon“**, sondern der Fehler der Soft-Naeherung bei harten Photonen
+  (vor allem 1–10 GeV). Gleich gesagt: R(ξ_c = 1) = ∫ [echt − eikonal] ueber alle Photonenergien.
+- **Harte Photonen gibt es trotzdem wirklich** (Myon-Bremsstrahlung, Photon fast kollinear zum Myon): R(E_γ > 10 GeV) = 0.829 µb
+  → bei 700 M ~22,000 Events mit E_γ > 10 GeV. Deshalb erreicht auch der hoechste Photon-Cut (10 GeV) N_tot nicht; das graue Stueck
+  im Plot sind diese Photonen, die bei jedem Cut im Spektrum bleiben.
+- Allgemein: Der Strich NLO0(ξ_c) und der Photon-Cut-Balken bei derselben Energie liegen gleich hoch, solange die Energie im eikonalen
+  Bereich (≤ ~100 MeV) liegt; darueber liegt NLO0 tiefer (bei 10 GeV ↔ ξ_c = 0.1: 0.43 µb).
+
 ## Cross-Check auf gemeinsamer Energieachse: wo sich die Linien „treffen“ (Plot `15_12_soft_photon_crosscheck_energy.png`, 15.12.)
 
 Plot: x = Grenzenergie (Photon-Cut ε, bzw. ξ_c · 100.5 GeV fuer Vorwaertsphotonen), y = absolute Werte
