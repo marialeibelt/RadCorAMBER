@@ -373,6 +373,12 @@ aelteren Laeufen; ξ_c = 10⁻⁵, 10⁻⁸, 10⁻¹⁰, 10⁻¹¹ fertig 16.12.
 
 ## NLO0 enthaelt einen weichen reellen Anteil – muss in die Arbeit (18.12.)
 
+> **Key Point (Maria 18.12.):** Alles mit Photon (E_γ > 0) – Energiespektrum, Winkelverteilung, R(E_γ > ε) – ist **unabhaengig von ξ_c**,
+> auch die echten Photonen unter ξ_c. ξ_c aendert nur (a) das Gewicht der NLO0-Events (analytischer Eikonal-Teil bis ξ_c) und
+> (b) die Zahl der Gegen-Events. Beides liegt bei E_γ = 0 mit Born-Kinematik; die Summe ist ξ_c-unabhaengig. Je nach Fall heben sich
+> die Gegen-Events direkt mit ihren echten Photon-Events unter ξ_c auf (ξ_c passt), mit dem **groesseren** NLO0-Gewicht (ξ_c zu gross),
+> oder es fehlen Gegen-Events und NLO0 ist entsprechend **kleiner**, aufgefuellt durch die echten Photonen zwischen ξ_c und ε (ξ_c zu klein).
+
 - **Im Code nachgesehen:** `mp2mpF` (= NLO0) in `mcmule-event-generator/src/integrands.f95` (Z. 1421–1428) setzt das Schleifen-Matrixelement
   `mp2mpl`, das Born-Matrixelement `mp2mp` und `xieik = xinormcut·(1 − (m_e+m_μ)²/s)`. `pre/auto_mat_el.f95` (Z. 156 ff.) addiert dazu
   `ieik_all(xieik, √s, …)` · α/(2π) · Born = das **analytisch integrierte Eikonal**, also die weichen reellen Photonen von 0 bis ξ_c.
