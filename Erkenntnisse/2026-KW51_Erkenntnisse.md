@@ -386,6 +386,20 @@ aelteren Laeufen; ξ_c = 10⁻⁵, 10⁻⁸, 10⁻¹⁰, 10⁻¹¹ fertig 16.12.
   Zusammen [f(ξ) − f(0)]/ξ, endlich auch fuer ξ → 0 → deshalb ist FKS numerisch stabil. NLO0 ist ein eigenes Piece mit eigenen positiven
   Events, die das analytische +∫₀^{ξ_c} f(0) dξ/ξ enthalten. Gegen-Events gibt es nur fuer ξ < ξ_c, und sie sind immer negativ.
   „Uebrig“ bleibt ein Gegen-Event nur, wenn es und sein Partner durch ε in verschiedenen Samples landen (ξ_c zu gross).
+- **Zusammenfassung ξ_c und Photon-Cut ε (Maria 18.12., korrigiert):**
+  - **ξ_c** ist der Wert, bis zu dem zu jedem echten Photon-Event (ξ < ξ_c) ein negatives Gegen-Event (E_γ = 0) erzeugt wird.
+    Wie viele Gegen-Events es gibt, haengt nur von ξ_c ab, nicht von ε.
+  - Variante B teilt in Photon-Sample (R mit E_γ > ε) und Rest-Sample (NLO0 + R mit E_γ ≤ ε). Drei Faelle:
+  - **ξ_c passt zu ε (ξ_c = ε/100.5 GeV):** Gegen-Events und ihre echten Partner liegen beide im Rest-Sample und heben sich dort auf
+    → R-Anteil im Rest-Sample ≈ 0 (−0.003 µb bei ε = 1 MeV). (Nicht „NLO0 + R hebt sich weg“: die Summe ist σ_NLO.)
+  - **ξ_c zu klein:** Echte Photon-Events zwischen ξ_c und ε haben kein Gegen-Event → **positive** echte Photon-Events bleiben im
+    Rest-Sample uebrig; fuer den Detektor unsichtbar, weil unter ε. Dafuer ist NLO0 um denselben Betrag kleiner (+4.156 µb bei ξ_c = 10⁻¹¹).
+    (Keine „positiven Gegen-Events“: Gegen-Events sind immer negativ.)
+  - **ξ_c zu gross:** Gegen-Events fuer Photonen zwischen ε und ξ_c liegen im Rest-Sample, ihre echten Partner im Photon-Sample
+    → der **R-Anteil im Rest-Sample ist negativ** (−1.383 µb bei ξ_c = 10⁻³), ausgeglichen erst durch das Photon-Sample.
+  - In allen Faellen stimmt die Summe (und jedes Sample fuer sich: Rest-Sample = σ_NLO − R(E_γ > ε)). Ein Mismatch ist nur unpraktisch
+    (mehr Events, die sich aufheben, bei zu grossem ξ_c negative Events, die durch TGEANT und abgezogen werden muessen), nicht falsch –
+    solange negative Events nicht verworfen werden.
 - **Bekomme ich mehr/weniger echte Photonen, wenn ε nicht zu ξ_c passt? (Frage Maria 18.12.)**
   - Mit **Variante B: nein.** Das Photon-Sample R(E_γ > ε) haengt nicht von ξ_c ab. Beleg: R(E_γ > 1 MeV) mit ξ_c = 0.001 ergibt
     4.02450 ± 0.00214 µb, mit ξ_c = 1 4.02268 ± 0.00214 µb (0.6 σ). Ein Mismatch aendert nur die Zusammensetzung des Rest-Samples:
