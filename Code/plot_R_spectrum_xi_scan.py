@@ -12,7 +12,7 @@ xi_c * 100.5 GeV, legend inside the plot (Maria 19.12.: no left panel, no ratio,
 - expected events per BIN decade for N_TOT events -> 19_12_R_spectrum_xi_scan_events.png
   (same convention as plot_photon_spectrum_nlo0.py: N = sigma_bin / sigma_NLO * N_TOT, sigma_NLO from xi_c = 1)
 Combined versions (Maria 19.12.): sigma_R per xi_c as a left panel next to the spectrum, 3-column legend:
-  *_sigmaR.png (points + straight-line fit), *_sigmaR_bars.png (bars, value in each bar).
+  *_sigmaR.png (points + straight-line fit), *_sigmaR_stack.png (one stacked bar like the E_gamma = 0 bar of the NLO0 spectrum plot).
 Figure 2, what changes from xi_c to xi_c: total sigma_R(xi_c) (left axis ub, right axis net events), straight-line
 fit in log10 xi_c -> 19_12_sigmaR_vs_xic.png. The change sits entirely in the counter-events at E_gamma = 0.
 
@@ -38,7 +38,6 @@ OUT = S.BASE / "McMule_Results/Figures/15_12_soft_photon"
 REBIN = 5                      # 5 x 0.018 = 0.09 decade
 N_TOT = 700e6                  # planned production (as in plot_photon_spectrum_nlo0.py)
 BIN = 0.1                      # decades per bin for the events version
-LEG_X = 0.5                    # legend centre in log10(E/MeV)
 R_ONLY_RERUNS = {1.0: "evtgen_19_12_xi1_Ronly", 0.1: "evtgen_19_12_xi1e-1_Ronly"}
 
 
@@ -109,30 +108,39 @@ def fit_line(runs):
 
 
 def sigma_panel(ax, runs, sig, events, style):
-    """Left panel: total sigma_R per xi_c (what changes from cut to cut). style = 'points' (with fit line) or 'bars'."""
+    """Left panel: total sigma_R per xi_c (what changes from cut to cut). style = 'points' (with fit line) or 'stack'
+    (one bar like the E_gamma = 0 bar of plot_photon_spectrum_nlo0.py: one colored piece per decade of xi_c, a line at
+    the level each xi_c reaches; colors = the spectrum lines)."""
     lx, v, e, a, b, db, chi2 = fit_line(runs)
     sc = N_TOT / sig / 1e3 if events else 1.0          # ub -> k events
     cols = [S.color_for(r["xc"] * S.E_PER_XI) for r in runs]
-    if style == "bars":
-        ax.bar(lx, v * sc, width=0.75, color=cols, edgecolor="none", zorder=2)
-        for x0, y0 in zip(lx, v * sc):
-            ax.text(x0, y0 - 0.015 * max(v * sc), f"{y0:.0f}k" if events else f"{y0:.2f}", ha="center", va="top",
-                    fontsize=10.5, rotation=90, color="white", fontweight="bold")
+    if style == "stack":
+        order = np.argsort(v)                            # lowest sigma_R (largest xi_c) at the bottom
+        bw, lo_ = 0.6, 0.0
+        for j in order:
+            ax.bar([0], [v[j] * sc - lo_], bottom=lo_, width=bw, color=cols[j], alpha=0.45, lw=0)
+            ax.hlines(v[j] * sc, -bw / 2, bw / 2, color=cols[j], lw=2.5)
+            ax.text(bw / 2 + 0.05, v[j] * sc, f"{v[j] * sc:.0f}k" if events else f"{v[j]:.2f} µb", va="center",
+                    ha="left", fontsize=11, color=cols[j])
+            lo_ = v[j] * sc
+        ax.set_xlim(-0.55, 0.9)
+        ax.set_xticks([0])
+        ax.set_xticklabels([r"R piece" "\n" r"(all $E_\gamma$)"], fontsize=13)
     else:
         xx = np.linspace(lx.min() - 0.4, lx.max() + 0.4, 50)
         ax.plot(xx, (a + b * xx) * sc, color="#888888", lw=1.3, ls="--", zorder=1)
         for x0, y0, c in zip(lx, v * sc, cols):
             ax.plot(x0, y0, "o", ms=8, color=c, zorder=3)
+        ax.set_xlabel(r"$\log_{10}\xi_c$")
+        ax.set_xlim(lx.min() - 0.7, lx.max() + 0.7)
+        ax.set_xticks(range(int(lx.min()), int(lx.max()) + 1, 3))
     slope = f"{b * sc:+.1f}k events" if events else rf"{b:+.4f} $\pm$ {db:.4f} $\mu$b"
     ax.text(0.97, 0.97, f"{slope}\nper decade of " + r"$\xi_c$", transform=ax.transAxes, ha="right", va="top",
             fontsize=12, linespacing=1.3)
-    ax.set_xlabel(r"$\log_{10}\xi_c$")
     ax.set_ylabel(r"net events in the R piece" if events else r"$\sigma_R$ (no photon cut) [$\mu$b]")
     if events:
         ax.yaxis.set_major_formatter(mticker.FuncFormatter(lambda y, _: f"{y:.0f}k" if y else "0"))
     ax.set_ylim(0, 1.18 * max(v * sc))
-    ax.set_xlim(lx.min() - 0.7, lx.max() + 0.7)
-    ax.set_xticks(range(int(lx.min()), int(lx.max()) + 1, 3))
     ax.grid(True, axis="y", alpha=0.7, lw=0.9)
     ax.spines["top"].set_visible(True)
     ax.spines["right"].set_visible(True)
@@ -143,7 +151,7 @@ def draw(runs, events, sig, left=None):
     yscale = BIN * N_TOT / sig if events else 1.0     # ub/decade -> events per BIN decades
     if left:
         fig = plt.figure(figsize=(19, 8.5))
-        gs = fig.add_gridspec(1, 2, width_ratios=[1.35, 5], wspace=0.2)
+        gs = fig.add_gridspec(1, 2, width_ratios=[1.0 if left == "stack" else 1.35, 5], wspace=0.2)
         sigma_panel(fig.add_subplot(gs[0, 0]), runs, sig, events, left)
         ax = fig.add_subplot(gs[0, 1])
     else:
@@ -184,7 +192,7 @@ def draw(runs, events, sig, left=None):
     hs += [Line2D([], [], color=S.color_for(r["xc"] * S.E_PER_XI), lw=3,
                   label=rf"{pre[i]}(≈ {ename(r['xc'] * S.E_PER_XI)})") for i, r in enumerate(runs)]
     ax.legend(handles=hs, title=r"R, $\xi_c$  (≈ $E_\gamma^{min}$ for forward photons):", ncol=ncol,
-              loc="upper center", bbox_to_anchor=((LEG_X - lo) / (hi - lo), 0.985), fontsize=fs, title_fontsize=14,
+              loc="upper right", bbox_to_anchor=(0.995, 0.985), fontsize=fs, title_fontsize=14,
               alignment="left", frameon=True, facecolor="white", edgecolor="#888888", framealpha=1.0).set_zorder(10)
 
     if left:
@@ -192,7 +200,7 @@ def draw(runs, events, sig, left=None):
     else:
         ax.set_title(title, fontsize=17, pad=45)
     out = OUT / (("19_12_R_spectrum_xi_scan_events" if events else "19_12_R_spectrum_xi_scan")
-                 + {None: "", "points": "_sigmaR", "bars": "_sigmaR_bars"}[left] + ".png")
+                 + {None: "", "points": "_sigmaR", "stack": "_sigmaR_stack"}[left] + ".png")
     fig.savefig(out, bbox_inches="tight")
     plt.close(fig)
     print(f"Saved {out}")
@@ -237,7 +245,7 @@ def main():
     runs = load()
     sig = S.value(S.XI_RUNS[0][1], "mp2mpNLO0", "mp2mpR")[0]       # sigma_NLO (xi_c = 1)
     for events in (False, True):
-        for left in (None, "points", "bars"):
+        for left in (None, "points", "stack"):
             draw(runs, events, sig, left)
     draw_sigma(runs, sig)
     for r in runs:
