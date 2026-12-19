@@ -5,6 +5,14 @@
 #include "TFile.h"
 #include "TTree.h"
 
+// Splits the converter output (tree "Output") into batches for TGEANT.
+// Since 19.12.2026 every batch also gets
+//   - "RunInfo"  : copied unchanged (normalization and provenance, see lhe_to_root.cpp),
+//   - "Photons"  : the photon entries of exactly the events in this batch
+//                  (entryInFile still counts in the parent file),
+//   - "BatchInfo": parent file, batch number, first parent entry, number of entries.
+// Files without "Photons"/"RunInfo" (older converter) are split as before.
+
 int main(int argc, char* argv[]) {
 
     if (argc != 4) {
@@ -54,6 +62,14 @@ int main(int argc, char* argv[]) {
 
     Long64_t nEntries = tree->GetEntries();
 
+    TTree *photons = dynamic_cast<TTree*>(fin->Get("Photons"));
+    TTree *runInfo = dynamic_cast<TTree*>(fin->Get("RunInfo"));
+    Long64_t photonEntry = 0;
+    Long64_t photonParent = 0;
+    if (photons) photons->SetBranchAddress("entryInFile", &photonParent);
+    std::cout << "Photons:    " << (photons ? std::to_string(photons->GetEntries()) : std::string("none")) << "\n";
+    std::cout << "RunInfo:    " << (runInfo ? "yes" : "no") << "\n";
+
     std::cout << "Input file: " << inputFile << "\n";
     std::cout << "Entries:    " << nEntries << "\n";
     std::cout << "Batch size: " << batchSize << "\n\n";
@@ -102,6 +118,36 @@ int main(int argc, char* argv[]) {
         }
 
         newTree->Write();
+
+        // photons of the events start ... end-1 (Photons is filled in event order)
+        if (photons) {
+            TTree *newPhotons = photons->CloneTree(0);
+            const Long64_t nPh = photons->GetEntries();
+            while (photonEntry < nPh) {
+                photons->GetEntry(photonEntry);
+                if (photonParent >= end) break;
+                if (photonParent >= start) newPhotons->Fill();
+                ++photonEntry;
+            }
+            newPhotons->Write();
+        }
+        if (runInfo) {
+            TTree *newInfo = runInfo->CloneTree(-1, "fast");
+            newInfo->Write();
+        }
+        {
+            TTree batchInfo("BatchInfo", "which part of the parent file this batch holds");
+            std::string parent = inputFile;
+            int batchNumber = batch;
+            Long64_t firstEntry = start, nBatch = nThisBatch, nParent = nEntries;
+            batchInfo.Branch("parentFile", &parent);
+            batchInfo.Branch("batch", &batchNumber);
+            batchInfo.Branch("firstParentEntry", &firstEntry);
+            batchInfo.Branch("nEntries", &nBatch);
+            batchInfo.Branch("nParentEntries", &nParent);
+            batchInfo.Fill();
+            batchInfo.Write();
+        }
         fout->Close();
 
         delete fout;

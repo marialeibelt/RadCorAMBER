@@ -107,7 +107,14 @@ for ((i=1; i<=n_runs; i++)); do
     [[ "$keep_negative" == yes ]] && echo "NEG:    $neg_root"
     echo "LOG:    $logfile"
     # pipefail is set: a nonzero converter exit status is not hidden by tee.
-    if "$BIN" "$lhe" "$tmp_root" "${conv_flag[@]}" "${neg_flag[@]}" 2>&1 | tee "$logfile"; then
+    # metadata for the RunInfo tree and the per-event identity (lhe_to_root.cpp, 19.12.2026);
+    # optional config keys: xi_value (number, e.g. 1e-5), photon_cut_mev, sample_id, sample_label
+    meta_flag=(--seed "$seed")
+    [[ -n "${xi_value:-}" ]] && meta_flag+=(--xi "$xi_value")
+    [[ -n "${photon_cut_mev:-}" ]] && meta_flag+=(--photon-cut-mev "$photon_cut_mev")
+    [[ -n "${sample_id:-}" ]] && meta_flag+=(--sample "$sample_id")
+    [[ -n "${sample_label:-}" ]] && meta_flag+=(--label "$sample_label")
+    if "$BIN" "$lhe" "$tmp_root" "${conv_flag[@]}" "${neg_flag[@]}" "${meta_flag[@]}" 2>&1 | tee "$logfile"; then
         if [[ ! -s "$tmp_root" ]]; then
             echo "ERROR: Converter exited 0 but produced no ROOT file: $tmp_root" >&2
             exit 1
@@ -119,6 +126,7 @@ for ((i=1; i<=n_runs; i++)); do
         # negative file first: the success marker below covers both files
         [[ "$keep_negative" == yes ]] && mv -- "$tmp_neg" "$neg_root"
         mv -- "$tmp_root" "$root"
+        [[ -f "$tmp_root.log" ]] && mv -- "$tmp_root.log" "$root.converter.log"
         touch "$parsed_marker"
         echo "DONE: $root"
         ((converted+=1))

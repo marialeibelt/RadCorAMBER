@@ -25,10 +25,76 @@ struct Particle {
 };
 
 
+// --------------------------------------------------
+// Run header of the McMule LHE file (everything before the first <event>):
+// pieces, flavour, parameters (MeV units as written by McMule), the <init>
+// block (XSECUP etc.) and the generator git revision. Stored in "RunInfo".
+// --------------------------------------------------
+struct RunHeader {
+    std::string pieces;      // e.g. "mp2mpNLO0 mp2mpR"
+    std::string flavour;     // e.g. "mu-p"
+    std::string parameters;  // "name=value; ..." as written by McMule
+    std::string gitrev;
+    double s = -1.0;         // MeV^2
+    double xsecup = -1.0;    // <init>: XSECUP, XERRUP, XMAXUP (McMule weight units, MeV^-2)
+    double xerrup = -1.0;
+    double xmaxup = -1.0;
+};
+
+static std::string between(const std::string &line, const std::string &open, const std::string &close) {
+    const size_t a = line.find(open);
+    if (a == std::string::npos) return "";
+    const size_t b = line.find(close, a + open.size());
+    if (b == std::string::npos) return "";
+    return line.substr(a + open.size(), b - a - open.size());
+}
+
+static std::string trim(const std::string &x) {
+    const size_t a = x.find_first_not_of(" \t");
+    if (a == std::string::npos) return "";
+    return x.substr(a, x.find_last_not_of(" \t") - a + 1);
+}
+
+RunHeader readHeader(const std::string &inputFile) {
+    std::ifstream file(inputFile);
+    if (!file.is_open())
+        throw std::runtime_error("Cannot open input file: " + inputFile);
+    RunHeader h;
+    std::string line;
+    int initLine = -1;
+    while (std::getline(file, line)) {
+        if (line.find("<event") != std::string::npos) break;
+        const std::string piece = between(line, "<piece>", "</piece>");
+        if (!piece.empty()) h.pieces += (h.pieces.empty() ? "" : " ") + trim(piece);
+        const std::string fl = between(line, "<flavour>", "</flavour>");
+        if (!fl.empty()) h.flavour = trim(fl);
+        const std::string name = between(line, "<name>", "</name>");
+        if (!name.empty()) {
+            const std::string val = trim(between(line, "<value>", "</value>"));
+            h.parameters += (h.parameters.empty() ? "" : "; ") + trim(name) + "=" + val;
+            if (trim(name) == "s") h.s = std::stod(val);
+        }
+        const std::string rev = between(line, "gitrev=\"", "\"");
+        if (!rev.empty()) h.gitrev = rev;
+        if (line.find("<init>") != std::string::npos) { initLine = 0; continue; }
+        if (initLine >= 0) {
+            ++initLine;
+            if (initLine == 2) {               // second <init> line: XSECUP XERRUP XMAXUP LPRUP
+                std::stringstream ss(line);
+                ss >> h.xsecup >> h.xerrup >> h.xmaxup;
+            }
+            if (line.find("</init>") != std::string::npos) initLine = -1;
+        }
+    }
+    return h;
+}
+
+
 bool readEvent(
     std::ifstream &file,
 
     double &weight,
+    long long &eventNumber,   // McMule <event nev="..."> attribute (-1 if absent)
 
     int &beamPID,
     double &beamEnergy,
@@ -65,6 +131,13 @@ bool readEvent(
 
     if (!foundEvent)
         return false;
+
+    // McMule event counter, unique within one generator run (with its seed:
+    // unique event identity that is carried through TGEANT and PHAST)
+    {
+        const std::string nev = between(line, "nev=\"", "\"");
+        eventNumber = nev.empty() ? -1 : std::stoll(nev);
+    }
 
 
     // --------------------------------------------------
@@ -256,7 +329,10 @@ bool readEvent(
 double findMaxWeight(
     const std::string &inputFile,
     long long &totalEvents,
-    long long &negativeEvents
+    long long &negativeEvents,
+    double &sumW,       // sum of McMule weights      (mean -> cross section)
+    double &sumAbsW,    // sum of |weights|
+    double &sumW2       // sum of weights^2          (-> statistical error)
 ) {
 
     std::ifstream file(inputFile);
@@ -270,6 +346,7 @@ double findMaxWeight(
 
     double maxWeight = 0.0;
     double weight = 0.0;
+    long long eventNumber = -1;
 
     int beamPID = 0;
 
@@ -289,11 +366,13 @@ double findMaxWeight(
 
     totalEvents = 0;
     negativeEvents = 0;
+    sumW = sumAbsW = sumW2 = 0.0;
 
 
     while (readEvent(
         file,
         weight,
+        eventNumber,
         beamPID,
         beamEnergy,
         beamMomentumX,
@@ -316,6 +395,10 @@ double findMaxWeight(
 
         if (weight < 0.0)
             ++negativeEvents;
+
+        sumW += weight;
+        sumAbsW += std::abs(weight);
+        sumW2 += weight * weight;
 
         // Maximum of |weight| over ALL events: positive and negative events
         // must be unweighted with the same reference weight, otherwise
@@ -351,15 +434,22 @@ int main(int argc, char **argv) {
         const std::string usage =
             "Usage: ./lhe_to_root input.lhe output.root\n"
             "                     [--weighted | --negative-output negative.root]\n"
+            "                     [--seed N] [--xi X] [--photon-cut-mev E] [--sample K] [--label TEXT]\n"
             "  default           : CU input; accept/reject unweighting with |w|/max|w|,\n"
             "                      weight = 1; negative-weight events DROPPED (old behaviour)\n"
             "  --negative-output : CU input; same unweighting, accepted negative-weight\n"
             "                      events go to their own file (weight = -1) for a separate\n"
             "                      TGEANT sample that is SUBTRACTED in the analysis\n"
             "  --weighted        : N or C input; every event kept with its McMule\n"
-            "                      weight (also negative), no second unweighting\n";
+            "                      weight (also negative), no second unweighting\n"
+            "  metadata (stored in the tree RunInfo and per event):\n"
+            "  --seed N          : McMule generation seed (default: parsed from gen-<mode>-1-<xi>-<seed>.lhe)\n"
+            "  --xi X            : xi_c of the McMule integration (number, e.g. 1e-5)\n"
+            "  --photon-cut-mev E: photon threshold epsilon of this sample in MeV (-1 = none/unknown)\n"
+            "  --sample K        : integer sample id written to every event (see --label)\n"
+            "  --label TEXT      : free text describing the sample, e.g. 'photon sample E>1MeV'\n";
 
-        if (argc != 3 && argc != 4 && argc != 5) {
+        if (argc < 3) {
             std::cout << usage;
             return 1;
         }
@@ -370,15 +460,51 @@ int main(int argc, char **argv) {
 
         bool weightedMode = false;
         std::string negativeFile;
+        int mcmuleSeed = -1;
+        double xiCut = -1.0;
+        double photonCutMeV = -1.0;
+        int sampleId = 0;
+        std::string sampleLabel;
 
-        if (argc == 4 && std::string(argv[3]) == "--weighted") {
-            weightedMode = true;
-        } else if (argc == 5 && std::string(argv[3]) == "--negative-output") {
-            negativeFile = argv[4];
-        } else if (argc != 3) {
-            std::cerr << "Unknown option(s).\n" << usage;
+        for (int i = 3; i < argc; ++i) {
+            const std::string opt = argv[i];
+            const bool hasValue = i + 1 < argc;
+            if (opt == "--weighted") {
+                weightedMode = true;
+            } else if (opt == "--negative-output" && hasValue) {
+                negativeFile = argv[++i];
+            } else if (opt == "--seed" && hasValue) {
+                mcmuleSeed = std::stoi(argv[++i]);
+            } else if (opt == "--xi" && hasValue) {
+                xiCut = std::stod(argv[++i]);
+            } else if (opt == "--photon-cut-mev" && hasValue) {
+                photonCutMeV = std::stod(argv[++i]);
+            } else if (opt == "--sample" && hasValue) {
+                sampleId = std::stoi(argv[++i]);
+            } else if (opt == "--label" && hasValue) {
+                sampleLabel = argv[++i];
+            } else {
+                std::cerr << "Unknown option: " << opt << "\n" << usage;
+                return 1;
+            }
+        }
+
+        if (weightedMode && !negativeFile.empty()) {
+            std::cerr << "--weighted and --negative-output exclude each other.\n" << usage;
             return 1;
         }
+
+        // seed from the standard file name gen-<mode>-1-<xi>-<seed>.lhe
+        if (mcmuleSeed < 0) {
+            std::string base = inputFile.substr(inputFile.find_last_of('/') + 1);
+            const size_t dot = base.rfind(".lhe");
+            const size_t dash = base.rfind('-');
+            if (dot != std::string::npos && dash != std::string::npos && dash < dot) {
+                try { mcmuleSeed = std::stoi(base.substr(dash + 1, dot - dash - 1)); }
+                catch (...) { mcmuleSeed = -1; }
+            }
+        }
+        std::cout << "McMule seed: " << mcmuleSeed << (mcmuleSeed < 0 ? " (unknown, pass --seed)" : "") << "\n";
 
         const bool splitNegative = !negativeFile.empty();
 
@@ -400,7 +526,8 @@ int main(int argc, char **argv) {
         // Log file
         // ==================================================
 
-        std::ofstream logFile("lhe_to_root.log");
+        // log next to the output (was ./lhe_to_root.log, overwritten by every run)
+        std::ofstream logFile(outputFile + ".log");
 
         if (!logFile.is_open()) {
             std::cerr << "Cannot open log file.\n";
@@ -412,8 +539,8 @@ int main(int argc, char **argv) {
         // Random number generator
         // ==================================================
 
-        // Fixed seed -> reproducible results while debugging
-        const unsigned long long seed = 123456789ULL;
+        // Reproducible, but different for every McMule run (was one fixed seed for all files)
+        const unsigned long long seed = 123456789ULL + static_cast<unsigned long long>(std::max(mcmuleSeed, 0));
 
         std::mt19937_64 rng(seed);
 
@@ -426,13 +553,29 @@ int main(int argc, char **argv) {
 
         long long totalEvents = 0;
         long long negativeEvents = 0;
+        double sumW = 0.0, sumAbsW = 0.0, sumW2 = 0.0;
+
+        const RunHeader header = readHeader(inputFile);
 
         const double maxWeight =
             findMaxWeight(
                 inputFile,
                 totalEvents,
-                negativeEvents
+                negativeEvents,
+                sumW,
+                sumAbsW,
+                sumW2
             );
+
+        // McMule weights are in MeV^-2; their mean converges to the cross section.
+        // conv = pymule conversion MeV^-2 -> microbarn.
+        const double CONV_UB = 389379365.556916;
+        const double sigmaUb = totalEvents > 0 ? sumW / totalEvents * CONV_UB : 0.0;
+        const double sigmaErrUb = totalEvents > 1
+            ? std::sqrt(std::max(0.0, sumW2 / totalEvents - (sumW / totalEvents) * (sumW / totalEvents))
+                        / (totalEvents - 1)) * CONV_UB
+            : 0.0;
+        std::cout << "Cross section of this file: " << sigmaUb << " +- " << sigmaErrUb << " ub\n";
 
 
         std::cout
@@ -514,6 +657,9 @@ int main(int argc, char **argv) {
         // original McMule weight
         double generatorWeight = 0.0;
 
+        // event identity (unique: mcmuleSeed + mcmuleEventNumber) and sample id
+        long long mcmuleEventNumber = -1;
+
 
         double vertexX = 0.0;
         double vertexY = 0.0;
@@ -550,6 +696,10 @@ int main(int argc, char **argv) {
             "generatorWeight",
             &generatorWeight
         );
+
+        tree.Branch("mcmuleSeed", &mcmuleSeed);
+        tree.Branch("mcmuleEventNumber", &mcmuleEventNumber);
+        tree.Branch("sample", &sampleId);
 
 
         tree.Branch("vertexX", &vertexX);
@@ -687,6 +837,23 @@ int main(int argc, char **argv) {
         tree.Branch("protonTheta", &protonTheta);
         tree.Branch("energyBalance", &energyBalance);
 
+        // ALL photons of the event as vectors (the scalar photon* branches above
+        // are the hardest photon). Same quantities and units as above. Kept in
+        // "Output" so that they survive split_root and reach every later step.
+        std::vector<double> allPhotonEnergy, allPhotonTheta, allPhotonPhi;
+        std::vector<double> allPhotonAngleToBeam, allPhotonAngleToMuon;
+        std::vector<double> allPhotonECAL2X, allPhotonECAL2Y;
+        std::vector<int> allPhotonHitsECAL2, allPhotonInECAL2Hole;
+        tree.Branch("allPhotonEnergy", &allPhotonEnergy);
+        tree.Branch("allPhotonTheta", &allPhotonTheta);
+        tree.Branch("allPhotonPhi", &allPhotonPhi);
+        tree.Branch("allPhotonAngleToBeam", &allPhotonAngleToBeam);
+        tree.Branch("allPhotonAngleToMuon", &allPhotonAngleToMuon);
+        tree.Branch("allPhotonECAL2X", &allPhotonECAL2X);
+        tree.Branch("allPhotonECAL2Y", &allPhotonECAL2Y);
+        tree.Branch("allPhotonHitsECAL2", &allPhotonHitsECAL2);
+        tree.Branch("allPhotonInECAL2Hole", &allPhotonInECAL2Hole);
+
 
         // Separate small tree: one entry per photon.
         // Link back to "Output" via entryInFile
@@ -698,6 +865,9 @@ int main(int argc, char **argv) {
 
         photonTree.Branch("entryInFile", &entryInFile);
         photonTree.Branch("weight", &weight);
+        photonTree.Branch("mcmuleSeed", &mcmuleSeed);
+        photonTree.Branch("mcmuleEventNumber", &mcmuleEventNumber);
+        photonTree.Branch("sample", &sampleId);
         photonTree.Branch("photonEnergy", &photonEnergy);
         photonTree.Branch("photonTheta", &photonTheta);
         photonTree.Branch("photonPhi", &photonPhi);
@@ -788,6 +958,7 @@ int main(int argc, char **argv) {
         while (readEvent(
             lhe,
             generatorWeight,
+            mcmuleEventNumber,
             beamPID,
             beamEnergy,
             beamMomentumX,
@@ -999,11 +1170,24 @@ int main(int argc, char **argv) {
             nPhotons = static_cast<int>(photons.size());
             hasPhoton = nPhotons > 0 ? 1 : 0;
 
-            // One Photons-tree entry per photon
+            // One Photons-tree entry per photon, and the vectors in "Output"
+            allPhotonEnergy.clear(); allPhotonTheta.clear(); allPhotonPhi.clear();
+            allPhotonAngleToBeam.clear(); allPhotonAngleToMuon.clear();
+            allPhotonECAL2X.clear(); allPhotonECAL2Y.clear();
+            allPhotonHitsECAL2.clear(); allPhotonInECAL2Hole.clear();
             for (const auto &g : photons) {
                 fillPhoton(g, k, kp, haveMuon);
                 if (isNegative) negPhotonTree->Fill();
                 else photonTree.Fill();
+                allPhotonEnergy.push_back(photonEnergy);
+                allPhotonTheta.push_back(photonTheta);
+                allPhotonPhi.push_back(photonPhi);
+                allPhotonAngleToBeam.push_back(photonAngleToBeam);
+                allPhotonAngleToMuon.push_back(photonAngleToMuon);
+                allPhotonECAL2X.push_back(photonECAL2X);
+                allPhotonECAL2Y.push_back(photonECAL2Y);
+                allPhotonHitsECAL2.push_back(photonHitsECAL2);
+                allPhotonInECAL2Hole.push_back(photonInECAL2Hole);
             }
 
             // Output tree keeps the hardest photon
@@ -1032,11 +1216,77 @@ int main(int argc, char **argv) {
         // Write ROOT file
         // ==================================================
 
+        // ==================================================
+        // RunInfo: one entry with everything needed to normalize this file
+        // and to know where it came from. sigma of any selection of events:
+        //   sigma_sel [ub] = sum(weight over selected events) * eventWeightToMicrobarn
+        // (unweighted: weight = +-1, factor = max|w| / N_total * conv;
+        //  weighted:   weight = McMule weight, factor = conv / N_total).
+        // Several files of the same sample: average their sigmas weighted by
+        // nTotal, i.e. use sum(sumW) / sum(nTotal) * conv.
+        // ==================================================
+
+        const double eventWeightToMicrobarn = totalEvents > 0
+            ? (weightedMode ? CONV_UB : maxWeight * CONV_UB) / totalEvents
+            : 0.0;
+
+        auto writeRunInfo = [&](TFile &f, bool negativeFile) {
+            f.cd();
+            TTree info("RunInfo", "normalization and provenance of this file (one entry)");
+            std::string sInput = inputFile, sMode = weightedMode ? "weighted" : (splitNegative ? "unweighted, negative events split off" : "unweighted, negative events dropped");
+            std::string sLabel = sampleLabel, sPieces = header.pieces, sFlavour = header.flavour;
+            std::string sParams = header.parameters, sGitrev = header.gitrev;
+            std::string sContent = negativeFile ? "negative-weight events only (weight = -1)" : (weightedMode ? "all events" : "positive-weight events (weight = +1)");
+            std::string sConverter = "lhe_to_root.cpp 2026-12-19";
+            int seedOut = mcmuleSeed, sampleOut = sampleId;
+            long long nTot = totalEvents, nNeg = negativeEvents, nAcc = acceptedEvents, nAccNeg = acceptedNegativeEvents;
+            unsigned long long rngSeed = seed;
+            double xiOut = xiCut, epsOut = photonCutMeV, sOut = header.s, ebeam = Ebeam;
+            double xsec = header.xsecup, xerr = header.xerrup, xmax = header.xmaxup;
+            double sw = sumW, saw = sumAbsW, sw2 = sumW2, mw = maxWeight, conv = CONV_UB;
+            double sig = sigmaUb, sigErr = sigmaErrUb, perEvent = eventWeightToMicrobarn;
+            info.Branch("inputFile", &sInput);
+            info.Branch("content", &sContent);
+            info.Branch("mode", &sMode);
+            info.Branch("sample", &sampleOut);
+            info.Branch("sampleLabel", &sLabel);
+            info.Branch("mcmuleSeed", &seedOut);
+            info.Branch("xiCut", &xiOut);
+            info.Branch("photonCutMeV", &epsOut);
+            info.Branch("nominalBeamEnergyGeV", &ebeam);
+            info.Branch("pieces", &sPieces);
+            info.Branch("flavour", &sFlavour);
+            info.Branch("mcmuleParameters", &sParams);
+            info.Branch("mcmuleGitrev", &sGitrev);
+            info.Branch("sMeV2", &sOut);
+            info.Branch("lheXSECUP", &xsec);
+            info.Branch("lheXERRUP", &xerr);
+            info.Branch("lheXMAXUP", &xmax);
+            info.Branch("nTotal", &nTot);
+            info.Branch("nNegative", &nNeg);
+            info.Branch("sumW", &sw);
+            info.Branch("sumAbsW", &saw);
+            info.Branch("sumW2", &sw2);
+            info.Branch("maxAbsW", &mw);
+            info.Branch("convMeV2ToMicrobarn", &conv);
+            info.Branch("sigmaMicrobarn", &sig);
+            info.Branch("sigmaErrMicrobarn", &sigErr);
+            info.Branch("eventWeightToMicrobarn", &perEvent);
+            info.Branch("nWrittenPositive", &nAcc);
+            info.Branch("nWrittenNegative", &nAccNeg);
+            info.Branch("unweightingSeed", &rngSeed);
+            info.Branch("converter", &sConverter);
+            info.Fill();
+            info.Write();
+        };
+
         outfile.cd();
 
         tree.Write();
 
         photonTree.Write();
+
+        writeRunInfo(outfile, false);
 
         outfile.Close();
 
@@ -1044,6 +1294,7 @@ int main(int argc, char **argv) {
             negOutfile->cd();
             negTree->Write();
             negPhotonTree->Write();
+            writeRunInfo(*negOutfile, true);
             negOutfile->Close();
         }
 
@@ -1074,6 +1325,10 @@ int main(int argc, char **argv) {
             << negativeEvents << "\n"
             << "Maximum |weight|: "
             << maxWeight << "\n"
+            << "McMule seed: " << mcmuleSeed << ", xi_c: " << xiCut
+            << ", photon cut [MeV]: " << photonCutMeV << ", sample: " << sampleId << " (" << sampleLabel << ")\n"
+            << "Cross section of this file: " << sigmaUb << " +- " << sigmaErrUb << " ub\n"
+            << "Event weight -> ub: " << eventWeightToMicrobarn << "\n"
             << (weightedMode ? "Weighted events written: "
                              : "Unweighted events written: ")
             << acceptedEvents << "\n";
