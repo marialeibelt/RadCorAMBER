@@ -157,14 +157,18 @@ def draw(runs, events, sig, ratio=False):
     xax.set_xlim(lo, hi)
     for a in (ax, ar) if ratio else (ax,):
         a.grid(True, alpha=0.7, lw=0.9)
-    # sigma and events per decade of the reference run (smallest xi_c), like the bands in the NLO0 spectrum plot
-    ax.set_ylim(0, 1.7 * yscale)
+    # y range: all curves complete, including the noise spikes below xi_c (nothing clipped, Maria 19.12.)
+    ymax = 1.05 * max(np.max(r["y"]) for r in runs) * yscale
+    ax.set_ylim(0, ymax)
+    # sigma and events per decade, vertical at the bottom like in the NLO0 spectrum plot. Taken from the run with the
+    # smallest xi_c only (not averaged): its xi_c * 100.5 GeV = 1 eV lies below the whole axis, so there it has real
+    # photons only (no counter-events in the spectrum) and is the smoothest; above their xi_c all runs agree anyway.
     for k in range(int(np.ceil(lo)), int(np.floor(hi))):
         m = (ref["x"] >= k) & (ref["x"] < k + 1)
         sd = np.sum(ref["y"][m]) * (ref["x"][1] - ref["x"][0])        # ub in this decade
-        ax.text(k + 0.5, 1.6 * yscale, f"{sd * N_TOT / sig / 1e3:.1f}k\n{sd:.3f} µb", ha="center", va="center",
-                fontsize=10.5, color="#333333", linespacing=1.15, zorder=6,
-                bbox=dict(facecolor="white", edgecolor="none", alpha=0.85, pad=1.5))
+        ax.text(k + 0.5, 0.03 * ymax, f"{sd * N_TOT / sig / 1e3:.1f}k events\n{sd:.3f} µb", ha="center", va="bottom",
+                rotation=90, fontsize=13, color="#333333", linespacing=1.3, zorder=5,
+                bbox=dict(facecolor="white", edgecolor="none", alpha=0.7, pad=1.5))
     # energies on the top axis ("the plot has no end at the top", Maria 19.12.)
     topx = ax.secondary_xaxis("top", functions=(lambda v: v, lambda v: v))
     ks = [k for k in range(-6, 6) if lo <= k <= hi]
@@ -178,7 +182,7 @@ def draw(runs, events, sig, ratio=False):
     a_uf.grid(True, axis="y", alpha=0.7, lw=0.9)
 
     # legend: "xi_c * 100.5 GeV" first, then ascending energy (smallest xi_c first)
-    ncol, fs = 2, 12
+    ncol, fs = 4, 12
     n_ent = len(runs) + 1
     nrows = -(-n_ent // ncol)
     core = [S.fmt_pow10(r["xc"]).strip("$") for r in runs]
@@ -186,15 +190,19 @@ def draw(runs, events, sig, ratio=False):
     hs = [Line2D([], [], color="gray", ls=(0, (4, 2)), lw=1.3, label=r"$\xi_c \cdot$ 100.5 GeV")]
     hs += [Line2D([], [], color=S.color_for(r["xc"] * S.E_PER_XI), lw=3,
                   label=rf"{pre[i]}(≈ {ename(r['xc'] * S.E_PER_XI)})") for i, r in enumerate(runs)]
-    ax.legend(handles=hs, title=r"$\xi_c$  (≈ $E_\gamma^{min}$ for forward photons):", ncol=ncol, loc="lower center",
-              bbox_to_anchor=(0.5, 0.02), fontsize=fs, title_fontsize=13, alignment="left",
+    ax.legend(handles=hs, title=r"R, $\xi_c$  (≈ $E_\gamma^{min}$ for forward photons);  numbers per decade: "
+              + rf"$\xi_c$ = {S.fmt_pow10(ref['xc'])}", ncol=ncol, loc="lower center",
+              bbox_to_anchor=(0.5, 1.08), fontsize=fs, title_fontsize=13, alignment="left",
               frameon=True, facecolor="white", edgecolor="#888888", framealpha=1.0)
 
     if events:
         title = rf"R piece without photon cut, all $\xi_c$ ({N_TOT / 1e6:.0f} M events, spectrum bin = {BIN} decade)"
     else:
         title = "R piece without photon cut, all $\\xi_c$ (100 GeV, 0.0316–4 mrad)"
-    fig.suptitle(title, y=0.99, fontsize=17)
+    # title above the legend (legend sits above the plot so that it hides no curve, Maria 19.12.)
+    fig.canvas.draw()
+    top = ax.get_legend().get_window_extent().transformed(fig.transFigure.inverted()).y1
+    fig.suptitle(title, y=top + 0.015, va="bottom", fontsize=17)
     out = OUT / (("19_12_R_spectrum_xi_scan_events" if events else "19_12_R_spectrum_xi_scan")
                  + ("_with_ratio" if ratio else "") + ".png")
     fig.savefig(out, bbox_inches="tight")

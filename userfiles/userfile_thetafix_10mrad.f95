@@ -10,17 +10,22 @@
 !  * R only with a real photon E_gamma(lab) > 1 MeV (= photon sample of the production, eps = 1 MeV, run with
 !    xi_c = 1e-5); this also removes all FKS counter-events (E_gamma = 0).
 !  * fixed E_mu = 100 GeV (no beam file), as the other soft-photon studies.
+!  * ring/volcano histograms three times (Maria 19.12.): all photons (> EPS), soft photons ESOFT1-ESOFT2 (1-100 MeV, where the
+!    eikonal pattern holds) and photons the ECAL can see (> EVIS = 200 MeV). The first test run showed that ~85 % of the cross
+!    section has E_gamma > 10 GeV (radiative tail at fixed angle), which would hide the soft-photon rings.
 ! The 3 mrad run uses userfile_thetafix_3mrad.f95 = this file with TH0 = 3 mrad.
 module user
   use mcmule
   implicit none
 
-  integer, parameter :: nrq = 14
+  integer, parameter :: nrq = 24
   integer, parameter :: nrbins = 400
 
   real(kind=prec), parameter :: TH0 = 10.e-3_prec      ! fixed muon angle [rad]
   real(kind=prec), parameter :: DTH = 0.1e-3_prec      ! half width of the window [rad]
   real(kind=prec), parameter :: EPS = 1._prec          ! photon cut [MeV]
+  real(kind=prec), parameter :: ESOFT1 = 1._prec, ESOFT2 = 100._prec   ! soft band [MeV]
+  real(kind=prec), parameter :: EVIS = 200._prec       ! "visible in the ECAL" [MeV]
 
   real(kind=prec), parameter :: min_val(nrq) = (/ &
     TH0-DTH, 0._prec, 0._prec, 0._prec, -pi, &           ! th3[rad], Emu[MeV], th5[rad], Eph[MeV], phi5rel[rad]
@@ -28,14 +33,18 @@ module user
     0._prec, &                                           ! th35[rad] (photon - outgoing muon)
     0.5_prec*(TH0*1.e5_prec)**2, &                       ! Qsq [MeV^2]  (~ (p*TH0)^2)
     0._prec, -6._prec, -6._prec, &                       ! log10: Eph[MeV], th5[rad], th35[rad]
-    0._prec /)                                           ! r5 = radial distance photon - beam axis at ECAL2 [m]
+    0._prec, &                                           ! r5 = radial distance photon - beam axis at ECAL2 [m]
+    0._prec, -5.e-3_prec, -5.e-3_prec, 0._prec, 0._prec, &   ! soft:    th5, th5x, th5xslice, th35, r5
+    0._prec, -5.e-3_prec, -5.e-3_prec, 0._prec, 0._prec /)   ! visible: th5, th5x, th5xslice, th35, r5
   real(kind=prec), parameter :: max_val(nrq) = (/ &
     TH0+DTH, 101.e3_prec, 2._prec*TH0, 101.e3_prec, pi, &
     TH0+5.e-3_prec, 5.e-3_prec, TH0+5.e-3_prec, &
     10.e-3_prec, &
     1.5_prec*(TH0*1.e5_prec)**2, &
     5.1_prec, -1._prec, -1._prec, &
-    36.452_prec*2._prec*TH0 /)
+    36.452_prec*2._prec*TH0, &
+    2._prec*TH0, TH0+5.e-3_prec, TH0+5.e-3_prec, 10.e-3_prec, 36.452_prec*2._prec*TH0, &
+    2._prec*TH0, TH0+5.e-3_prec, TH0+5.e-3_prec, 10.e-3_prec, 36.452_prec*2._prec*TH0 /)
 
   integer :: userdim = 0
   integer :: namesLen = 12
@@ -55,6 +64,7 @@ module user
     print*, " * theta_mu' window [mrad]: ", 1.e3_prec*(TH0-DTH), " - ", 1.e3_prec*(TH0+DTH)
     print*, " * no phi cut; photon angles also in the frame rotated to phi_mu' = 0"
     print*, " * PHOTON CUT: E_gamma(lab) > ", EPS, " MeV (R only)"
+    print*, " * extra histograms: soft ", ESOFT1, "-", ESOFT2, " MeV, visible > ", EVIS, " MeV"
     print*, " * E_mu = 100 GeV fixed, d_detec = 36.452 m"
 
     call initflavour("mu-p", Mmu**2+Mproton**2+2*Mproton*100.e3)
@@ -68,6 +78,7 @@ module user
     real(kind=prec) :: px5r,py5r,th5x,th5y,th5x_slice
     real(kind=prec) :: Qsq,th35,cross35(3),r5
     real(kind=prec) :: logEph,logth5,logth35
+    real(kind=prec) :: band(5), soft(5), vis(5)
     real(kind=prec), parameter :: d_detec = 36.452_prec   ! target (z = -3.2 m) -> ECAL2 (z = 33.252 m)
     real(kind=prec), parameter :: slice = 0.3e-3_prec     ! |th5y| < slice for th5xslice [rad]
     real(kind=prec) :: quant(nr_q)
@@ -151,6 +162,37 @@ module user
     quant(13) = logth35
     names(14) = 'r5'
     quant(14) = r5
+
+    ! same ring/volcano quantities for two photon-energy bands; outside the band -> -1 (underflow)
+    band = (/ th5, th5x, th5x_slice, th35, r5 /)
+    soft = -1._prec
+    vis  = -1._prec
+    if ((Eph .ge. ESOFT1) .and. (Eph .lt. ESOFT2)) soft = band
+    if (Eph .ge. EVIS) vis = band
+    if (abs(th5y) >= slice) then        ! slice only for photons close to the scattering plane
+      soft(3) = -1._prec
+      vis(3)  = -1._prec
+    endif
+    names(15) = 'th5_soft'
+    quant(15) = soft(1)
+    names(16) = 'th5x_soft'
+    quant(16) = soft(2)
+    names(17) = 'th5xsl_soft'
+    quant(17) = soft(3)
+    names(18) = 'th35_soft'
+    quant(18) = soft(4)
+    names(19) = 'r5_soft'
+    quant(19) = soft(5)
+    names(20) = 'th5_vis'
+    quant(20) = vis(1)
+    names(21) = 'th5x_vis'
+    quant(21) = vis(2)
+    names(22) = 'th5xsl_vis'
+    quant(22) = vis(3)
+    names(23) = 'th35_vis'
+    quant(23) = vis(4)
+    names(24) = 'r5_vis'
+    quant(24) = vis(5)
 
   end function QUANT
 
