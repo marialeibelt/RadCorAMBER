@@ -132,6 +132,18 @@
 //        sum of the four-vectors of all mc_is_primary tracks
 //        = p_beam + p_target of the McMule event (four-momentum
 //        conservation); mc_sumout_E - M_p is the McMule beam energy.
+//   E_beam_mcmule_MC   double [GeV]  McMule beam energy = mc_sumout_E - M_p,
+//        with M_p = sqrt(E^2 - p^2) of the primary MC proton (CORAL/Geant3
+//        uses M_p = 0.93827231 GeV, McMule 0.938272088 GeV; using the track's
+//        own mass keeps lepton and hadron Q2 consistent to ~1e-11 relative).
+//   Q2_mcmule_lep_MC   double [GeV^2]  -(k - k')^2 with the McMule beam k
+//        (from mc_sumout_*) and the primary MC muon k'. This is the true
+//        leptonic Q2 of the generated event. Q2_TGEANT_MC (legacy) instead
+//        uses TGEANT's beam at the vertex, which is ~5 MeV below the McMule
+//        beam (energy loss before the vertex) and is therefore far off at
+//        small Q2 (median +47 % at Q2 ~ 2e-5 GeV^2, tested 2026-12-19).
+//   Q2_mcmule_had_MC   double [GeV^2]  2 M_p (E_p - M_p) of the primary MC
+//        proton (hadronic Q2; equals Q2_mcmule_lep_MC without a real photon).
 //
 // --- calorimeter clusters (all calorimeters; float precision as stored) ---
 //   cl_n  int
@@ -408,6 +420,7 @@ void UserEvent300(PaEvent& e)
     static int    mc_beam_flipped;
     static double mc_primvtx_x, mc_primvtx_y, mc_primvtx_z, mc_primvtx_t;
     static double mc_sumout_E, mc_sumout_px, mc_sumout_py, mc_sumout_pz;
+    static double E_beam_mcmule_MC, Q2_mcmule_lep_MC, Q2_mcmule_had_MC;
 
     // Calorimeter clusters
     static int cl_n;
@@ -905,6 +918,9 @@ void UserEvent300(PaEvent& e)
         tree->Branch("mc_sumout_px", &mc_sumout_px, "mc_sumout_px/D");
         tree->Branch("mc_sumout_py", &mc_sumout_py, "mc_sumout_py/D");
         tree->Branch("mc_sumout_pz", &mc_sumout_pz, "mc_sumout_pz/D");
+        tree->Branch("E_beam_mcmule_MC", &E_beam_mcmule_MC, "E_beam_mcmule_MC/D");
+        tree->Branch("Q2_mcmule_lep_MC", &Q2_mcmule_lep_MC, "Q2_mcmule_lep_MC/D");
+        tree->Branch("Q2_mcmule_had_MC", &Q2_mcmule_had_MC, "Q2_mcmule_had_MC/D");
 
         // Calorimeter clusters
         tree->Branch("cl_n", &cl_n, "cl_n/I");
@@ -1115,7 +1131,13 @@ void UserEvent300(PaEvent& e)
         const int beamPid = mcBeam.Pid();
 
         // Search for the primary outgoing muon: same muon PID as the beam,
-        // produced at a vertex whose incoming track is the TGEANT beam.
+        // produced at a vertex whose incoming track is the TGEANT beam, OR at
+        // the beam's own vertex of origin. With TGEANT (ROOT-file generator)
+        // input, CORAL attaches the beam and all generator particles to MC
+        // vertex 0, which has no incoming track (CsGeant3.cc ~2467-2471); the
+        // old condition alone therefore never found the muon and all
+        // *_TGEANT_MC branches were -9999 (fixed 2026-12-19).
+        const int beamVertex = mcBeam.iVertexOfOrigin();
         double bestMuonEnergy = -1.0;
 
         for (int i = 0; i < e.NMCtrack(); ++i) {
@@ -1128,7 +1150,7 @@ void UserEvent300(PaEvent& e)
             if (iv < 0) continue;
 
             const PaMCvertex& mv = e.vMCvertex(iv);
-            if (mv.iTrackOfOrigin() != iMCBeam) continue;
+            if (mv.iTrackOfOrigin() != iMCBeam && iv != beamVertex) continue;
 
             if (mc.E() > bestMuonEnergy) {
                 bestMuonEnergy = mc.E();
@@ -1201,9 +1223,13 @@ void UserEvent300(PaEvent& e)
 
         bool isPrimaryGamma = false;
 
+        // Primary photon = produced at the interaction vertex found above.
+        // Only if no such vertex was found, fall back to "vertex whose incoming
+        // track is the beam" (with TGEANT input that fallback picks beam
+        // bremsstrahlung photons instead of the generator photon; fixed 2026-12-19).
         if (iPrimaryMCVertex >= 0 && iv == iPrimaryMCVertex) {
             isPrimaryGamma = true;
-        } else if (iMCBeam >= 0) {
+        } else if (iMCBeam >= 0 && iPrimaryMCVertex < 0) {
             const PaMCvertex& mv = e.vMCvertex(iv);
             if (mv.iTrackOfOrigin() == iMCBeam) isPrimaryGamma = true;
         }
@@ -1605,10 +1631,11 @@ void UserEvent300(PaEvent& e)
     // In TGEANT -> CORAL (CsGeant3::readTgeantKine) the beam is attached to
     // MC vertex 0 (the primary vertex, which has NO incoming track) and the
     // McMule final-state particles start at the same point, so they are
-    // daughters of that same vertex. The legacy search above only accepts
-    // vertices whose incoming track is the beam and therefore finds no muon
-    // for TGEANT input; it is kept unchanged so the legacy branches are
-    // reproducible. Here both topologies are accepted.
+    // daughters of that same vertex. The legacy search above originally only
+    // accepted vertices whose incoming track is the beam and therefore found no
+    // muon for TGEANT input. Since 2026-12-19 the legacy search accepts both
+    // topologies as well (same result as here); this block is kept so the
+    // new branches do not depend on the legacy code.
     int iIntMuon = -1;
     int iIntVtx = -1;
     if (iMCBeam >= 0) {
@@ -1641,6 +1668,7 @@ void UserEvent300(PaEvent& e)
     mc_beam_flipped = 0;
     mc_primvtx_x = INVALID; mc_primvtx_y = INVALID; mc_primvtx_z = INVALID; mc_primvtx_t = INVALID;
     mc_sumout_E = INVALID; mc_sumout_px = INVALID; mc_sumout_py = INVALID; mc_sumout_pz = INVALID;
+    E_beam_mcmule_MC = INVALID; Q2_mcmule_lep_MC = INVALID; Q2_mcmule_had_MC = INVALID;
 
     for (int iv = 0; iv < mc_n_vertex; ++iv) {
         const PaMCvertex& mv = e.vMCvertex(iv);
@@ -1730,6 +1758,28 @@ void UserEvent300(PaEvent& e)
         mc_sumout_px = sumPx;
         mc_sumout_py = sumPy;
         mc_sumout_pz = sumPz;
+
+        // True McMule kinematics: the target proton is at rest, so the McMule
+        // beam is the summed final state minus (M_p, 0, 0, 0).
+        int iProton = -1;
+        for (int i = 0; i < (int)mc_pdg.size(); ++i) {
+            if (mc_pdg[i] == 2212 && mc_is_primary[i]) { iProton = i; break; }
+        }
+        if (iProton >= 0) {
+            const double Ep = mc_E[iProton];
+            const double pp2 = mc_px[iProton]*mc_px[iProton]
+                             + mc_py[iProton]*mc_py[iProton]
+                             + mc_pz[iProton]*mc_pz[iProton];
+            const double Mp = std::sqrt(Ep*Ep - pp2);
+            E_beam_mcmule_MC = sumE - Mp;
+            Q2_mcmule_had_MC = 2.0 * Mp * (Ep - Mp);
+            if (iIntMuon >= 0) {
+                const TLorentzVector k(sumPx, sumPy, sumPz, sumE - Mp);
+                const TLorentzVector kp(mc_px[iIntMuon], mc_py[iIntMuon],
+                                        mc_pz[iIntMuon], mc_E[iIntMuon]);
+                Q2_mcmule_lep_MC = -(k - kp).M2();
+            }
+        }
     }
 
     if (iMCBeam >= 0) {
