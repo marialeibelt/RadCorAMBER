@@ -533,3 +533,48 @@ aelteren Laeufen; ξ_c = 10⁻⁵, 10⁻⁸, 10⁻¹⁰, 10⁻¹¹ fertig 16.12.
 - Mehrere Integrationsjobs ohne Warten abschicken: `commands/submit_mcmule_gen4vecs_env.sh` mit
   `qsub -v USERFILE=…,OUTPUTFOLDER=… commands/submit_mcmule_gen4vecs_env.sh` (aus einer Login-Shell, damit gfortran aus spack mitkommt).
 - VEGAS-χ² in AMBER-Kinematik: alte Laeufe hatten 25 × 20 M + 50 × 80 M Punkte pro Piece; mehr Punkte senken χ² nicht.
+
+
+## TGEANT-Rechenzeit: 96 % gehen in die TPC-Wellenformen (Zeittest 19.12., Claude)
+
+**Aufbau:** dieselben 200 Events (`part_10_…_seed10009_batch0_1000.root`, Seed 12345) mehrmals durch TGEANT, jedes Mal ein
+Schalter anders; Kopien von `settings_Mary_root.xml` und `alignment_prm.xml` im Scratch, Produktion unveraendert. Lokal auf themis
+(dort 0.99 s/Event, auf dem Cluster 1.58 s/Event; gemessen sind nur die **Verhaeltnisse**). Laufzeit-Rauschen: 3 Basislaeufe 0.4 %.
+
+| Variante | Zeit relativ | Ausgabe .tgeant.gz pro Event |
+|---|---|---|
+| Basis (wie Produktion) | 1.00 | 141 kB |
+| `readoutEveryPad=false` (nur Pads mit Signal auslesen) | **0.066** | 10.6 kB |
+| `simulateElectronicNoise=false` | 1.00 | 13.4 kB |
+| `generatePadResponse=false` (gar keine Wellenformen) | 0.041 | 5.9 kB |
+| ohne Pileup | 1.78 (langsamer!) | 125 kB |
+| Gflash / Kalorimeter-Cuts ×4 / globaler Cut 100 m | 0.986 / 0.984 / 0.978 | ~140 kB |
+| `saveASCII=false` (Schreiben) | 0.948 (inkl. Schreiben) | keine Datei |
+
+**Was eine TPC-Wellenform ist (Quelle: TGEANT-Code):**
+- Die TPC hat 2 Driftzellen × 64 Pads = 128 Pads (`T4TPCPadPlaneImplementations.hh` 871–905).
+- Fuer jedes ausgelesene Pad tastet TGEANT den induzierten Strom alle 40 ns ab (`T4AnalyseTPCPads.hh:51`). Mit Pileup ist das
+  Zeitfenster durch das Pileup-Gate festgelegt: 2692 Werte ≈ 107.7 µs pro Pad.
+- Dann wird gemessenes Elektronikrauschen addiert (zufaelliges Event aus `Noise_File.txt`, 4999 × 2692), das Signal mit der
+  Antwort der Elektronik gefaltet (FFT-Faltung mit ROOT `TF1Convolution`, `T4TPCShaping.cc` 110–160) und in ADC-Werte digitalisiert.
+- Diese Faltung, 128-mal pro Event, ist der teure Teil. Mit `readoutEveryPad=true` passiert das fuer **alle** 128 Pads, auch fuer
+  die ~125, auf die gar nichts trifft (dort nur Rauschen). Basis: 1.71 MB/Event unkomprimiert, davon 98.9 % Wellenformen.
+- Mit `readoutEveryPad=false` bleiben ~3 Wellenformen pro Event: die zentralen Pads (Strahl/Pileup-Myonen, in allen Events) und die
+  Pads des Rueckstossprotons – volle Laenge, mit Rauschen. Verloren gehen nur die reinen Rausch-Wellenformen der leeren Pads.
+- Die TPC-Physik selbst (Ionisation, Drift, Signal) bleibt in allen Varianten ausser `generatePadResponse=false` erhalten.
+
+**Benutzt CORAL die Wellenformen?** Gelesen ja, die Amplituden aber nicht: pro Wellenform ein „Cluster“ in der Padmitte zur Zeit
+des ersten Samples, ohne Schwelle (`CsActiveTargetGasH2Detector.cc` 61–116). Mit `readoutEveryPad=true` bekommt CORAL also
+jedes Event 128 TPC-Cluster, meist aus reinen Rausch-Pads; die TPC ist im Tracking nicht abgeschaltet (`PRM_MC.opt` 221, 247–248).
+PHAST `u300` nutzt keine TPC-Daten. **Nicht gemessen:** ob diese Cluster Spuren/Vertices aendern und wie viel CORAL-Zeit sie kosten.
+
+## Strahlrichtung am Vertex: Vielfachstreuung, kein Magnet (19.12., Claude)
+
+- McMule erzeugt den Strahl exakt entlang +z. TGEANT rechnet den Startpunkt (z = −8000 mm) geradlinig zurueck, ohne Magnetfeld
+  (`T4Extrapolate.cc:31`), und Geant4 fliegt den Strahl dann durch das Material bis zum Vertex.
+- Am Vertex (1000 Pilot-Events): Neigung in x und y symmetrisch, Mittelwert −1.4 / +1.8 µrad (≈ 0), rms 44 µrad in beiden
+  Richtungen; die Ablenkung waechst mit der Vertex-Position (Median 32 µrad bei z ≈ −355 cm, 42 µrad bei z ≈ −300 cm).
+  Ein Magnet wuerde in **eine** Richtung ablenken (Mittelwert ≠ 0, nur in der Biegeebene). Symmetrisch und mit der
+  durchflogenen Materialmenge wachsend = Vielfachstreuung.
+- TGEANT setzt den McMule-Endzustand unrotiert ein (relativ zu +z). Der simulierte Streuwinkel relativ zum tatsaechlichen Strahl ist
+  daher nicht der von McMule erzeugte → Frage an Jan (KW52 Punkt 2).
