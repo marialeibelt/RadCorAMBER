@@ -491,6 +491,31 @@ aelteren Laeufen; ξ_c = 10⁻⁵, 10⁻⁸, 10⁻¹⁰, 10⁻¹¹ fertig 16.12.
   Wirkungsquerschnitt (∝ 1/Q⁴) viel groesser → der „radiative Schwanz“ dominiert. Die Eikonal-Ringe sind nur bei weichen Photonen
   (≲ 100 MeV, hier ~8 %) zu erwarten → fuer die Ring-Plots nach Photonenergie trennen (Vorschlag an Maria, s. ToDo 13).
 
+## Photonringe: warum „Eikonal“-Ringe, was harte Photonen machen, welches θ_μ' (19.12.)
+
+- **Weiche Photonen (Eikonal-Ringe):** Ein weiches Photon aendert die Kinematik nicht → |M_{n+1}|² = Eikonalfaktor × |M_Born|². Der
+  Eikonalfaktor haengt nur von den Richtungen der Myon-Linien ab (`pre/eikonal.f95`, EIKMM): je Linie ein geboosteter Hertz-Dipol
+  (∝ sin²θ/(1−β cosθ)², Maximum bei θ ≈ 1/γ, Krater genau in Flugrichtung; Formel noch in Jackson Kap. 15 nachpruefen) plus
+  Interferenz zwischen einlaufender und auslaufender Linie. Deshalb ist das Muster universell und unabhaengig von der Photonenergie –
+  das sind die Ringe, die die Nebenstudie zeigen soll.
+- **Harte Photonen:** Sie fliegen ebenfalls bevorzugt in Richtung der strahlenden Linie (die kollinearen Pole 1/(p·k) bleiben), aber
+  (a) die Faktorisierung gilt nicht mehr → die Winkelform aendert sich (der Krater kann sich fuellen), und (b) das Gewicht der beiden
+  Ringe verschiebt sich: strahlt das **einlaufende** Myon hart ab, trifft es mit weniger Energie auf; bei festem θ_μ' ist dann
+  Q² ≈ E·E'·θ² kleiner und σ ∝ 1/Q⁴ viel groesser → harte Photonen sammeln sich um die **Strahlachse**, der Ring um das auslaufende
+  Myon wird schwach. Passt zum Testlauf (85 % bei E_γ > 10 GeV); die genaue Winkelform zeigt erst der volle Lauf (Plausibilitaet,
+  nicht geprueft). Deshalb werden die Ring-Histogramme dreifach gefuellt: alle / 1–100 MeV / > 200 MeV.
+- **Welches θ_μ':** Jeder Ring hat Maxima bei ±1/γ ≈ ±1.06 mrad um seine Linie (E' ≈ E bei weichem Photon). Bei **10 mrad ≈ 9/γ**
+  sind die Doppelhoecker bei ±1.06 und 10 ± 1.06 mrad klar getrennt; bei **3 mrad ≈ 2.8/γ** fliessen die inneren Hoecker (1.06 und
+  1.94 mrad) ineinander – genau der gewollte Kontrast. Optional ein Zwischenpunkt **5 mrad** (Uebergang; gleiche Rechenzeit, σ ∝ 1/θ⁴
+  → 16× mehr als bei 10 mrad). Noch zu pruefen: liegen die Ringe bei 10 mrad (≈ 36 cm von der Achse am ECAL2) im ECAL2?
+
+## σ_R(ξ_c) ohne Photon-Cut: exakt linear in log ξ_c (19.12.)
+
+- Plot `19_12_sigmaR_vs_xic.png` (`Code/plot_R_spectrum_xi_scan.py`): σ_R faellt um **0.6924 ± 0.0002 µb pro Dekade ξ_c**
+  (= 18.5k Events bei 700 M), χ²/ndf = 12.0/8, von ξ_c = 10⁻¹¹ (8.18 µb) bis 10⁻² (1.95 µb). Genau um diesen Betrag waechst NLO0.
+- Das Spektrum E_γ > 0 ist oberhalb von ξ_c fuer alle Laeufe gleich (`19_12_R_spectrum_xi_scan*.png`) → die gesamte Aenderung steckt
+  in den Gegen-Events bei E_γ = 0. Die Steigung ist die Eikonal-Rate pro Dekade (dσ/dlog₁₀E_γ ≈ 0.69 µb im flachen Teil des Spektrums).
+
 ## Trees nach jedem Schritt: Normierung mitschreiben (19.12.)
 
 - Ein Event aus der Eventgenerierung ist ein Eintrag mit Gewicht ±1. Um Event-Zahlen in µb umzurechnen oder Photon-, Rest- und
