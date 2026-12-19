@@ -470,6 +470,37 @@ aelteren Laeufen; ξ_c = 10⁻⁵, 10⁻⁸, 10⁻¹⁰, 10⁻¹¹ fertig 16.12.
   TGEANT warnt selbst bei Hit-Fenstern < 500 ns, weil Teilchen ~200 ns durch den Aufbau brauchen (`T4SensitiveDetector.cc` Z. 74–77).
 - Machbar: 16 min + 144 MB pro 1000 Events → 700 M: ~190,000 CPU-h. Martins Variante (Absorber aus) mit 104 µs: ~6 h/Batch → ~4.2 Mio CPU-h.
 
+## Nebenstudie festes θ_μ' (10 mrad / 3 mrad): Fenster, Drehung, erster Test (19.12.)
+
+- **Warum ein Fenster und kein exakt fester Winkel:** McMule wuerfelt Phasenraumpunkte und integriert ueber sie; im Userfile kann man
+  nur Punkte wegschneiden, keinen Endzustandswinkel einstellen. Ein exakt fester Winkel ist ein Bereich der Breite null → kein Punkt
+  faellt hinein, Integral = 0. „Fest“ heisst in einer MC-Rechnung: ein Fenster, das schmal gegen die relevante Skala ist. Hier ist das
+  1/γ = 1.06 mrad (Breite des Abstrahlkegels) → **10 ± 0.1 mrad** verschmiert die Ringe nicht. (Wirklich exakt ginge nur durch Umschreiben
+  des Phasenraum-Generators `PSX3_FKS` samt Jacobi-Determinante – nicht sinnvoll.)
+- **Warum man um die Strahlachse drehen darf (statt φ-Fenster):** Strahl entlang z, unpolarisiert, auf McMule-Ebene kein Detektor →
+  nichts zeichnet eine Richtung senkrecht zum Strahl aus. Ein Event mit Myon bei φ = 1.3 rad ist physikalisch dasselbe wie das um −1.3 rad
+  gedrehte Event mit Myon bei φ = 0 (Myon **und** Photon zusammen gedreht). Statt nur die Myonen mit |φ| < 0.05 zu behalten (1.6 % des
+  Rings), dreht man jedes Event so, dass sein Myon bei φ = 0 liegt → alle Events liegen „im Fenster“, φ ist exakt statt ±0.05.
+  Gleiches Bild wie mit φ-Fenster, ohne Verlust. **Grenze:** gilt nur, solange nichts die Symmetrie bricht. Im Detektor (SM2 lenkt
+  horizontal ab, ECAL2-Loch nicht zentriert) nicht mehr → fuer TGEANT die McMule-Events **vor** TGEANT drehen (dann landen alle Myonen am
+  selben Ort), nie danach. Ungedreht (`th5`, `r5`) = Vulkan, gedreht (`th5x`, `th5y`) = Ringe/Doppelhoecker – aus demselben Lauf.
+- Userfiles: `userfiles/userfile_thetafix_10mrad.f95`, `userfile_thetafix_3mrad.f95` (nur R, E_γ > 1 MeV, ξ_c = 10⁻⁵, 100 GeV fest).
+- **Erster Test (19.12., 10 mrad, winzige Statistik, nur Kontrolle):** σ_R(E_γ > 1 MeV, 9.9–10.1 mrad) = 7.3·10⁻⁴ µb. Davon
+  **~85 % mit E_γ > 10 GeV**, 74 % der Myonen mit E_μ' < 50 GeV, 74 % mit Q² < 0.5 GeV² (statt (p·θ)² ≈ 1 GeV²). Deutung (plausibel,
+  nicht geprueft): bei festem Winkel gilt Q² ≈ E·E'·θ²; strahlt das Myon den groessten Teil seiner Energie ab, wird Q² viel kleiner und der
+  Wirkungsquerschnitt (∝ 1/Q⁴) viel groesser → der „radiative Schwanz“ dominiert. Die Eikonal-Ringe sind nur bei weichen Photonen
+  (≲ 100 MeV, hier ~8 %) zu erwarten → fuer die Ring-Plots nach Photonenergie trennen (Vorschlag an Maria, s. ToDo 13).
+
+## Trees nach jedem Schritt: Normierung mitschreiben (19.12.)
+
+- Ein Event aus der Eventgenerierung ist ein Eintrag mit Gewicht ±1. Um Event-Zahlen in µb umzurechnen oder Photon-, Rest- und
+  Negativ-Sample im richtigen Verhaeltnis zu addieren, braucht man **σ pro Event** jedes Samples (Photon-Sample ~4 µb, Rest-Sample
+  ~26,203 µb bei ε = 1 MeV). Heute steht die Normierung (max|w|, Zahl akzeptierter Events) nur in `lhe_to_root.log`, das bei jedem Lauf
+  ueberschrieben wird.
+- **Beruecksichtigt (Plan, Maria 19.12. einverstanden):** in jede ROOT-Datei ein kleiner Info-Tree mit σ des Pieces, Zahl der Events,
+  ξ_c, ε, Photon-Modus, Seed, max|w|; dazu Sample-Flag und eindeutige Event-ID pro Event, damit die Zuordnung ueber TGEANT und PHAST
+  hinweg erhalten bleibt (Details ToDo 11).
+
 ## Technisches
 
 - `pymule create` schreibt bei NLO0 auch im nicht-interaktiven Modus ξ = 1.0 ins Menue → immer von Hand korrigieren.

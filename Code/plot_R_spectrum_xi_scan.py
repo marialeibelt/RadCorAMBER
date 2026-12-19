@@ -9,7 +9,8 @@ poorly (real event + counter-event ~ 0), so the curves get noisy there.
 Left panel: underflow bin of the histogram = everything below 0.1 keV, i.e. the real photons < 0.1 keV AND all
 counter-events (E_gamma = 0). This is the part that really depends on xi_c.
 Right: spectrum (native binning 0.018 decade, rebinned by REBIN), dashed vertical line = xi_c * 100.5 GeV.
-Bottom: ratio to the run with the smallest xi_c (most precise everywhere).
+Optional bottom panel (*_with_ratio.png): ratio to the run with the smallest xi_c (most precise everywhere).
+Text: sigma and expected events per decade of that run; left: value of the bin < 0.1 keV per xi_c.
 
 Two versions (Maria 19.12.):
 - ub per decade                                  -> 19_12_R_spectrum_xi_scan.png
@@ -95,66 +96,84 @@ def aligned_labels(fig, labels_core, ncol, positions, nrows, fontsize):
     return pre
 
 
-def draw(runs, events, sig):
+def draw(runs, events, sig, ratio=False):
     ref = runs[0]                                     # smallest xi_c = reference
     to_n = N_TOT / sig
     yscale = BIN * to_n if events else 1.0            # ub/decade -> events per BIN decades
     uscale = to_n if events else 1.0                  # ub -> events
 
-    fig = plt.figure(figsize=(15, 10.5))
-    gs = fig.add_gridspec(2, 2, width_ratios=[1, 6], height_ratios=[3, 1.2], wspace=0.42, hspace=0.06)
-    a_uf = fig.add_subplot(gs[0, 0])
-    ax = fig.add_subplot(gs[0, 1])
-    ar = fig.add_subplot(gs[1, 1], sharex=ax)
+    if ratio:
+        fig = plt.figure(figsize=(16, 10.5))
+        gs = fig.add_gridspec(2, 2, width_ratios=[1.7, 6], height_ratios=[3, 1.2], wspace=0.32, hspace=0.06)
+        a_uf = fig.add_subplot(gs[0, 0])
+        ax = fig.add_subplot(gs[0, 1])
+        ar = fig.add_subplot(gs[1, 1], sharex=ax)
+    else:
+        fig = plt.figure(figsize=(16, 8.5))
+        gs = fig.add_gridspec(1, 2, width_ratios=[1.7, 6], wspace=0.32)
+        a_uf = fig.add_subplot(gs[0, 0])
+        ax = fig.add_subplot(gs[0, 1])
+        ar = None
+    xax = ar if ratio else ax                         # axis that carries the x label
 
     # drawing order (Maria 19.12.): largest xi_c first (bottom), smallest xi_c last (on top); dashed lines above all
     for r in reversed(runs):
         c = S.color_for(r["xc"] * S.E_PER_XI)
         ax.step(r["x"], r["y"] * yscale, where="mid", color=c, lw=1.6, zorder=2)
         ex = np.log10(r["xc"] * S.E_PER_XI)
-        for a in (ax, ar):
+        for a in (ax, ar) if ratio else (ax,):
             a.axvline(ex, color=c, ls=(0, (4, 2)), lw=1.3, zorder=4)
-        if r is not ref:
+        if ratio and r is not ref:
             with np.errstate(divide="ignore", invalid="ignore"):
-                ratio = r["y"] / ref["y"]
-                rerr = np.abs(ratio) * np.hypot(r["e"] / r["y"], ref["e"] / ref["y"])
-            ar.errorbar(r["x"], ratio, yerr=rerr, fmt="none", ecolor=c, elinewidth=0.8, alpha=0.6)
-            ar.step(r["x"], ratio, where="mid", color=c, lw=1.2)
+                rat = r["y"] / ref["y"]
+                rerr = np.abs(rat) * np.hypot(r["e"] / r["y"], ref["e"] / ref["y"])
+            ar.errorbar(r["x"], rat, yerr=rerr, fmt="none", ecolor=c, elinewidth=0.8, alpha=0.6)
+            ar.step(r["x"], rat, where="mid", color=c, lw=1.2)
         v, err = r["uf"]
-        a_uf.hlines(v * uscale, -0.4, 0.4, color=c, lw=3)
+        a_uf.hlines(v * uscale, -0.5, -0.05, color=c, lw=3)
         if err > 0:
-            a_uf.add_patch(plt.Rectangle((-0.4, (v - err) * uscale), 0.8, 2 * err * uscale, color=c, alpha=0.25, lw=0))
+            a_uf.add_patch(plt.Rectangle((-0.5, (v - err) * uscale), 0.45, 2 * err * uscale, color=c, alpha=0.25, lw=0))
+        a_uf.text(0.0, v * uscale, f"{v * N_TOT / sig / 1e3:+.1f}k events\n{v:+.3f} µb", va="center", ha="left",
+                  fontsize=10, color=c, linespacing=1.1)
 
-    ax.set_ylim(0, 1.45 * yscale)
     if events:
-        ax.set_ylabel(rf"events per {BIN} decade ({N_TOT / 1e6:.0f} M events)")
+        ax.set_ylabel("events per bin")
         ax.yaxis.set_major_formatter(mticker.FuncFormatter(lambda v, _: f"{v / 1e3:.1f}k"))
-        a_uf.set_ylabel("events in this bin")
+        a_uf.set_ylabel("events")
         a_uf.yaxis.set_major_formatter(mticker.FuncFormatter(lambda v, _: f"{v / 1e3:.0f}k"))
     else:
         ax.set_ylabel(r"$d\sigma_R/d\log_{10}E_\gamma^{\mathrm{lab}}$ [$\mu$b / decade]")
-        a_uf.set_ylabel(r"$\sigma_R$ in this bin [$\mu$b]")
-    ax.tick_params(labelbottom=False)
+        a_uf.set_ylabel(r"$\sigma_R$ [$\mu$b]")
     ax.spines["top"].set_visible(True)
     ax.spines["right"].set_visible(True)
-    ar.spines["right"].set_visible(True)
-    ar.axhline(1, color="k", lw=0.8)
-    ar.set_ylim(0.8, 1.2)
-    ar.set_ylabel(rf"ratio to {S.fmt_pow10(ref['xc'])}")
-    ar.set_xlabel(r"$\log_{10}(E_\gamma^{\mathrm{lab}}$ / MeV)")
+    if ratio:
+        ax.tick_params(labelbottom=False)
+        ar.spines["right"].set_visible(True)
+        ar.axhline(1, color="k", lw=0.8)
+        ar.set_ylim(0.8, 1.2)
+        ar.set_ylabel(rf"ratio to $\xi_c$ = {S.fmt_pow10(ref['xc'])}", fontsize=15)
+    xax.set_xlabel(r"$\log_{10}(E_\gamma^{\mathrm{lab}}$ / MeV)")
     lo, hi = ref["x"][0] - 0.1, ref["x"][-1] + 0.1
-    ar.set_xlim(lo, hi)
-    for a in (ax, ar):
+    xax.set_xlim(lo, hi)
+    for a in (ax, ar) if ratio else (ax,):
         a.grid(True, alpha=0.7, lw=0.9)
+    # sigma and events per decade of the reference run (smallest xi_c), like the bands in the NLO0 spectrum plot
+    ax.set_ylim(0, 1.7 * yscale)
+    for k in range(int(np.ceil(lo)), int(np.floor(hi))):
+        m = (ref["x"] >= k) & (ref["x"] < k + 1)
+        sd = np.sum(ref["y"][m]) * (ref["x"][1] - ref["x"][0])        # ub in this decade
+        ax.text(k + 0.5, 1.6 * yscale, f"{sd * N_TOT / sig / 1e3:.1f}k\n{sd:.3f} µb", ha="center", va="center",
+                fontsize=10.5, color="#333333", linespacing=1.15, zorder=6,
+                bbox=dict(facecolor="white", edgecolor="none", alpha=0.85, pad=1.5))
     # energies on the top axis ("the plot has no end at the top", Maria 19.12.)
     topx = ax.secondary_xaxis("top", functions=(lambda v: v, lambda v: v))
     ks = [k for k in range(-6, 6) if lo <= k <= hi]
     topx.set_xticks(ks)
     topx.set_xticklabels([ename(10.0 ** k) for k in ks], fontsize=14)
 
-    a_uf.set_xlim(-0.6, 0.6)
-    a_uf.set_xticks([0])
-    a_uf.set_xticklabels([r"$E_\gamma$ < 0.1 keV" "\n" "(incl. counter-" "\n" "events at 0)"], fontsize=12)
+    a_uf.set_xlim(-0.6, 1.05)
+    a_uf.set_xticks([-0.275])
+    a_uf.set_xticklabels([r"$E_\gamma^{\mathrm{lab}}$ < 0.1 keV" "\n" "(incl. counter-" "\n" r"events, $E_\gamma$ = 0)"], fontsize=12)
     a_uf.axhline(0, color="k", lw=0.8)
     a_uf.grid(True, axis="y", alpha=0.7, lw=0.9)
 
@@ -171,11 +190,13 @@ def draw(runs, events, sig):
               bbox_to_anchor=(0.5, 0.02), fontsize=fs, title_fontsize=13, alignment="left",
               frameon=True, facecolor="white", edgecolor="#888888", framealpha=1.0)
 
-    title = "R piece without photon cut, all $\\xi_c$ (100 GeV, 0.0316–4 mrad)"
     if events:
-        title += f", {N_TOT / 1e6:.0f} M events"
+        title = rf"R piece without photon cut, all $\xi_c$ ({N_TOT / 1e6:.0f} M events, spectrum bin = {BIN} decade)"
+    else:
+        title = "R piece without photon cut, all $\\xi_c$ (100 GeV, 0.0316–4 mrad)"
     fig.suptitle(title, y=0.99, fontsize=17)
-    out = OUT / ("19_12_R_spectrum_xi_scan_events.png" if events else "19_12_R_spectrum_xi_scan.png")
+    out = OUT / (("19_12_R_spectrum_xi_scan_events" if events else "19_12_R_spectrum_xi_scan")
+                 + ("_with_ratio" if ratio else "") + ".png")
     fig.savefig(out, bbox_inches="tight")
     plt.close(fig)
     print(f"Saved {out}")
@@ -186,7 +207,8 @@ def main():
     runs = load()
     sig = S.value(S.XI_RUNS[0][1], "mp2mpNLO0", "mp2mpR")[0]       # sigma_NLO (xi_c = 1)
     for events in (False, True):
-        draw(runs, events, sig)
+        for ratio in (False, True):
+            draw(runs, events, sig, ratio)
     for r in runs:
         print(f"xi_c {r['xc']:8.0e}  {r['run']:38s} bin < 0.1 keV (incl. counter-events) "
               f"{r['uf'][0]:+9.4f} +- {r['uf'][1]:.4f} ub = {r['uf'][0] * N_TOT / sig / 1e3:+8.1f}k events")
