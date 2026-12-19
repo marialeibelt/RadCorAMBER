@@ -139,9 +139,13 @@
 //   Q2_mcmule_lep_MC   double [GeV^2]  -(k - k')^2 with the McMule beam k
 //        (from mc_sumout_*) and the primary MC muon k'. This is the true
 //        leptonic Q2 of the generated event. Q2_TGEANT_MC (legacy) instead
-//        uses TGEANT's beam at the vertex, which is ~5 MeV below the McMule
-//        beam (energy loss before the vertex) and is therefore far off at
-//        small Q2 (median +47 % at Q2 ~ 2e-5 GeV^2, tested 2026-12-19).
+//        uses TGEANT's beam at the vertex. McMule generates the beam exactly
+//        along +z; TGEANT starts it upstream and at the vertex its direction
+//        differs from +z by 37 urad (median; 90 % quantile 73 urad), while
+//        the McMule final state is passed on unrotated. Since the muon
+//        scattering angle is of the same size (median 45 urad), the legacy
+//        Q2 is far off at small Q2 (median +49 %, tested 2026-12-19). The
+//        ~5 MeV energy difference of the two beams changes Q2 by only 5e-5.
 //   Q2_mcmule_had_MC   double [GeV^2]  2 M_p (E_p - M_p) of the primary MC
 //        proton (hadronic Q2; equals Q2_mcmule_lep_MC without a real photon).
 //
