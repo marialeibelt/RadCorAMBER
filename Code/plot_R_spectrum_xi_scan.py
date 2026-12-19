@@ -107,7 +107,8 @@ def draw(runs, events, sig):
     ax = fig.add_subplot(gs[0, 1])
     ar = fig.add_subplot(gs[1, 1], sharex=ax)
 
-    for r in runs:
+    # drawing order (Maria 19.12.): largest xi_c first (bottom), smallest xi_c last (on top); dashed lines above all
+    for r in reversed(runs):
         c = S.color_for(r["xc"] * S.E_PER_XI)
         ax.step(r["x"], r["y"] * yscale, where="mid", color=c, lw=1.6, zorder=2)
         ex = np.log10(r["xc"] * S.E_PER_XI)
