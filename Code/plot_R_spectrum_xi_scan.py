@@ -11,6 +11,8 @@ xi_c * 100.5 GeV, legend inside the plot (Maria 19.12.: no left panel, no ratio,
 - ub per decade                                  -> 19_12_R_spectrum_xi_scan.png
 - expected events per BIN decade for N_TOT events -> 19_12_R_spectrum_xi_scan_events.png
   (same convention as plot_photon_spectrum_nlo0.py: N = sigma_bin / sigma_NLO * N_TOT, sigma_NLO from xi_c = 1)
+Combined versions (Maria 19.12.): sigma_R per xi_c as a left panel next to the spectrum, 3-column legend:
+  *_sigmaR.png (points + straight-line fit), *_sigmaR_bars.png (bars, value in each bar).
 Figure 2, what changes from xi_c to xi_c: total sigma_R(xi_c) (left axis ub, right axis net events), straight-line
 fit in log10 xi_c -> 19_12_sigmaR_vs_xic.png. The change sits entirely in the counter-events at E_gamma = 0.
 
@@ -94,10 +96,58 @@ def aligned_labels(fig, labels_core, ncol, positions, nrows, fontsize):
     return pre
 
 
-def draw(runs, events, sig):
+def fit_line(runs):
+    """Weighted straight-line fit sigma_R = a + b * log10(xi_c)."""
+    lx = np.log10([r["xc"] for r in runs])
+    v = np.array([r["tot"][0] for r in runs])
+    e = np.array([r["tot"][1] for r in runs])
+    w = 1 / e ** 2
+    A = np.vstack([np.ones_like(lx), lx]).T
+    cov = np.linalg.inv(A.T @ (A * w[:, None]))
+    a, b = cov @ (A.T @ (w * v))
+    return lx, v, e, a, b, np.sqrt(cov[1, 1]), np.sum(w * (v - a - b * lx) ** 2)
+
+
+def sigma_panel(ax, runs, sig, events, style):
+    """Left panel: total sigma_R per xi_c (what changes from cut to cut). style = 'points' (with fit line) or 'bars'."""
+    lx, v, e, a, b, db, chi2 = fit_line(runs)
+    sc = N_TOT / sig / 1e3 if events else 1.0          # ub -> k events
+    cols = [S.color_for(r["xc"] * S.E_PER_XI) for r in runs]
+    if style == "bars":
+        ax.bar(lx, v * sc, width=0.75, color=cols, edgecolor="none", zorder=2)
+        for x0, y0 in zip(lx, v * sc):
+            ax.text(x0, y0 - 0.015 * max(v * sc), f"{y0:.0f}k" if events else f"{y0:.2f}", ha="center", va="top",
+                    fontsize=10.5, rotation=90, color="white", fontweight="bold")
+    else:
+        xx = np.linspace(lx.min() - 0.4, lx.max() + 0.4, 50)
+        ax.plot(xx, (a + b * xx) * sc, color="#888888", lw=1.3, ls="--", zorder=1)
+        for x0, y0, c in zip(lx, v * sc, cols):
+            ax.plot(x0, y0, "o", ms=8, color=c, zorder=3)
+    slope = f"{b * sc:+.1f}k events" if events else rf"{b:+.4f} $\pm$ {db:.4f} $\mu$b"
+    ax.text(0.97, 0.97, f"{slope}\nper decade of " + r"$\xi_c$", transform=ax.transAxes, ha="right", va="top",
+            fontsize=12, linespacing=1.3)
+    ax.set_xlabel(r"$\log_{10}\xi_c$")
+    ax.set_ylabel(r"net events in the R piece" if events else r"$\sigma_R$ (no photon cut) [$\mu$b]")
+    if events:
+        ax.yaxis.set_major_formatter(mticker.FuncFormatter(lambda y, _: f"{y:.0f}k" if y else "0"))
+    ax.set_ylim(0, 1.18 * max(v * sc))
+    ax.set_xlim(lx.min() - 0.7, lx.max() + 0.7)
+    ax.set_xticks(range(int(lx.min()), int(lx.max()) + 1, 3))
+    ax.grid(True, axis="y", alpha=0.7, lw=0.9)
+    ax.spines["top"].set_visible(True)
+    ax.spines["right"].set_visible(True)
+
+
+def draw(runs, events, sig, left=None):
     lo, hi = runs[0]["x"][0] - 0.1, runs[0]["x"][-1] + 0.1
     yscale = BIN * N_TOT / sig if events else 1.0     # ub/decade -> events per BIN decades
-    fig, ax = plt.subplots(figsize=(15, 8.5))
+    if left:
+        fig = plt.figure(figsize=(19, 8.5))
+        gs = fig.add_gridspec(1, 2, width_ratios=[1.35, 5], wspace=0.2)
+        sigma_panel(fig.add_subplot(gs[0, 0]), runs, sig, events, left)
+        ax = fig.add_subplot(gs[0, 1])
+    else:
+        fig, ax = plt.subplots(figsize=(15, 8.5))
 
     # drawing order (Maria 19.12.): largest xi_c first (bottom), smallest xi_c last (on top); dashed lines above all
     for r in reversed(runs):
@@ -125,7 +175,7 @@ def draw(runs, events, sig):
     topx.set_xticklabels([ename(10.0 ** k) for k in ks], fontsize=14)
 
     # legend inside the empty upper middle (between the noise spikes on the left and the peak on the right)
-    ncol, fs = 2, 13
+    ncol, fs = 3, 13
     n_ent = len(runs) + 1
     nrows = -(-n_ent // ncol)
     core = [S.fmt_pow10(r["xc"]).strip("$") for r in runs]
@@ -137,8 +187,12 @@ def draw(runs, events, sig):
               loc="upper center", bbox_to_anchor=((LEG_X - lo) / (hi - lo), 0.985), fontsize=fs, title_fontsize=14,
               alignment="left", frameon=True, facecolor="white", edgecolor="#888888", framealpha=1.0).set_zorder(10)
 
-    ax.set_title(title, fontsize=17, pad=45)
-    out = OUT / ("19_12_R_spectrum_xi_scan_events.png" if events else "19_12_R_spectrum_xi_scan.png")
+    if left:
+        fig.suptitle(title, fontsize=17, y=0.995)
+    else:
+        ax.set_title(title, fontsize=17, pad=45)
+    out = OUT / (("19_12_R_spectrum_xi_scan_events" if events else "19_12_R_spectrum_xi_scan")
+                 + {None: "", "points": "_sigmaR", "bars": "_sigmaR_bars"}[left] + ".png")
     fig.savefig(out, bbox_inches="tight")
     plt.close(fig)
     print(f"Saved {out}")
@@ -146,15 +200,8 @@ def draw(runs, events, sig):
 
 def draw_sigma(runs, sig):
     """Total sigma_R per xi_c: this is what changes from cut to cut (all of it in the counter-events at E = 0)."""
-    xc = np.array([r["xc"] for r in runs])
-    v = np.array([r["tot"][0] for r in runs])
-    e = np.array([r["tot"][1] for r in runs])
-    lx = np.log10(xc)
-    w = 1 / e ** 2
-    A = np.vstack([np.ones_like(lx), lx]).T
-    cov = np.linalg.inv(A.T @ (A * w[:, None]))
-    a, b = cov @ (A.T @ (w * v))
-    chi2 = np.sum(w * (v - a - b * lx) ** 2)
+    lx, v, e, a, b, db, chi2 = fit_line(runs)
+    cov = np.array([[0, 0], [0, db ** 2]])
     to_n = N_TOT / sig
 
     fig, ax = plt.subplots(figsize=(11, 7))
@@ -190,7 +237,8 @@ def main():
     runs = load()
     sig = S.value(S.XI_RUNS[0][1], "mp2mpNLO0", "mp2mpR")[0]       # sigma_NLO (xi_c = 1)
     for events in (False, True):
-        draw(runs, events, sig)
+        for left in (None, "points", "bars"):
+            draw(runs, events, sig, left)
     draw_sigma(runs, sig)
     for r in runs:
         print(f"xi_c {r['xc']:8.0e}  {r['run']:38s} sigma_R {r['tot'][0]:+9.4f} +- {r['tot'][1]:.4f} ub"
