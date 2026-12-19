@@ -25,13 +25,13 @@ int main(int argc, char* argv[]) {
     std::string inputFile  = argv[1];
     std::string baseName = inputFile;
 
-    // Pfad entfernen
+    // strip the directory
     size_t slash = baseName.find_last_of("/\\");
     if (slash != std::string::npos) {
         baseName = baseName.substr(slash + 1);
     }
 
-    // .root entfernen
+    // strip the .root extension
     if (baseName.size() >= 5 &&
         baseName.substr(baseName.size() - 5) == ".root") {
         baseName = baseName.substr(0, baseName.size() - 5);
