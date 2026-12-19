@@ -411,7 +411,7 @@ sigma_above = np.sum(bin_values[mask] * bin_width_Eph)
 sigma_above_mb = sigma_above / 1000
 onlyR_mb       = onlyR.value[0] / 1000
 
-percent  = sigma_above_mb / onlyR_mb * 100   # = sigma_above / onlyR.value[0] * 100, mb kürzen sich weg
+percent  = sigma_above_mb / onlyR_mb * 100   # = sigma_above / onlyR.value[0] * 100, the mb units cancel
 
 if percent > 100 or percent < 0:
     print(f"Photon fraction with Eγ > {E_cut/1000} GeV:       unreliable (FKS bin artefacts)")

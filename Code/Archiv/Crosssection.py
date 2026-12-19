@@ -15,7 +15,7 @@ def GE(Q2):
     return 1 / (1 + Q2 / 0.71)**2
 
 def GM(Q2):
-    # magnetischer Formfaktor (mit Protonmagnetmoment μp ≈ 2.793)
+    # magnetic form factor (with proton magnetic moment mu_p ≈ 2.793)
     mu_p = 2.792847
     return mu_p * GE(Q2)
 
