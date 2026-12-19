@@ -578,3 +578,13 @@ PHAST `u300` nutzt keine TPC-Daten. **Nicht gemessen:** ob diese Cluster Spuren/
   durchflogenen Materialmenge wachsend = Vielfachstreuung.
 - TGEANT setzt den McMule-Endzustand unrotiert ein (relativ zu +z). Der simulierte Streuwinkel relativ zum tatsaechlichen Strahl ist
   daher nicht der von McMule erzeugte → Frage an Jan (KW52 Punkt 2).
+
+### Nachtrag 19.12. spaet: Rekonstruktion mit `readoutEveryPad=false` unveraendert (gemessen)
+- Gleiche TGEANT-Events (1000), Kopie A mit allen 128 Wellenformen vs. Kopie nur mit den 2 zentralen Pads (1, 65), gleiche CORAL-
+  Optionen (`PRM_MC.opt` + Overrides aus `coral_phast.job`, `mDST MCgen 0`) und gleicher CORAL-Seed, installiertes PHAST `u300`:
+  **0 Unterschiede** in 186 Branches × 1000 Events. Ohne jede TPC-Wellenform: winzige Aenderungen (vz rms 0.0095 cm, Q²_reco relativ
+  9·10⁻⁵), weil die Spuren dann die 2 TPC-Treffer verlieren.
+- Im mDST: A 128 TPC-Treffer pro Event (je volle Wellenform), davon 2 an Spuren; `false` 3.1 pro Event, davon 2 an Spuren.
+- Direkter Vergleich A vs. eigene `false`-Simulation ist Event fuer Event nicht moeglich (andere Zufallszahlen → anderer Pileup);
+  Kontrolle mit anderem Seed zeigt dieselbe Streuung. Verteilungen: KS-p 0.19–0.95, Effizienz 0.973 in beiden.
+- Zeit/Groesse pro Event: TGEANT 0.997 → 0.072 s, CORAL 0.068 → 0.013 s, `.tgeant.gz` 144 → 10.8 kB, mDST 175 → 13.4 kB.
