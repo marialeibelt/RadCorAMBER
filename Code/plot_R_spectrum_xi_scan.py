@@ -145,7 +145,10 @@ def sigma_panel(ax, runs, sig, events, style):
     ax.set_ylabel(r"net events in the R piece" if events else r"$\sigma_R$ (no photon cut) [$\mu$b]")
     if events:
         ax.yaxis.set_major_formatter(mticker.FuncFormatter(lambda y, _: f"{y:.0f}k" if y else "0"))
-    ax.set_ylim(0, (1.002 if style == "stack" else 1.18) * max(v * sc))
+    if style == "stack":                             # gap on top ~ one piece (Maria 20.12.)
+        ax.set_ylim(0, (max(v) + np.mean(np.diff(np.sort(v)))) * sc)
+    else:
+        ax.set_ylim(0, 1.18 * max(v * sc))
     ax.grid(True, axis="y", alpha=0.7, lw=0.9)
     ax.spines["top"].set_visible(True)
     ax.spines["right"].set_visible(True)
@@ -249,10 +252,9 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     runs = load()
     sig = S.value(S.XI_RUNS[0][1], "mp2mpNLO0", "mp2mpR")[0]       # sigma_NLO (xi_c = 1)
-    for events in (False, True):
-        for left in (None, "points", "stack"):
-            draw(runs, events, sig, left)
-    draw_sigma(runs, sig)
+    # only the plots Maria kept (20.12.): both spectra without side panel, events spectrum with the stack
+    for events, left in ((False, None), (True, None), (True, "stack")):
+        draw(runs, events, sig, left)
     for r in runs:
         print(f"xi_c {r['xc']:8.0e}  {r['run']:38s} sigma_R {r['tot'][0]:+9.4f} +- {r['tot'][1]:.4f} ub"
               f" = {r['tot'][0] * N_TOT / sig / 1e3:+8.1f}k events")
