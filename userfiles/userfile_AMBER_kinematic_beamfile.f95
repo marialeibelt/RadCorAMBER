@@ -253,9 +253,9 @@ module user
 
     ! Proton rest frame / lab frame
     ql1 = boost_rf(q2,q1) ! muon in
-    ql2 = boost_rf(q2,q2) ! proton in (ungenutzt)
+    ql2 = boost_rf(q2,q2) ! proton in (unused)
     ql3 = boost_rf(q2,q3) ! muon out
-    ql4 = boost_rf(q2,q4) ! proton out (ungenutzt)
+    ql4 = boost_rf(q2,q4) ! proton out (unused)
     ql5 = boost_rf(q2,q5) ! photon
  
     d_detec = 36.452_prec  ! Target (z = -3.2 m) -> ECAL2 (z = 33.252 m) along beam axis
@@ -298,7 +298,7 @@ module user
     endif
     logQsq = log10(max(Qsq, 1.e-30_prec))
   
-    ! --- CUTS AUSWERTEN ---
+    ! --- EVALUATE CUTS ---
     pass_cut = .true.
 
     thmu_low = 0.316e-3_prec
