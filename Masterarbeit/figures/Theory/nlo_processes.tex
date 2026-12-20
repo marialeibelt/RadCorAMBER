@@ -1,0 +1,223 @@
+% Feynman diagrams for elastic muon-proton scattering up to NLO (replaces figures/Processes_Mehran.pdf).
+% General overview for the theory chapter; which diagrams McMule includes is marked only in the McMule chapter.
+% Build: lualatex nlo_processes.tex  ->  nlo_processes.pdf
+% Muon: single line with arrow (top), proton: double line (bottom), time runs from left to right.
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[compat=1.1.0]{tikz-feynman}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo} % same fonts as the thesis (settings.tex)
+
+\tikzfeynmanset{
+  every photon={thick},
+  every fermion={thick},
+}
+\tikzset{
+  proton/.style={double, double distance=1.6pt, thick},
+  lab/.style={font=\small},
+  dcap/.style={font=\small, align=center, anchor=north},
+  rowtitle/.style={font=\bfseries\small, anchor=west},
+}
+
+% grid: 4 columns x 3 rows; each diagram is 2.4 wide and 1.2 high
+\newcommand{\dx}{3.6}
+\newcommand{\dy}{4.2}
+
+\begin{document}
+\begin{tikzpicture}
+
+% ------------------------------------------------------------------ row 1
+\node[rowtitle] at (-0.4, 2.35) {Leading order and lepton-side virtual corrections};
+
+% (a) Born
+\begin{scope}[shift={(0,0)}]
+\begin{feynman}
+  \vertex (i1) at (0,1.2) {\(\mu\)}; \vertex (a) at (1.2,1.2); \vertex (f1) at (2.4,1.2);
+  \vertex (i2) at (0,0) {\(p\)};     \vertex (b) at (1.2,0);   \vertex (f2) at (2.4,0);
+  \diagram* {
+    (i1) -- [fermion] (a) -- [fermion] (f1),
+    (i2) -- [proton] (b) -- [proton] (f2),
+    (a) -- [photon] (b),
+  };
+\end{feynman}
+\node[dcap] at (1.2,-0.35) {(a) Born};
+\end{scope}
+
+% (b) vacuum polarization
+\begin{scope}[shift={(\dx,0)}]
+\begin{feynman}
+  \vertex (i1) at (0,1.2); \vertex (a) at (1.2,1.2); \vertex (f1) at (2.4,1.2);
+  \vertex (i2) at (0,0);   \vertex (b) at (1.2,0);   \vertex (f2) at (2.4,0);
+  \vertex (l1) at (1.2,0.88); \vertex (l2) at (1.2,0.32);
+  \diagram* {
+    (i1) -- [fermion] (a) -- [fermion] (f1),
+    (i2) -- [proton] (b) -- [proton] (f2),
+    (a) -- [photon] (l1),
+    (l1) -- [fermion, half left, looseness=1.4] (l2) -- [fermion, half left, looseness=1.4] (l1),
+    (l2) -- [photon] (b),
+  };
+\end{feynman}
+\node[dcap] at (1.2,-0.35) {(b) vacuum polarization};
+\end{scope}
+
+% (c) muon vertex correction
+\begin{scope}[shift={(2*\dx,0)}]
+\begin{feynman}
+  \vertex (i1) at (0,1.2); \vertex (v1) at (0.6,1.2); \vertex (a) at (1.2,1.2); \vertex (v2) at (1.8,1.2); \vertex (f1) at (2.4,1.2);
+  \vertex (i2) at (0,0);   \vertex (b) at (1.2,0);   \vertex (f2) at (2.4,0);
+  \diagram* {
+    (i1) -- [fermion] (v1) -- [fermion] (a) -- [fermion] (v2) -- [fermion] (f1),
+    (i2) -- [proton] (b) -- [proton] (f2),
+    (a) -- [photon] (b),
+    (v1) -- [photon, half left, looseness=1.5] (v2),
+  };
+\end{feynman}
+\node[dcap] at (1.2,-0.35) {(c) muon vertex};
+\end{scope}
+
+% (d) muon self-energy (outgoing leg)
+\begin{scope}[shift={(3*\dx,0)}]
+\begin{feynman}
+  \vertex (i1) at (0,1.2); \vertex (a) at (0.9,1.2); \vertex (s1) at (1.4,1.2); \vertex (s2) at (2.0,1.2); \vertex (f1) at (2.4,1.2);
+  \vertex (i2) at (0,0);   \vertex (b) at (0.9,0);   \vertex (f2) at (2.4,0);
+  \diagram* {
+    (i1) -- [fermion] (a) -- [fermion] (s1) -- [fermion] (s2) -- [fermion] (f1),
+    (i2) -- [proton] (b) -- [proton] (f2),
+    (a) -- [photon] (b),
+    (s1) -- [photon, half left, looseness=1.6] (s2),
+  };
+\end{feynman}
+\node[dcap] at (1.2,-0.35) {(d) muon self-energy};
+\end{scope}
+
+% ------------------------------------------------------------------ row 2
+\node[rowtitle] at (-0.4, 2.35-\dy) {Proton-side virtual corrections and two-photon exchange};
+
+% (e) proton vertex correction
+\begin{scope}[shift={(0,-\dy)}]
+\begin{feynman}
+  \vertex (i1) at (0,1.2); \vertex (a) at (1.2,1.2); \vertex (f1) at (2.4,1.2);
+  \vertex (i2) at (0,0); \vertex (v1) at (0.6,0); \vertex (b) at (1.2,0); \vertex (v2) at (1.8,0); \vertex (f2) at (2.4,0);
+  \diagram* {
+    (i1) -- [fermion] (a) -- [fermion] (f1),
+    (i2) -- [proton] (v1) -- [proton] (b) -- [proton] (v2) -- [proton] (f2),
+    (a) -- [photon] (b),
+    (v1) -- [photon, half right, looseness=1.5] (v2),
+  };
+\end{feynman}
+\node[dcap] at (1.2,-0.75) {(e) proton vertex};
+\end{scope}
+
+% (f) proton self-energy (outgoing leg)
+\begin{scope}[shift={(\dx,-\dy)}]
+\begin{feynman}
+  \vertex (i1) at (0,1.2); \vertex (a) at (0.9,1.2); \vertex (f1) at (2.4,1.2);
+  \vertex (i2) at (0,0); \vertex (b) at (0.9,0); \vertex (s1) at (1.4,0); \vertex (s2) at (2.0,0); \vertex (f2) at (2.4,0);
+  \diagram* {
+    (i1) -- [fermion] (a) -- [fermion] (f1),
+    (i2) -- [proton] (b) -- [proton] (s1) -- [proton] (s2) -- [proton] (f2),
+    (a) -- [photon] (b),
+    (s1) -- [photon, half right, looseness=1.6] (s2),
+  };
+\end{feynman}
+\node[dcap] at (1.2,-0.75) {(f) proton self-energy};
+\end{scope}
+
+% (g) two-photon exchange, direct box
+\begin{scope}[shift={(2*\dx,-\dy)}]
+\begin{feynman}
+  \vertex (i1) at (0,1.2); \vertex (a1) at (0.8,1.2); \vertex (a2) at (1.6,1.2); \vertex (f1) at (2.4,1.2);
+  \vertex (i2) at (0,0);   \vertex (b1) at (0.8,0);   \vertex (b2) at (1.6,0);   \vertex (f2) at (2.4,0);
+  \diagram* {
+    (i1) -- [fermion] (a1) -- [fermion] (a2) -- [fermion] (f1),
+    (i2) -- [proton] (b1) -- [proton] (b2) -- [proton] (f2),
+    (a1) -- [photon] (b1),
+    (a2) -- [photon] (b2),
+  };
+\end{feynman}
+\node[dcap] at (1.2,-0.75) {(g) direct box};
+\end{scope}
+
+% (h) two-photon exchange, crossed box
+\begin{scope}[shift={(3*\dx,-\dy)}]
+\begin{feynman}
+  \vertex (i1) at (0,1.2); \vertex (a1) at (0.8,1.2); \vertex (a2) at (1.6,1.2); \vertex (f1) at (2.4,1.2);
+  \vertex (i2) at (0,0);   \vertex (b1) at (0.8,0);   \vertex (b2) at (1.6,0);   \vertex (f2) at (2.4,0);
+  \diagram* {
+    (i1) -- [fermion] (a1) -- [fermion] (a2) -- [fermion] (f1),
+    (i2) -- [proton] (b1) -- [proton] (b2) -- [proton] (f2),
+    (a1) -- [photon] (b2),
+    (a2) -- [photon] (b1),
+  };
+\end{feynman}
+\node[dcap] at (1.2,-0.75) {(h) crossed box};
+\end{scope}
+
+% ------------------------------------------------------------------ row 3
+\node[rowtitle] at (-0.4, 2.6-2*\dy) {Real-photon emission};
+
+% (i) muon ISR
+\begin{scope}[shift={(0,-2*\dy)}]
+\begin{feynman}
+  \vertex (i1) at (0,1.2); \vertex (e) at (0.55,1.2); \vertex (a) at (1.3,1.2); \vertex (f1) at (2.4,1.2);
+  \vertex (g) at (1.15,1.95) {\(\gamma\)};
+  \vertex (i2) at (0,0); \vertex (b) at (1.3,0); \vertex (f2) at (2.4,0);
+  \diagram* {
+    (i1) -- [fermion] (e) -- [fermion] (a) -- [fermion] (f1),
+    (i2) -- [proton] (b) -- [proton] (f2),
+    (a) -- [photon] (b),
+    (e) -- [photon] (g),
+  };
+\end{feynman}
+\node[dcap] at (1.2,-0.35) {(i) muon ISR};
+\end{scope}
+
+% (j) muon FSR
+\begin{scope}[shift={(\dx,-2*\dy)}]
+\begin{feynman}
+  \vertex (i1) at (0,1.2); \vertex (a) at (1.1,1.2); \vertex (e) at (1.85,1.2); \vertex (f1) at (2.4,1.2);
+  \vertex (g) at (2.45,1.95) {\(\gamma\)};
+  \vertex (i2) at (0,0); \vertex (b) at (1.1,0); \vertex (f2) at (2.4,0);
+  \diagram* {
+    (i1) -- [fermion] (a) -- [fermion] (e) -- [fermion] (f1),
+    (i2) -- [proton] (b) -- [proton] (f2),
+    (a) -- [photon] (b),
+    (e) -- [photon] (g),
+  };
+\end{feynman}
+\node[dcap] at (1.2,-0.35) {(j) muon FSR};
+\end{scope}
+
+% (k) proton ISR
+\begin{scope}[shift={(2*\dx,-2*\dy)}]
+\begin{feynman}
+  \vertex (i1) at (0,1.2); \vertex (a) at (1.3,1.2); \vertex (f1) at (2.4,1.2);
+  \vertex (i2) at (0,0); \vertex (e) at (0.55,0); \vertex (b) at (1.3,0); \vertex (f2) at (2.4,0);
+  \vertex (g) at (1.15,-0.75) {\(\gamma\)};
+  \diagram* {
+    (i1) -- [fermion] (a) -- [fermion] (f1),
+    (i2) -- [proton] (e) -- [proton] (b) -- [proton] (f2),
+    (a) -- [photon] (b),
+    (e) -- [photon] (g),
+  };
+\end{feynman}
+\node[dcap] at (1.2,-1.05) {(k) proton ISR};
+\end{scope}
+
+% (l) proton FSR
+\begin{scope}[shift={(3*\dx,-2*\dy)}]
+\begin{feynman}
+  \vertex (i1) at (0,1.2); \vertex (a) at (1.1,1.2); \vertex (f1) at (2.4,1.2);
+  \vertex (i2) at (0,0); \vertex (b) at (1.1,0); \vertex (e) at (1.85,0); \vertex (f2) at (2.4,0);
+  \vertex (g) at (2.45,-0.75) {\(\gamma\)};
+  \diagram* {
+    (i1) -- [fermion] (a) -- [fermion] (f1),
+    (i2) -- [proton] (b) -- [proton] (e) -- [proton] (f2),
+    (a) -- [photon] (b),
+    (e) -- [photon] (g),
+  };
+\end{feynman}
+\node[dcap] at (1.2,-1.05) {(l) proton FSR};
+\end{scope}
+
+\end{tikzpicture}
+\end{document}
