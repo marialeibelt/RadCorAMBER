@@ -48,7 +48,8 @@ Keys stehen so in `chapters/Theoretical Background.tex`. Bei Lehrbüchern ggf. K
 | `Thomson2013` | M. Thomson, *Modern Particle Physics*, Cambridge University Press (2013) | – | Fermis Goldene Regel; Übergangsrate mit 1/(2E₁·2E₂) und Division durch den Fluss (Kap. 3) |
 | `PDG` | Particle Data Group, Review „Kinematics“ (neueste Ausgabe; 2024: Navas et al., Phys. Rev. D 110, 030001) | https://pdg.lbl.gov | dΓ, Phasenraum, 2→n-Wirkungsquerschnitt, Mandelstam, dσ/dt, Källén-Funktion |
 | `PeskinSchroeder1995` | M. Peskin, D. Schroeder, *An Introduction to Quantum Field Theory*, Addison-Wesley (1995) | – | E₁E₂|v₁−v₂| = √((p₁·p₂)² − m₁²m₂²) (Kap. 4.5); QED-Lagrangian, Feynman-Regel −ieγ^μ, Photonpropagator, Vollständigkeitsrelation, Spuridentitäten |
-| `Perdrisat2007` | Perdrisat, Punjabi, Vanderhaeghen, Prog. Part. Nucl. Phys. 59, 694 (2007) | https://arxiv.org/abs/hep-ph/0612014 | Protonvertex mit F₁, F₂ (Gl. proton_vertex) |
+| `Perdrisat2007` | Perdrisat, Punjabi, Vanderhaeghen, Prog. Part. Nucl. Phys. 59, 694 (2007) | https://arxiv.org/abs/hep-ph/0612014 | Protonvertex mit F₁, F₂ (Gl. proton_vertex); **prüfen:** G_E im Breit-System als Fourier-Transformierte der Ladungsdichte (Gl. GE_expansion) |
+| `Jackson1999` | J. D. Jackson, *Classical Electrodynamics*, 3rd ed., Wiley (1999) | – | Abstrahlung einer plötzlich abgelenkten Ladung, Winkelverteilung β² sin²θ/(1 − β cos θ)² (Gl. boosted_dipole) – **Kapitel/Gleichung in Kap. 15 prüfen** (Abschnitt „Radiation emitted during collisions“ bzw. „sudden creation“) |
 | `CODATA2022` | CODATA 2022 (wie in der Introduction) | – | μ_p = 2.792847; ħc (für (ħc)² = 0.0389 GeV² fm²); r_p = 0.84075(64) fm |
 | `Fuchs2004` | Fuchs, Gegelia, Scherer, J. Phys. G 30, 1407 (2004) | https://arxiv.org/abs/nucl-th/0305070 | **prüfen, ob die vier ChPT-Abbildungen (EOMS vs. IR, O(q⁴)) wirklich von dort sind** (vorher `XXX`) |
 | `Sachs1962` | R. G. Sachs, Phys. Rev. 126, 2256 (1962) | https://doi.org/10.1103/PhysRev.126.2256 | Sachs-Formfaktoren G_E, G_M |
@@ -63,6 +64,8 @@ Keys stehen so in `chapters/Theoretical Background.tex`. Bei Lehrbüchern ggf. K
 | `M.Depour` | Mehrans Arbeit (Abbildung Processes_Mehran.pdf) | – | wird durch die neue Prozess-Abbildung ersetzt |
 
 ## Ohne Quelle, weil selbst hergeleitet (numerisch geprüft 20.12., Claude)
+- Theorie-Zahlen (Claude 20.12., nachgerechnet): B(Q²) = (v²+1)/(2v)·L_v − 1 für e/μ bei Q² = 10⁻³: 7.25/0.0295, bei 4·10⁻²: 10.94/0.806 (Gl. B_coefficient);
+  magnetischer Anteil τμ_p² = 0.22 % bzw. 8.9 %; 1/γ_μ = m_μ/E_μ = 1.06 mrad bei 100 GeV; δ_G < 10⁻⁹ (Spurrechnung, ∝ 1/E²).
 - Dipol-Radius r_p = √12/Λ ≈ 0.81 fm (Rechnung im Text, ħc aus CODATA). δ_vac(Elektron) ≈ 1 % bei Q² = 10⁻³ GeV² aus Gl. A70 bzw. A40 (beide 1.02 %).
 - E′_μ exakt (Gl. outgoing_muon_energy), dQ²/dθ, dQ²/dΩ, dσ/dΩ exakt, Hadrontensor in Sachs-Form, |M_Born|² exakt:
   mit direkter Spurrechnung (Dirac-Matrizen numerisch) bei E = 100 GeV, θ = 0.3 und 20 mrad bis auf Rundung gleich.

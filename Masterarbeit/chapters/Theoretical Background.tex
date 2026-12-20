@@ -396,14 +396,14 @@ The \(Q^2\) dependence of the two proton form factors is illustrated in \autoref
 \begin{figure}[htbp]
     \centering
 
-    \begin{subfigure}{0.48\textwidth}
+    \begin{subfigure}{0.4\textwidth}
         \centering
         \includegraphics[width=\textwidth]{figures/Theory/F1Protonq4.pdf}
         \caption{Dirac form factor \(F_1(Q^2)\).}
         \label{fig:F1}
     \end{subfigure}
-    \hfill
-    \begin{subfigure}{0.48\textwidth}
+    \hspace{0.04\textwidth}
+    \begin{subfigure}{0.4\textwidth}
         \centering
         \includegraphics[width=\textwidth]{figures/Theory/F2Protonq4.pdf}
         \caption{Pauli form factor \(F_2(Q^2)\).}
@@ -440,19 +440,32 @@ G_E(0)=1,
 G_M(0)=\mu_p.
 \]
 
-Unlike \(F_1\) and \(F_2\), the Sachs form factors enter the cross section without an interference term between the electric and the magnetic part (see \autoref{eq:rosenbluth}). Their \(Q^2\) dependence is shown in \autoref{fig:Sachs}. Both \(G_E\) and \(G_M\) decrease as the momentum transfer increases. For the proton-radius measurement, the behavior of \(G_E\) close to \(Q^2=0\) is decisive: according to \autoref{eq:rp}, its slope at \(Q^2=0\) determines the proton charge radius. Measurements at very small \(Q^2\), such as those performed by AMBER, are therefore especially sensitive to this quantity.
+Unlike \(F_1\) and \(F_2\), the Sachs form factors enter the cross section without an interference term between the electric and the magnetic part (see \autoref{eq:rosenbluth}). Their \(Q^2\) dependence is shown in \autoref{fig:Sachs}. Both \(G_E\) and \(G_M\) decrease as the momentum transfer increases. For the proton-radius measurement, the behavior of \(G_E\) close to \(Q^2=0\) is decisive: according to \autoref{eq:rp}, its slope at \(Q^2=0\) determines the proton charge radius.
+
+In the Breit frame, where no energy is transferred (\(q^0=0\)) and therefore \(Q^2=\mathbf{q}^2\), and neglecting relativistic effects, \(G_E\) can be interpreted as the Fourier transform of the charge distribution \(\rho(\mathbf{r})\) of the proton, normalized to \(\int d^3r\,\rho(\mathbf{r})=1\)~\cite{Perdrisat2007}. For a spherically symmetric charge distribution, expanding the exponential for small momentum transfers gives
+
+\begin{equation}
+    G_E(Q^2)
+    =
+    \int d^3r\,\rho(\mathbf{r})\,e^{i\mathbf{q}\cdot\mathbf{r}}
+    =
+    1-\frac{Q^2}{6}\langle r^2\rangle+\mathcal{O}(Q^4).
+    \label{eq:GE_expansion}
+\end{equation}
+
+This leads to \(r_p^2\equiv\langle r^2\rangle\) and thus to \autoref{eq:rp}. The definition via the slope does not rely on the non-relativistic interpretation and is used consistently in spectroscopy and scattering. Measurements at very small \(Q^2\), such as those performed by AMBER, are therefore especially sensitive to this quantity.
 
 \begin{figure}[htbp]
     \centering
 
-    \begin{subfigure}{0.48\textwidth}
+    \begin{subfigure}{0.4\textwidth}
         \centering
         \includegraphics[width=\textwidth]{figures/Theory/GEprotonq4.pdf}
         \caption{Electric Sachs form factor \(G_E(Q^2)\).}
         \label{fig:GE}
     \end{subfigure}
-    \hfill
-    \begin{subfigure}{0.48\textwidth}
+    \hspace{0.04\textwidth}
+    \begin{subfigure}{0.4\textwidth}
         \centering
         \includegraphics[width=\textwidth]{figures/Theory/GMprotonq4.pdf}
         \caption{Magnetic Sachs form factor \(G_M(Q^2)\).}
@@ -962,6 +975,8 @@ r_p^2
 
 Converting to length units with \((\hbar c)^2=0.0389\,\mathrm{GeV}^2\,\mathrm{fm}^2\)~\cite{CODATA2022} yields \(r_p^2=0.658\,\mathrm{fm}^2\), i.e., \(r_p\approx0.81\,\mathrm{fm}\). The dipole parametrization therefore corresponds to a proton charge radius below the CODATA-2022 value of \(r_p=0.84075(64)\,\mathrm{fm}\)~\cite{CODATA2022}.
 
+In the kinematic range of the AMBER measurement, \(10^{-3}\,\mathrm{GeV}^2<Q^2<4\times10^{-2}\,\mathrm{GeV}^2\) (see \autoref{chap:AMBER}), \autoref{eq:tau} gives \(\tau\leq0.011\). Since the muon scattering angles are only a few milliradians, \(\epsilon\approx1\). With \(G_M=\mu_pG_E\) as in the dipole parametrization, the magnetic term in \autoref{eq:rosenbluth} relative to the electric one is \(\tau G_M^2/(\epsilon G_E^2)\approx\tau\mu_p^2\). This amounts to \(0.2\%\) at \(Q^2=10^{-3}\,\mathrm{GeV}^2\) and \(9\%\) at \(Q^2=4\times10^{-2}\,\mathrm{GeV}^2\), so that the cross section in the AMBER range is dominated by \(G_E\).
+
 
 \section{Radiative Corrections}
 The Born approximation developed in the preceding sections describes elastic muon--proton scattering by the exchange of a single virtual photon. For a measurement of the proton charge radius, however, the measured distributions must also account for higher-order electromagnetic effects. In particular, photons can occur as virtual particles inside loop diagrams or be emitted as real particles in the final state. The contributing processes are shown in \autoref{fig:processes}. These processes modify both the probability of a scattering event and the relation between the measured muon kinematics and the momentum transfer to the proton. The discussion in this section follows primarily the treatment of QED radiative corrections by Vanderhaeghen et al.~\cite{Vanderhaeghen2000}, especially their Appendix A on elastic lepton--nucleon scattering and their discussion of the radiative tail in Section IV. The expressions are adapted to muon--proton scattering, retaining the finite muon mass. Unlike the principal reaction considered in that work, namely $ep \rightarrow ep\gamma$ with an observed photon at lowest order, the Born process considered here is $\mu p \rightarrow \mu p$. Consequently, the perturbative order and the set of diagrams to be included must be defined relative to the elastic two-body reaction.
@@ -1181,7 +1196,7 @@ For the electron loop at \(Q^2=10^{-3}\,\mathrm{GeV}^2\), this gives \(\delta_{\
 In addition, the exchanged photon can fluctuate into virtual quark--antiquark pairs. At low energies, the strong coupling is large, and this hadronic contribution cannot be calculated in perturbation theory. It is instead obtained from the measured cross section of \(e^+e^-\rightarrow\text{hadrons}\) by means of a dispersion relation~\cite{Jegerlehner2019}.
 
 \subsubsection{Proton-Side Corrections and Two-Photon Exchange}
-Further corrections originate from the proton side: the proton vertex correction, photon emission from the proton (see \autoref{subsec:real_emission}), and the direct and crossed two-photon-exchange (box) diagrams, in which two virtual photons are exchanged between the muon and the proton. In these loop diagrams, the intermediate proton is off its mass shell. Its coupling to the photon is then not fixed by the on-shell form factors of \autoref{eq:proton_vertex}, and a model for the internal structure of the proton is required~\cite[App.~A~7]{Vanderhaeghen2000}. These corrections are therefore model dependent, in contrast to the lepton-side corrections and the leptonic vacuum polarization, which follow from QED alone. For elastic electron scattering, the lepton-side corrections and the vacuum polarization are identified as the dominant radiative corrections in Ref.~\cite{Vanderhaeghen2000}.
+Further corrections originate from the proton side: the proton vertex correction, photon emission from the proton (see \autoref{subsec:real_emission}), and the direct and crossed two-photon-exchange (box) diagrams, in which two virtual photons are exchanged between the muon and the proton. In these loop diagrams, the intermediate proton is off its mass shell. Its coupling to the photon is then not fixed by the on-shell form factors of \autoref{eq:proton_vertex}, and a model for the internal structure of the proton is required~\cite[App.~A~7]{Vanderhaeghen2000}. These corrections are therefore model dependent, in contrast to the lepton-side corrections and the leptonic vacuum polarization, which follow from QED alone. In electron scattering, the radiative corrections from the proton side are generally suppressed compared with those from the electron, due to the much larger proton mass~\cite[Sec.~III~D]{Vanderhaeghen2000}. The IR divergences of the interference between photon emission from the lepton and from the proton and of the two-photon-exchange diagrams cancel in their sum at the cross-section level~\cite[Sec.~III~D]{Vanderhaeghen2000}. For \(Q^2\gg m_e^2\), the lepton-side corrections and the vacuum polarization are the dominant radiative corrections in electron scattering, since they contain large logarithms of \(Q^2/m_e^2\)~\cite[Sec.~III~D]{Vanderhaeghen2000}.
 
 \subsection{Real-Photon Emission}
 \label{subsec:real_emission}
@@ -1227,6 +1242,13 @@ For a photon energy that is small compared with the energies of the charged part
 \end{equation}
 Here, \(\Delta E_s\) is the maximum energy of the soft photon, which is related to the resolution of the detector. The integral is evaluated in the center-of-mass system of the recoiling proton and the soft photon, in which the integration volume is spherical~\cite[App.~A~5]{Vanderhaeghen2000}. For \(|\mathbf{k}|\rightarrow0\), the expression in parentheses behaves like \(1/|\mathbf{k}|\), whereas the phase-space element is proportional to \(|\mathbf{k}|\,d|\mathbf{k}|\,d\Omega_\gamma\). The integral therefore contains \(\int d|\mathbf{k}|/|\mathbf{k}|\), which diverges logarithmically at zero photon energy. This is the infrared divergence of the real-emission contribution.
 
+The angular distribution of the soft photons follows from the expression in parentheses in \autoref{eq:soft_emission}. It depends only on the velocities and directions of the incoming and the outgoing muon, not on the photon energy. For a single muon line with velocity \(\beta\), and with the photon emission angle \(\theta_\gamma\) measured relative to the direction of flight, the emitted intensity is proportional to~\cite{Jackson1999}
+\begin{equation}
+  \frac{\beta^2\sin^2\theta_\gamma}{\left(1-\beta\cos\theta_\gamma\right)^2}.
+  \label{eq:boosted_dipole}
+\end{equation}
+This can be pictured as a boosted Hertz dipole: the sudden change of the velocity of the charge produces a dipole pattern \(\propto\sin^2\theta_\gamma\), and the factor \((1-\beta\cos\theta_\gamma)^{-2}\) from the fast motion of the muon concentrates it into a narrow cone around the direction of flight. The intensity vanishes exactly in the direction of flight and is maximal at \(\theta_\gamma\approx1/\gamma_\mu\), with the Lorentz factor \(\gamma_\mu=E_\mu/m_\mu\). For a \SI{100}{GeV} muon, \(1/\gamma_\mu\approx\SI{1.06}{mrad}\). The amplitudes of the incoming and the outgoing muon interfere, as indicated by the relative sign in \autoref{eq:soft_emission}. For scattering angles \(\theta_\mu\gg1/\gamma_\mu\), two separate cones around the incoming and the outgoing muon direction appear. For \(\theta_\mu\ll1/\gamma_\mu\), the two contributions largely cancel, since an undeflected charge does not radiate; the radiation is then suppressed, and the minimum in the forward direction disappears.
+
 \subsubsection{Cancellation of Infrared Divergences}
 Evaluated in dimensional regularization, the soft-photon integral in \autoref{eq:soft_emission} yields~\cite[Eq.~(A63)]{Vanderhaeghen2000}
 \begin{equation}
@@ -1252,8 +1274,20 @@ where \(\delta_R\) is a finite term that depends on \(\Delta E_s\)~\cite[Eq.~(A6
 \end{equation}
 where \(\delta_{\mathrm{vertex}}\) is the finite part of the vertex correction~\cite[Eq.~(A68)]{Vanderhaeghen2000}. In this expression, the interference of the Pauli-type term \(G(Q^2)\) with the Born amplitude is neglected. In Ref.~\cite[Eq.~(A67)]{Vanderhaeghen2000}, this is justified by \(G(Q^2)\rightarrow0\) for \(Q^2\gg m^2\). For muon scattering at small momentum transfers, \(Q^2<m_\mu^2\), this argument does not apply, since \(G(Q^2)\) then approaches \(\alpha/(2\pi)\) (see \autoref{eq:nlo_muon_G}). The interference term is nevertheless negligible for a high-energy muon beam: a direct evaluation of the spin-averaged interference with the Born amplitude at \(E_\mu=\SI{100}{GeV}\) gives a relative contribution below \(10^{-9}\) for \(10^{-4}\,\mathrm{GeV}^2\leq Q^2\leq0.16\,\mathrm{GeV}^2\), decreasing as \(1/E_\mu^2\) at fixed \(Q^2\). The remaining finite correction depends on \(\Delta E_s\) and thus on the definition of the measured observable.
 
+Higher-order corrections can be taken into account approximately by exponentiating the first-order vertex and real-emission corrections and by resumming the vacuum polarization~\cite[Eq.~(A73)]{Vanderhaeghen2000}. In this thesis, radiative corrections are considered at first order in \(\alpha\).
+
 \subsubsection{Radiative Tail}
 The soft-photon approximation holds only as long as \(\Delta E_s\) is small compared with the energies of the particles in the process. Photons with larger energies form the radiative tail~\cite[Sec.~IV]{Vanderhaeghen2000}. The distinction between soft photons and the radiative tail is not a fundamental one: the photon-emission integral can be split at a small energy \(\Delta E_s\) into a soft part, treated analytically as above, and a part above \(\Delta E_s\), which is finite and can be evaluated numerically~\cite[App.~A~5]{Vanderhaeghen2000}. In this part, the full bremsstrahlung matrix element and the exact three-body kinematics have to be used, since the photon changes the muon kinematics and the momentum transfer to the proton (see \autoref{eq:Q2_had}). In addition, the acceptance of the detector can depend on the energy loss of the muon, so that the radiative tail is preferably simulated with a Monte Carlo event generator~\cite[Sec.~IV]{Vanderhaeghen2000}.
+
+\subsubsection{Dependence on the Lepton Mass}
+The size of the lepton-side corrections is governed by the coefficient
+\begin{equation}
+  B(Q^2)
+  =
+  \frac{v^2+1}{2v}L_v-1,
+  \label{eq:B_coefficient}
+\end{equation}
+which multiplies the IR-divergent terms of the vertex correction and of the soft-photon emission as well as the logarithm of the maximum soft-photon energy \(\Delta E_s\) in \(\delta_R\)~\cite[Eqs.~(A17), (A63), (A64)]{Vanderhaeghen2000}. For \(Q^2\gg m^2\), \(B(Q^2)\rightarrow\ln(Q^2/m^2)-1\)~\cite[Eq.~(A65)]{Vanderhaeghen2000}. In elastic electron scattering at the momentum transfers of AMBER, this logarithm is large: \(B=7.3\) at \(Q^2=10^{-3}\,\mathrm{GeV}^2\) and \(B=10.9\) at \(Q^2=4\times10^{-2}\,\mathrm{GeV}^2\). For muons, \(Q^2\) is of the order of or smaller than \(m_\mu^2=0.0112\,\mathrm{GeV}^2\), and the coefficient is strongly suppressed: \(B=0.03\) at \(Q^2=10^{-3}\,\mathrm{GeV}^2\) and \(B=0.81\) at \(Q^2=4\times10^{-2}\,\mathrm{GeV}^2\), i.e., smaller by factors of about 250 and 14, respectively. The logarithmically enhanced part of the vertex correction and of the photon emission from the lepton is therefore strongly reduced in muon--proton scattering compared with electron--proton scattering at the same \(Q^2\). This suppression does not apply to the vacuum polarization: the electron loop contributes independently of the mass of the scattered lepton (see \autoref{eq:vac_pol_renormalized}).
 
 Which of the contributions discussed in this section are included in the simulation of this thesis, and how the cancellation of the infrared divergences is carried out numerically, is described in \autoref{chap:SimMcMule}.
 
