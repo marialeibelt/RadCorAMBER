@@ -27,7 +27,6 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.ticker as mticker
-import matplotlib.patheffects as pe
 from matplotlib.lines import Line2D
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -116,18 +115,17 @@ def sigma_panel(ax, runs, sig, events, style):
     sc = N_TOT / sig / 1e3 if events else 1.0          # ub -> k events
     cols = [S.color_for(r["xc"] * S.E_PER_XI) for r in runs]
     if style == "stack":
-        # Maria 20.12.: inside each piece (white) what this decade of xi_c adds, in ub and in events; no level labels
+        # Maria 20.12.: inside each piece (black) what this decade of xi_c adds, in ub and in events; no level labels
         order = np.argsort(v)                            # lowest sigma_R (largest xi_c) at the bottom
         bw, lo_ub = 0.8, 0.0
         to_k = N_TOT / sig / 1e3                         # ub -> k events
         for i, j in enumerate(order):
-            ax.bar([0], [(v[j] - lo_ub) * sc], bottom=lo_ub * sc, width=bw, color=cols[j], alpha=0.8, lw=0)
+            ax.bar([0], [(v[j] - lo_ub) * sc], bottom=lo_ub * sc, width=bw, color=cols[j], alpha=0.45, lw=0)
             ax.hlines(v[j] * sc, -bw / 2, bw / 2, color=cols[j], lw=2.5)
             d = v[j] - lo_ub
             sign = "+" if i else ""                      # bottom piece = starting value at xi_c = 1
-            ax.text(0, (lo_ub + d / 2) * sc, f"{sign}{d:.2f} µb\n{sign}{d * to_k:.1f}k events", ha="center",
-                    va="center", fontsize=10.5, color="white", fontweight="bold", linespacing=1.1,
-                    path_effects=[pe.withStroke(linewidth=2.2, foreground=cols[j])])
+            ax.text(0, (lo_ub + d / 2) * sc, f"{sign}{d:.3f} µb\n{sign}{d * to_k:.1f}k events", ha="center",
+                    va="center", fontsize=11, color="black", linespacing=1.1)
             lo_ub = v[j]
         ax.set_xlim(-0.5, 0.5)
         ax.set_xticks([0])
@@ -147,7 +145,7 @@ def sigma_panel(ax, runs, sig, events, style):
     ax.set_ylabel(r"net events in the R piece" if events else r"$\sigma_R$ (no photon cut) [$\mu$b]")
     if events:
         ax.yaxis.set_major_formatter(mticker.FuncFormatter(lambda y, _: f"{y:.0f}k" if y else "0"))
-    ax.set_ylim(0, (1.03 if style == "stack" else 1.18) * max(v * sc))
+    ax.set_ylim(0, (1.002 if style == "stack" else 1.18) * max(v * sc))
     ax.grid(True, axis="y", alpha=0.7, lw=0.9)
     ax.spines["top"].set_visible(True)
     ax.spines["right"].set_visible(True)
@@ -190,7 +188,7 @@ def draw(runs, events, sig, left=None):
     topx.set_xticklabels([ename(10.0 ** k) for k in ks], fontsize=14)
 
     # legend inside the empty upper middle (between the noise spikes on the left and the peak on the right)
-    ncol, fs = 3, 13
+    ncol, fs = 3, 15
     n_ent = len(runs) + 1
     nrows = -(-n_ent // ncol)
     core = [S.fmt_pow10(r["xc"]).strip("$") for r in runs]
@@ -199,7 +197,7 @@ def draw(runs, events, sig, left=None):
     hs += [Line2D([], [], color=S.color_for(r["xc"] * S.E_PER_XI), lw=3,
                   label=rf"{pre[i]}(≈ {ename(r['xc'] * S.E_PER_XI)})") for i, r in enumerate(runs)]
     ax.legend(handles=hs, title=r"R, $\xi_c$  (≈ $E_\gamma^{min}$ for forward photons):", ncol=ncol,
-              loc="upper right", bbox_to_anchor=(0.995, 0.985), fontsize=fs, title_fontsize=14,
+              loc="upper right", bbox_to_anchor=(0.995, 0.985), fontsize=fs, title_fontsize=16,
               alignment="left", frameon=True, facecolor="white", edgecolor="#888888", framealpha=1.0).set_zorder(10)
 
     if left:
