@@ -37,3 +37,32 @@ Spalte "Was prüfen" = die Aussage bzw. Zahl, die in der Introduction aus dieser
 - **Finite-Size-Effekt ∝ m_r³:** |ψ_nS(0)|² ∝ 1/a³ ∝ m_r³ → 186³ ≈ 6·10⁶.
 - **Strahlungskorrekturen ∝ ln(Q²/m_ℓ²):** Standardaussage, z. B. aus Vanderhaeghen et al. 2000 (in der Arbeit schon als `Vanderhaeghen2000` zitiert) oder dem McMule-Paper belegen.
 - **Den CDS-Link zum AMBER-Proposal** bitte selbst kontrollieren; die Record-Nummer weiß ich nicht sicher.
+
+# Quellen für das Theoretical-Background-Kapitel – noch selbst prüfen (eingefügt 20.12.)
+
+Keys stehen so in `chapters/Theoretical Background.tex`. Bei Lehrbüchern ggf. Kapitel/Seite ergänzen
+(`\cite[Ch.~X]{Key}`). Gleichungsnummern bei Vanderhaeghen2000 sind schon in der .tex (`\cite[Eq.~(A10)]{…}`).
+
+| Key | Quelle | Link | Wofür (Stelle im Kapitel) |
+|---|---|---|---|
+| `Thomson2013` | M. Thomson, *Modern Particle Physics*, Cambridge University Press (2013) | – | Fermis Goldene Regel (Abschnitt „From Transition Rates …“) |
+| `PDG` | Particle Data Group, Review „Kinematics“ (neueste Ausgabe; 2024: Navas et al., Phys. Rev. D 110, 030001) | https://pdg.lbl.gov | dΓ, Phasenraum, 2→n-Wirkungsquerschnitt, Mandelstam, dσ/dt, Källén-Funktion |
+| `PeskinSchroeder1995` | M. Peskin, D. Schroeder, *An Introduction to Quantum Field Theory*, Addison-Wesley (1995) | – | QED-Lagrangian, Feynman-Regel −ieγ^μ, Photonpropagator, Vollständigkeitsrelation, Spuridentitäten |
+| `Perdrisat2007` | Perdrisat, Punjabi, Vanderhaeghen, Prog. Part. Nucl. Phys. 59, 694 (2007) | https://arxiv.org/abs/hep-ph/0612014 | Protonvertex mit F₁, F₂ (Gl. proton_vertex) |
+| `CODATA2022` | CODATA 2022 (wie in der Introduction) | – | μ_p = 2.792847 |
+| `Fuchs2004` | Fuchs, Gegelia, Scherer, J. Phys. G 30, 1407 (2004) | https://arxiv.org/abs/nucl-th/0305070 | **prüfen, ob die vier ChPT-Abbildungen (EOMS vs. IR, O(q⁴)) wirklich von dort sind** (vorher `XXX`) |
+| `Sachs1962` | R. G. Sachs, Phys. Rev. 126, 2256 (1962) | https://doi.org/10.1103/PhysRev.126.2256 | Sachs-Formfaktoren G_E, G_M |
+| `Rosenbluth1950` | M. N. Rosenbluth, Phys. Rev. 79, 615 (1950) | https://doi.org/10.1103/PhysRev.79.615 | Rosenbluth-Formel |
+| `Mott1929` | N. F. Mott, Proc. R. Soc. Lond. A 124, 425 (1929) | https://doi.org/10.1098/rspa.1929.0127 | Mott-Wirkungsquerschnitt |
+| `HalzenMartin1984` | F. Halzen, A. D. Martin, *Quarks and Leptons*, Wiley (1984) | – | Mott-Formel mit Rückstoßfaktor E′/E (Lehrbuchform) |
+| `Hand1963` | Hand, Miller, Wilson, Rev. Mod. Phys. 35, 335 (1963) | https://doi.org/10.1103/RevModPhys.35.335 | Dipolfit Λ² = 0.71 GeV² – **prüfen, ob das die passende Originalquelle ist** |
+| `McMule2020` | Banerjee, Engel, Signer, Ulrich, „QED at NNLO with McMule“, SciPost Phys. 9, 027 (2020) | https://arxiv.org/abs/2007.01654 | Dipol in McMule (Code: `nucl/nucl_protonff.f95` Z. 30–39); „nur Abstrahlung vom Myon“ (Code: `nucl/nucl_mat_el.f95` `MP2MPG`, `nucl/nucl.f95` Z. 16 setzt die Protonladung in der Partition auf 0). **Prüfen, ob es ein eigenes McMule-Paper zu μp gibt, das besser passt.** |
+| `Vanderhaeghen2000` | Vanderhaeghen, Friedrich, Lhuillier, Marchand, Van Hoorebeke, Van de Wiele, Phys. Rev. C 62, 025501 (2000) | https://arxiv.org/abs/hep-ph/0001100 | Strahlungskorrekturen, App. A (Gl. A9–A17), Bethe–Heitler, Protonseite/TPE (App. A 7) |
+| `BlochNordsieck1937` | F. Bloch, A. Nordsieck, Phys. Rev. 52, 54 (1937) | https://doi.org/10.1103/PhysRev.52.54 | Aufhebung der IR-Divergenzen (virtuell + reell weich) |
+| `M.Depour` | Mehrans Arbeit (Abbildung Processes_Mehran.pdf) | – | wird durch die neue Prozess-Abbildung ersetzt |
+
+## Ohne Quelle, weil selbst hergeleitet (numerisch geprüft 20.12., Claude)
+- E′_μ exakt (Gl. outgoing_muon_energy), dQ²/dθ, dQ²/dΩ, dσ/dΩ exakt, Hadrontensor in Sachs-Form, |M_Born|² exakt:
+  mit direkter Spurrechnung (Dirac-Matrizen numerisch) bei E = 100 GeV, θ = 0.3 und 20 mrad bis auf Rundung gleich.
+  Exakte Formel vs. Rosenbluth: Abweichung 2·10⁻⁶ (0.3 mrad) bzw. 3·10⁻⁷ (20 mrad).
+  Optional trotzdem „see e.g.“ auf ein Lehrbuch.

@@ -10,7 +10,7 @@ are used.
 
 \section{From Transition Rates to Scattering Cross Sections}
 
-The transition rate of a quantum mechanical process is described by Fermi's golden rule. It relates the probability of a transition between an initial and a final state to the interaction matrix element and the available phase space,
+The transition rate of a quantum mechanical process is described by Fermi's golden rule~\cite{Thomson2013}. It relates the probability of a transition between an initial and a final state to the interaction matrix element and the available phase space,
 
 \begin{equation}
     \Gamma_{i\rightarrow f}
@@ -20,11 +20,11 @@ The transition rate of a quantum mechanical process is described by Fermi's gold
     \rho(E_f).
 \end{equation}
 
-Here, \(\mathcal{M}_{fi}\) is the transition matrix element and contains the dynamical information about the interaction. The factor \(\rho(E_f)\) describes the density of accessible final states and therefore contains the kinematic information of the process. It depends on the masses, energies, and momenta of the particles involved.
+Here, \(\mathcal{M}_{fi}\) is the transition matrix element, which describes the interaction itself. The factor \(\rho(E_f)\) is the density of accessible final states and depends only on the masses, energies, and momenta of the particles involved.
 
 In relativistic quantum field theory, the corresponding quantity is the invariant scattering amplitude \(\mathcal{M}\), which is obtained from the relevant Feynman diagrams. The nonrelativistic transition matrix element \(\mathcal{M}_{fi}\) and the relativistic invariant amplitude \(\mathcal{M}\) play similar roles, but are defined using different normalization conventions for the particle states.
 
-For the decay of one initial particle with four-momentum \(p_1\) into \(n\) final-state particles, the differential transition rate is given by
+For the decay of one initial particle with four-momentum \(p_1\) into \(n\) final-state particles, the differential transition rate is given by~\cite{PDG}
 
 \begin{equation}
     d\Gamma
@@ -55,7 +55,7 @@ The four-dimensional delta function ensures conservation of energy and momentum.
     \frac{d\Gamma}{\text{flux}}.
 \end{equation}
 
-The flux factor accounts for the relative motion of the incoming particles and normalizes the transition probability to the number of possible collisions. For a general \(2\rightarrow n\) scattering process, the Lorentz-invariant cross section is
+The flux factor accounts for the relative motion of the incoming particles and normalizes the transition probability to the number of possible collisions. For a general \(2\rightarrow n\) scattering process, the Lorentz-invariant cross section is~\cite{PDG}
 
 \begin{equation}
     d\sigma
@@ -116,7 +116,7 @@ The invariant momentum transfer is defined as
 
 such that \(Q^2>0\) for the spacelike momentum transfers relevant to elastic scattering. The value of \(Q^2\) determines the spatial resolution of the interaction: larger momentum transfers correspond to smaller distance scales being probed inside the proton.
 
-The Mandelstam variables provide a convenient Lorentz-invariant description of the scattering kinematics. For the elastic \(2\rightarrow2\) process considered here, they are
+For the elastic \(2\rightarrow2\) process considered here, the Lorentz-invariant Mandelstam variables~\cite{PDG} are
 
 \[
 s=(p_1+p_2)^2
@@ -140,16 +140,12 @@ u=(p_1-p_4)^2
 =m_p^2+m_\mu^2-2m_pE'_\mu.
 \]
 
-They satisfy
-
-\[
-s+t+u=2m_p^2+2m_\mu^2.
-\]
+They satisfy \(s+t+u=2m_p^2+2m_\mu^2\).
 
 
 \section{Differential Cross Section for Elastic Muon--Proton Scattering}
 
-The differential cross section for elastic muon--proton scattering can be expressed in terms of the Mandelstam variables and the invariant matrix element. For a general \(2\rightarrow2\) process,
+The differential cross section for elastic muon--proton scattering can be expressed in terms of the Mandelstam variables and the invariant matrix element. For a general \(2\rightarrow2\) process~\cite{PDG},
 
 \[
 \frac{d\sigma}{dt}
@@ -158,7 +154,7 @@ The differential cross section for elastic muon--proton scattering can be expres
 \overline{|\mathcal{M}|^2},
 \]
 
-where \(p_{\mathrm{cm}}\) denotes the magnitude of either incoming particle momentum in the center-of-mass frame. It can be expressed using the Källén function,
+where \(p_{\mathrm{cm}}\) denotes the magnitude of either incoming particle momentum in the center-of-mass frame. It can be expressed using the Källén function~\cite{PDG},
 
 \[
 \lambda(s,m_\mu^2,m_p^2)
@@ -186,7 +182,7 @@ The differential cross section can therefore be written in the Lorentz-invariant
 \label{eq:dsigma_dt}
 \end{equation}
 
-While \(d\sigma/dt\) provides a compact invariant description, the experimentally accessible quantities are the energy and scattering angle of the outgoing muon. It is therefore useful to express the cross section in terms of the solid angle,
+While \(d\sigma/dt\) provides a compact invariant description, the experimentally accessible quantities are the energy and scattering angle of the outgoing muon. The cross section is therefore expressed in terms of the solid angle,
 
 \begin{equation}
 \frac{d\sigma}{d\Omega}
@@ -326,7 +322,7 @@ This expression contains the exact two-body phase-space and recoil factors for a
 
 \section{Born Approximation}
 
-The starting point for calculating the scattering amplitude is the interaction part of the QED Lagrangian. At leading order in quantum electrodynamics, referred to as the Born approximation, muon--proton scattering is described by the exchange of a single virtual photon.
+The starting point for calculating the scattering amplitude is the interaction part of the QED Lagrangian~\cite{PeskinSchroeder1995}. At leading order in quantum electrodynamics, referred to as the Born approximation, muon--proton scattering is described by the exchange of a single virtual photon.
 
 For a charged fermion, the electromagnetic interaction is described by
 
@@ -338,29 +334,9 @@ For a charged fermion, the electromagnetic interaction is described by
 
 where \(\psi\) is the Dirac spinor field representing the charged fermion, \(A_\mu\) is the electromagnetic four-potential, \(\gamma^\mu\) are the Dirac gamma matrices, \(e>0\) is the elementary charge, and \(Q_f\) is the fermion charge in units of \(e\).
 
-Introducing the electromagnetic current
+With the electromagnetic current \(j^\mu_{\mathrm{em}}=Q_f\overline{\psi}\gamma^\mu\psi\), the interaction Lagrangian becomes \(\mathcal{L}_{\mathrm{int}}=-ej^\mu_{\mathrm{em}}A_\mu\), i.e., the photon field couples to the electromagnetic current. In a Feynman diagram, this coupling is a vertex connecting a charged fermion to a photon.
 
-\[
-j^\mu_{\mathrm{em}}
-=
-Q_f\overline{\psi}\gamma^\mu\psi,
-\]
-
-the interaction Lagrangian becomes
-
-\[
-\mathcal{L}_{\mathrm{int}}
-=
--ej^\mu_{\mathrm{em}}A_\mu.
-\]
-
-This expression directly shows that the electromagnetic interaction arises from the coupling between the electromagnetic current and the electromagnetic field. In a scattering process, this interaction is represented diagrammatically by a vertex connecting a charged fermion to a photon.
-
-For a point-like fermion such as the muon, the electromagnetic vertex follows directly from the QED interaction Lagrangian. Apart from the charge factor \(Q_\mu\), the corresponding Feynman rule is
-
-\[
--ie\gamma^\mu.
-\]
+For a point-like fermion such as the muon, the electromagnetic vertex follows directly from the QED interaction Lagrangian. Apart from the charge factor \(Q_\mu\), the corresponding Feynman rule is \(-ie\gamma^\mu\)~\cite{PeskinSchroeder1995}.
 
 Including the incoming and outgoing muon spinors, the muon vertex is
 
@@ -373,7 +349,7 @@ u(p_2),
 
 where \(u(p_2)\) and \(\overline{u}(p_4)\) describe the incoming and outgoing muon, respectively.
 
-For a composite particle such as the proton, the electromagnetic vertex is modified by its internal structure. This modification is described by electromagnetic form factors, which characterize the proton's internal charge and magnetization structure as a function of the momentum transfer. The proton vertex can be written as
+For a composite particle such as the proton, the electromagnetic vertex is modified by its internal structure~\cite{Perdrisat2007}. This modification is described by electromagnetic form factors, which characterize the proton's internal charge and magnetization structure as a function of the momentum transfer. The proton vertex can be written as
 
 \[
 \overline{u}(p_3)
@@ -393,14 +369,7 @@ F_2(Q^2),
 \label{eq:proton_vertex}
 \end{equation}
 
-where
-
-\[
-\sigma^{\nu\rho}
-=
-\frac{i}{2}
-[\gamma^\nu,\gamma^\rho].
-\]
+where \(\sigma^{\nu\rho}=\frac{i}{2}[\gamma^\nu,\gamma^\rho]\).
 
 The Dirac form factor \(F_1\) describes the charge-like part of the proton's electromagnetic interaction, while the Pauli form factor \(F_2\) accounts for its anomalous magnetic contribution. At zero momentum transfer, they satisfy
 
@@ -411,9 +380,9 @@ F_2(0)=\kappa_p=\mu_p-1,
 \]
 
 where \(\kappa_p\) is the anomalous magnetic moment and
-\(\mu_p=2.792847\) is the dimensionless proton magnetic moment in units of the nuclear magneton.
+\(\mu_p=2.792847\) is the dimensionless proton magnetic moment in units of the nuclear magneton~\cite{CODATA2022}.
 
-The \(Q^2\) dependence of the two proton form factors is illustrated in \autoref{fig:FormFac}. Both form factors change as the momentum transfer increases, reflecting the fact that the proton is not point-like. The comparison of the two calculation schemes also illustrates how different theoretical treatments of the hadronic structure affect the detailed \(Q^2\) dependence.
+The \(Q^2\) dependence of the two proton form factors is illustrated in \autoref{fig:FormFac}. Both form factors change as the momentum transfer increases, reflecting the fact that the proton is not point-like.
 
 \begin{figure}[htbp]
     \centering
@@ -432,11 +401,11 @@ The \(Q^2\) dependence of the two proton form factors is illustrated in \autoref
         \label{fig:F2}
     \end{subfigure}
 
-    \caption{Dirac and Pauli form factors of the proton in relativistic chiral perturbation theory at \(\mathcal{O}(q^4)\). The solid lines represent the extended on-mass-shell (EOMS) scheme, while the dashed lines show the result obtained using infrared regularization. Figures adapted from \cite{XXX}.}
+    \caption{Dirac and Pauli form factors of the proton in relativistic chiral perturbation theory at \(\mathcal{O}(q^4)\). The solid lines represent the extended on-mass-shell (EOMS) scheme, while the dashed lines show the result obtained using infrared regularization. Figures adapted from \cite{Fuchs2004}.}
     \label{fig:FormFac}
 \end{figure}
 
-For the interpretation of elastic scattering, it is useful to introduce the Sachs form factors. They are related to the Dirac and Pauli form factors by
+For elastic scattering, the Sachs form factors~\cite{Sachs1962} are used. They are related to the Dirac and Pauli form factors by
 
 \begin{equation}
 G_E(Q^2)
@@ -462,7 +431,7 @@ G_E(0)=1,
 G_M(0)=\mu_p.
 \]
 
-The Sachs form factors provide a more direct description of the electric and magnetic structure of the proton. Their \(Q^2\) dependence is shown in \autoref{fig:Sachs}. Both \(G_E\) and \(G_M\) decrease as the momentum transfer increases, indicating that the electromagnetic structure of the proton becomes resolved. Of particular importance for the proton-radius measurement is the behavior of \(G_E\) close to \(Q^2=0\). As discussed in the introduction, the slope of \(G_E\) in this region determines the proton charge radius. Measurements at very small \(Q^2\), such as those performed by AMBER, are therefore especially sensitive to this quantity.
+Unlike \(F_1\) and \(F_2\), the Sachs form factors enter the cross section without an interference term between the electric and the magnetic part (see \autoref{eq:rosenbluth}). Their \(Q^2\) dependence is shown in \autoref{fig:Sachs}. Both \(G_E\) and \(G_M\) decrease as the momentum transfer increases. For the proton-radius measurement, the behavior of \(G_E\) close to \(Q^2=0\) is decisive: according to \autoref{eq:rp}, its slope at \(Q^2=0\) determines the proton charge radius. Measurements at very small \(Q^2\), such as those performed by AMBER, are therefore especially sensitive to this quantity.
 
 \begin{figure}[htbp]
     \centering
@@ -481,11 +450,11 @@ The Sachs form factors provide a more direct description of the electric and mag
         \label{fig:GM}
     \end{subfigure}
 
-    \caption{Electric and magnetic Sachs form factors of the proton at \(\mathcal{O}(q^4)\). The solid lines represent the EOMS scheme and the dashed lines the infrared-regularization result. Figures adapted from \cite{XXX}.}
+    \caption{Electric and magnetic Sachs form factors of the proton at \(\mathcal{O}(q^4)\). The solid lines represent the EOMS scheme and the dashed lines the infrared-regularization result. Figures adapted from \cite{Fuchs2004}.}
     \label{fig:Sachs}
 \end{figure}
 
-The exchanged virtual photon connects the muon and proton vertices. Since it is an internal particle, it is represented by a propagator rather than an external photon wave function. In Feynman gauge, a convenient gauge choice in which the photon propagator takes a particularly simple form, it is given by
+The exchanged virtual photon connects the muon and proton vertices. Since it is an internal particle, it is represented by a propagator rather than an external photon wave function. In Feynman gauge, it is given by~\cite{PeskinSchroeder1995}
 
 \[
 \frac{-ig_{\mu\nu}}{q^2}.
@@ -493,10 +462,10 @@ The exchanged virtual photon connects the muon and proton vertices. Since it is 
 
 The muon and proton vertices carry the Lorentz indices \(\mu\) and \(\nu\), respectively, corresponding to the leptonic and hadronic spinor chains. The virtual-photon propagator connects these two currents, with the metric tensor \(g_{\mu\nu}\) contracting the Lorentz indices according to the Einstein summation convention.
 
-Written with both Lorentz indices explicitly, the Born matrix element is
+Written with both Lorentz indices explicitly, the product of the Feynman rules gives the Born amplitude \(i\mathcal{M}_{\mathrm{Born}}\),
 
 \begin{equation}
-\mathcal{M}_{\mathrm{Born}}
+i\mathcal{M}_{\mathrm{Born}}
 =
 \left[
 Q_\mu
@@ -512,15 +481,7 @@ u(p_1)
 \right].
 \end{equation}
 
-The contraction with the metric tensor lowers the Lorentz index of the proton vertex,
-
-\[
-g_{\mu\nu}\Gamma^\nu(Q^2)
-=
-\Gamma_\mu(Q^2),
-\]
-
-so that the matrix element can be written more compactly as
+The contraction with the metric tensor lowers the Lorentz index of the proton vertex, \(g_{\mu\nu}\Gamma^\nu(Q^2)=\Gamma_\mu(Q^2)\). With \((-ie)^2(-i)=ie^2\), the factor \(i\) cancels on both sides, and the matrix element can be written more compactly as
 
 \begin{equation}
 \mathcal{M}_{\mathrm{Born}}
@@ -612,7 +573,7 @@ Since \(Q_\mu=-1\), the charge factor satisfies \(Q_\mu^2=1\) in the squared amp
 \right].
 \]
 
-To evaluate the spin sums, the completeness relation for Dirac spinors is used,
+To evaluate the spin sums, the completeness relation for Dirac spinors is used~\cite{PeskinSchroeder1995},
 
 \[
 \sum_s
@@ -621,15 +582,7 @@ u(p,s)\overline{u}(p,s)
 \slashed{p}+m,
 \]
 
-where
-
-\[
-\slashed{p}
-=
-\gamma^\mu p_\mu.
-\]
-
-This relation converts the products of spinors into traces over gamma matrices. The spin-averaged squared matrix element can consequently be written as
+where \(\slashed{p}=\gamma^\mu p_\mu\). This relation converts the products of spinors into traces over gamma matrices. The spin-averaged squared matrix element can consequently be written as
 
 \begin{equation}
 \overline{|\mathcal{M}|^2}
@@ -669,7 +622,7 @@ H_{\mu\nu}
 
 The factorization into a leptonic and a hadronic tensor separates the two parts of the interaction. The leptonic tensor describes the coupling of the virtual photon to the point-like muon, whereas the hadronic tensor contains the electromagnetic structure of the proton through its form factors.
 
-For the muon, the leptonic tensor can be evaluated using the standard gamma-matrix trace identities,
+For the muon, the leptonic tensor can be evaluated using the standard gamma-matrix trace identities~\cite{PeskinSchroeder1995},
 
 \begin{equation}
 L^{\mu\nu}
@@ -695,7 +648,7 @@ q_\nu L^{\mu\nu}
 0.
 \]
 
-To evaluate the hadronic tensor, it is convenient to introduce
+The hadronic tensor is written using
 
 \begin{equation}
 \tau
@@ -804,13 +757,13 @@ Q^2\left(4m_p^2+Q^2\right)
 
 \subsection{Ultrarelativistic Limit}
 
-For the \SI{100}{GeV} muon beam used in the AMBER proton-radius measurement, the incoming muon energy is much larger than the muon mass. It is therefore useful to consider the ultrarelativistic limit
+For the \SI{100}{GeV} muon beam used in the AMBER proton-radius measurement, the incoming muon energy is much larger than the muon mass. The ultrarelativistic limit
 
 \[
-E_\mu\gg m_\mu.
+E_\mu\gg m_\mu
 \]
 
-In this limit,
+is therefore considered. In this limit,
 
 \[
 p_\mu\simeq E_\mu,
@@ -890,7 +843,7 @@ g^{\mu\nu}p_4\cdot p_2
 
 The hadronic tensor in \autoref{eq:hadronic_tensor_sachs}, however, remains unchanged, since the ultrarelativistic approximation concerns the muon kinematics rather than the proton structure.
 
-Combining the leptonic and hadronic tensors leads to the Rosenbluth form of the elastic Born cross section,
+Combining the leptonic and hadronic tensors leads to the Rosenbluth form of the elastic Born cross section~\cite{Rosenbluth1950},
 
 \begin{equation}
 \frac{d\sigma_{\mathrm{Born}}}{d\Omega}
@@ -907,7 +860,7 @@ Combining the leptonic and hadronic tensors leads to the Rosenbluth form of the 
 \label{eq:rosenbluth}
 \end{equation}
 
-Here, the Mott factor describes scattering from a point-like charged target. With the recoil factor included in the convention used here, it is
+Here, the Mott factor describes scattering from a point-like charged target~\cite{Mott1929,HalzenMartin1984}. With the recoil factor included in the convention used here, it is
 
 \begin{equation}
 \frac{d\sigma_{\mathrm{Mott}}}{d\Omega}
@@ -923,13 +876,7 @@ Here, the Mott factor describes scattering from a point-like charged target. Wit
 \label{eq:mott_cross_section}
 \end{equation}
 
-where
-
-\[
-\alpha=\frac{e^2}{4\pi}
-\]
-
-is the fine-structure constant. The virtual-photon polarization parameter is
+where \(\alpha=e^2/(4\pi)\) is the fine-structure constant. The virtual-photon polarization parameter is
 
 \begin{equation}
 \epsilon
@@ -943,10 +890,10 @@ is the fine-structure constant. The virtual-photon polarization parameter is
 \label{eq:epsilon}
 \end{equation}
 
-The Rosenbluth expression makes the role of the proton structure explicit: the electric and magnetic contributions enter separately through \(G_E\) and \(G_M\), while a point-like proton would correspond to structure-independent form factors.
+In the Rosenbluth formula, the electric and magnetic contributions enter separately through \(G_E\) and \(G_M\). For a point-like Dirac proton (\(F_1=1\), \(F_2=0\), i.e., \(G_E=G_M=1\)), \autoref{eq:rosenbluth} reduces to the Mott cross section multiplied by \(1+2\tau\tan^2(\theta_\mu/2)\).
 
 
-For the numerical description used later in this thesis, the Sachs form factors are represented by the empirical dipole parametrization
+For the numerical description used later in this thesis, the Sachs form factors are represented by the empirical dipole parametrization~\cite{Hand1963}, as implemented in McMule~\cite{McMule2020}
 
 \begin{equation}
 G_D(Q^2)
@@ -957,13 +904,7 @@ G_D(Q^2)
 \label{eq:dipole_form_factor}
 \end{equation}
 
-with
-
-\[
-\Lambda^2
-=
-0.71\,\mathrm{GeV}^2.
-\]
+with \(\Lambda^2=0.71\,\mathrm{GeV}^2\).
 
 The proton electric and magnetic form factors are then parametrized as
 
@@ -994,7 +935,7 @@ G_M(Q^2)
 
 
 \section{Radiative Corrections}
-The Born approximation developed in the preceding sections describes elastic muon--proton scattering by the exchange of a single virtual photon. For a measurement of the proton charge radius, however, the measured distributions must also account for higher-order electromagnetic effects. In particular, photons can occur as virtual particles inside loop diagrams or be emitted as real particles in the final state. The contribution processes are pictured in \autoref{fig:processes}. These processes modify both the probability of a scattering event and the relation between the measured muon kinematics and the momentum transfer to the proton. The discussion in this section follows primarily the treatment of QED radiative corrections by Vanderhaeghen et al. \cite{XXX}, especially their Appendix A on elastic lepton--nucleon scattering and their discussion of the radiative tail in Section IV. The expressions are adapted to muon--proton scattering, retaining the finite muon mass. Unlike the principal reaction considered in that work, namely $ep \rightarrow ep\gamma$ with an observed photon at lowest order, the Born process considered here is $\mu p \rightarrow \mu p$. Consequently, the perturbative order and the set of diagrams to be included must be defined relative to the elastic two-body reaction.
+The Born approximation developed in the preceding sections describes elastic muon--proton scattering by the exchange of a single virtual photon. For a measurement of the proton charge radius, however, the measured distributions must also account for higher-order electromagnetic effects. In particular, photons can occur as virtual particles inside loop diagrams or be emitted as real particles in the final state. The contributing processes are shown in \autoref{fig:processes}. These processes modify both the probability of a scattering event and the relation between the measured muon kinematics and the momentum transfer to the proton. The discussion in this section follows primarily the treatment of QED radiative corrections by Vanderhaeghen et al.~\cite{Vanderhaeghen2000}, especially their Appendix A on elastic lepton--nucleon scattering and their discussion of the radiative tail in Section IV. The expressions are adapted to muon--proton scattering, retaining the finite muon mass. Unlike the principal reaction considered in that work, namely $ep \rightarrow ep\gamma$ with an observed photon at lowest order, the Born process considered here is $\mu p \rightarrow \mu p$. Consequently, the perturbative order and the set of diagrams to be included must be defined relative to the elastic two-body reaction.
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=1.\textwidth]{figures/Processes_Mehran.pdf}
@@ -1020,13 +961,13 @@ The term $|\mathcal{M}_{\mathrm{virt}}|^2$ is beyond NLO and is not included. Af
       +\mathrm d\sigma_{\mathrm{real}}.
   \label{eq:nlo_symbolic}
 \end{equation}
-The final two terms must not, in general, be interpreted as separately finite physical observables. Both virtual corrections and real-photon emission give rise to so-called infrared divergences. These divergences arise from the behavior of propagator denominators when the photon four-momentum approaches zero, causing the corresponding integrals to diverge. These Photons with very low energies are referred to as "soft photons". Although the virtual and real-emission contributions are individually infrared divergent, each contains a finite and a divergent part. The divergent terms have opposite signs and cancel when both contributions are combined, leaving an overall finite result.
+The final two terms must not, in general, be interpreted as separately finite physical observables. Both virtual corrections and real-photon emission give rise to so-called infrared divergences. These divergences arise from the behavior of propagator denominators when the photon four-momentum approaches zero, causing the corresponding integrals to diverge. Photons with very low energies are referred to as soft photons. Although the virtual and real-emission contributions are individually infrared divergent, each contains a finite and a divergent part. The divergent terms have opposite signs and cancel when both contributions are combined, leaving an overall finite result~\cite{BlochNordsieck1937,Vanderhaeghen2000}.
 
-\subsection{Virtual One-Loop correction}
-At one-loop order they comprise corrections to the muon and proton electromagnetic vertices, charged-particle self-energies, photon vacuum polarization, and direct and crossed two-photon-exchange diagrams. It is useful to distinguish between corrections that can be calculated within QED without introducing additional assumptions about the internal proton structure and those that require further hadronic input. The former include the leptonic vertex corrections, lepton self-energy corrections, and photon vacuum polarization. In contrast, corrections involving the proton, such as proton vertex corrections, proton self-energy contributions, and two-photon exchange (TPE), generally require additional information about the proton's internal structure, particularly when intermediate proton states are off-shell.
+\subsection{Virtual One-Loop Corrections}
+At one-loop order, the virtual corrections comprise corrections to the muon and proton electromagnetic vertices, charged-particle self-energies, photon vacuum polarization, and direct and crossed two-photon-exchange diagrams. It is useful to distinguish between corrections that can be calculated within QED without introducing additional assumptions about the internal proton structure and those that require further hadronic input. The former include the leptonic vertex corrections, lepton self-energy corrections, and photon vacuum polarization. In contrast, corrections involving the proton, such as proton vertex corrections, proton self-energy contributions, and two-photon exchange (TPE), generally require additional information about the proton's internal structure, particularly when intermediate proton states are off-shell~\cite{Vanderhaeghen2000}.
 
 \subsubsection{Muon Vertex Correction}
-The muon vertex corretion is a one-loop diagram in which a virtual photon is emitted and reabsorbed by the muon, thereby modifying the muon--photon vertex. The electromagnetic muon current now contains a corrected vertex $\Lambda^\nu_\mu(p_4,p_2)$,
+The muon vertex correction is a one-loop diagram in which a virtual photon is emitted and reabsorbed by the muon, thereby modifying the muon--photon vertex. The electromagnetic muon current now contains a corrected vertex $\Lambda^\nu_\mu(p_4,p_2)$,
 \begin{equation}
   Q_\mu\,\overline{u}(p_4)(-ie)\Lambda^\nu_\mu(p_4,p_2)u(p_2),
   \label{eq:nlo_corrected_muon_current}
@@ -1040,7 +981,7 @@ The on-shell vertex of \autoref{eq:nlo_corrected_muon_current} can be expressed 
 \end{equation}
 Here, \(F(Q^2)\) and \(G(Q^2)\) are the one-loop correction functions describing the electromagnetic interaction of the muon. The function \(F(Q^2)\) modifies the Dirac contribution proportional to \(\gamma^\nu\), while \(G(Q^2)\) introduces an additional Pauli-type contribution. These functions should not be confused with the proton form factors \(F_1(Q^2)\) and \(F_2(Q^2)\) introduced in \autoref{eq:proton_vertex}. At Born level, both correction functions vanish, and the original muon vertex is recovered. The minus sign in front of $G(Q^2)$ follows from the convention $q=p_2-p_4$ used throughout this chapter.
 
-The corrected vertex accounts for the additional photon carrying momentum that is not fixed by the external kinematics. All possible momenta are taking care of in the loop integral. Using the QED Feynman rules in Feynman gauge, the unrenormalized vertex through one-loop order is
+The momentum of the additional virtual photon is not fixed by the external kinematics, so the loop integral runs over all its values. Using the QED Feynman rules in Feynman gauge, the unrenormalized vertex through one-loop order is~\cite[Eq.~(A9)]{Vanderhaeghen2000}
 \begin{equation}
 \begin{split}
   \Lambda^\nu_\mu(p_4,p_2)
@@ -1055,7 +996,7 @@ The corrected vertex accounts for the additional photon carrying momentum that i
 \end{split}
 \label{eq:nlo_muon_vertex_integral}
 \end{equation}
-The loop integral is evaluated using dimensional regularization (DR), in which the number of spacetime dimensions is extended from four to \( D=4-2\varepsilon\). Here, \(\varepsilon\) is a regularization parameter describing the deviation from four dimensions, while \(\mu_{\mathrm{DR}}\) is an auxiliary mass scale introduced to preserve the correct mass dimension of the electromagnetic coupling. It should not be confused with the muon mass \(m_\mu\). By evaluating the integral in \(D\) dimensions, divergences can be isolated as terms proportional to \(1/\varepsilon\), which become singular in the limit \(\varepsilon\rightarrow 0\).
+The loop integral is evaluated using dimensional regularization (DR)~\cite{Vanderhaeghen2000}, in which the number of spacetime dimensions is extended from four to \( D=4-2\varepsilon\). Here, \(\varepsilon\) is a regularization parameter describing the deviation from four dimensions, while \(\mu_{\mathrm{DR}}\) is an auxiliary mass scale introduced to preserve the correct mass dimension of the electromagnetic coupling. It should not be confused with the muon mass \(m_\mu\). By evaluating the integral in \(D\) dimensions, divergences can be isolated as terms proportional to \(1/\varepsilon\), which become singular in the limit \(\varepsilon\rightarrow 0\).
 
 To obtain finite physical predictions, the ultraviolet (UV) divergences arising from large loop momenta must be removed through a procedure called "renormalization". This is achieved by redefining the parameters and fields of the theory and introducing additional terms, known as "counterterms", which cancel the UV-divergent contributions from the loop integrals. In the on-shell renormalization scheme, the counterterms are chosen such that the masses and electric charges appearing in the renormalized theory correspond to their experimentally measured values, with the effects of loop corrections consistently taken into account. The remaining infrared (IR) divergences are not removed by renormalization but cancel when the virtual corrections are combined with the corresponding real soft-photon emission contributions.
 
@@ -1066,7 +1007,7 @@ The expression can be simplified using the on-shell conditions already employed 
  \label{eq:nlo_vertex_onshell_denominators}
 \end{align}
 
-Solving the integral in \autoref{eq:nlo_muon_vertex_integral} and identifying the coefficients of the two structures in the on-shell vertex gives the functions $F(Q^2)$ and $G(Q^2)$. To write the results compactly, we introduce
+Solving the integral in \autoref{eq:nlo_muon_vertex_integral} and identifying the coefficients of the two structures in the on-shell vertex gives the functions $F(Q^2)$ and $G(Q^2)$. To write the results compactly, the following abbreviations are used~\cite[Eq.~(A12)]{Vanderhaeghen2000},
 \begin{equation}
   v=\sqrt{1+\frac{4m_\mu^2}{Q^2}},
   \qquad L_v=\ln\!\left(\frac{v+1}{v-1}\right).
@@ -1079,9 +1020,9 @@ The ultraviolet and infrared poles are collected in the terms
   +\ln\!\left(\frac{4\pi\mu_{\mathrm{DR}}^2}{m_\mu^2}\right),
   \label{eq:nlo_vertex_regulator_terms}
 \end{equation}
-where $\gamma_E$ is the Euler--Mascheroni constant. In the dimensional-regularization convention used in the paper, $\varepsilon_{\mathrm{UV}}>0$ corresponds to $D<4$, whereas $\varepsilon_{\mathrm{IR}}<0$ corresponds to $D>4$.
+where $\gamma_E$ is the Euler--Mascheroni constant. In the dimensional-regularization convention of Ref.~\cite{Vanderhaeghen2000}, $\varepsilon_{\mathrm{UV}}>0$ corresponds to $D<4$, whereas $\varepsilon_{\mathrm{IR}}<0$ corresponds to $D>4$.
 
-With the notation introduced above, the one-loop correction function $F(Q^2)$ is
+With the notation introduced above, the one-loop correction function $F(Q^2)$ is~\cite[Eq.~(A10)]{Vanderhaeghen2000}
 \begin{equation}
 \begin{split}
   F(Q^2)=\frac{\alpha}{4\pi}\Bigg\{&R_{\mathrm{UV}}
@@ -1101,9 +1042,9 @@ where
   \operatorname{Sp}(z)
   =-\int_0^z\mathrm{d}t\,\frac{\ln(1-t)}{t}.
 \end{equation}
-is the so-called Spence function.
+is the so-called Spence function~\cite[Eq.~(A13)]{Vanderhaeghen2000}.
 
-The Pauli-type correction function \(G(Q^2)\) is given by
+The Pauli-type correction function \(G(Q^2)\) is given by~\cite[Eq.~(A11)]{Vanderhaeghen2000}
 \begin{equation}
   G(Q^2)=\frac{\alpha}{4\pi}
   \frac{v^2-1}{v}L_v.
@@ -1111,7 +1052,7 @@ The Pauli-type correction function \(G(Q^2)\) is given by
 \end{equation}
 The expression for $F(Q^2)$ contains both UV and IR divergent terms, while $G(Q^2)$ is finite. These expressions retain the full muon-mass dependence and do not assume $Q^2\gg m_\mu^2$.
 
-As described above, the UV divergence is removed by on-shell renormalization, which introduces a counterterm that cancels the $R_{\mathrm{UV}}$ term in \autoref{eq:nlo_muon_F_unrenormalized}, leading to the expression for the renormalized vertex correction function 
+As described above, the UV divergence is removed by on-shell renormalization. For the vertex, the counterterm is \((Z_1-1)\gamma^\nu\), where \(Z_1\) is the vertex renormalization constant. In the on-shell scheme, \(Z_1\) is fixed by requiring that the corrected vertex reproduces the physical muon charge at \(Q^2=0\), which gives \(Z_1=1-F(0)\)~\cite[Eqs.~(A15), (A16)]{Vanderhaeghen2000}. Besides the UV divergence, \(F(0)\) also contains an IR-divergent and a finite part, so the counterterm removes the $R_{\mathrm{UV}}$ term in \autoref{eq:nlo_muon_F_unrenormalized} and in addition shifts the IR-divergent and the finite terms. The renormalized vertex correction function is \(F_{\mathrm R}(Q^2)=F(Q^2)-F(0)\)~\cite[Eq.~(A17)]{Vanderhaeghen2000},
 \begin{equation}
 \begin{split}
   F_{\mathrm R}(Q^2)=\frac{\alpha}{2\pi}\Bigg\{&
@@ -1128,7 +1069,7 @@ As described above, the UV divergence is removed by on-shell renormalization, wh
 \label{eq:nlo_muon_F_renormalized_explicit}
 \end{equation}
 
-The remaining IR divergence is canceled by the corresponding contribution from real soft-photon emission.
+By construction, \(F_{\mathrm R}(0)=0\). The remaining IR divergence is canceled by the corresponding contribution from real soft-photon emission.
 
 The on-shell vertex introduced above therefore becomes
 \begin{equation}
@@ -1157,7 +1098,7 @@ This results in the equation for the NLO vertex amplitude
 
 
 
-\subsubsection{Self Energies}
+\subsubsection{Self-Energies}
 \subsubsection{Vacuum Polarization}
 \subsubsection{Two-Photon Exchange}
 \subsection{Real-Photon Emission}
@@ -1172,8 +1113,8 @@ p\mu\gamma,
 
 in which an additional photon is emitted from one of the charged external particles. In contrast to the non-radiative \(2\rightarrow2\) process, real photon emission produces a three-body final state. The photon carries energy and momentum away from the muon--proton system and can therefore significantly alter observables such as the outgoing-muon energy, scattering angle, and reconstructed momentum transfer.
 
-The virtual and real contributions must be combined using the same definition of the measured observable. Their sum is infrared finite, while the resulting numerical correction depends on the experimental phase-space definition, acceptance requirements, and photon-energy cuts. This makes a fully differential treatment of radiative corrections particularly important for the AMBER proton-radius measurement.
+The virtual and real contributions must be combined using the same definition of the measured observable. Their sum is infrared finite, while the resulting numerical correction depends on the experimental phase-space definition, acceptance requirements, and photon-energy cuts. For AMBER, the radiative corrections therefore have to be evaluated fully differentially, with the same event selection as in the measurement.
 
-If the photon is emitted by the muon, it is referred to as a Bethe-Heitler process. In both cases, the photon can be emitted from either the incoming or outgoing charged particle. In the following this will be referred to as initial-state radiation (ISR) and final-state radiation (FSR), respectively. 
+The photon can be emitted from the muon or from the proton. Emission from the muon is referred to as the Bethe--Heitler process~\cite{Vanderhaeghen2000}. In both cases, the photon can be emitted from either the incoming or the outgoing particle. In the following, this is referred to as initial-state radiation (ISR) and final-state radiation (FSR), respectively. The McMule calculation used in this thesis includes only photon emission from the muon; emission from the proton is not included~\cite{McMule2020}.
 
 
