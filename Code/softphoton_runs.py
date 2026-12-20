@@ -53,6 +53,15 @@ XI_RUNS = [  # (xi_c, run)
     (1e-11, "evtgen_15_12_xi1e-11_NLO0R"),
 ]
 
+# repeated runs with new seeds (18.12., Maria: "was auch immer du denkst"): both seeds are equally valid, so every
+# load of the original run returns the statistical (1/error^2-weighted) combination of all seeds (pymule Record.merge),
+# for the cross section and every histogram bin. Single values: Erkenntnisse KW51 / ToDo KW51 point 10.
+REPEATS = {
+    "evtgen_15_12_xi1e-5_NLO0R": ["evtgen_18_12_xi1e-5_NLO0R_reseed"],
+    "evtgen_03_12_Ronly_Ecut1e-2MeV": ["evtgen_18_12_Ronly_Ecut1e-2MeV_reseed"],
+    "evtgen_15_12_Ronly_Ecut1e-6MeV": ["evtgen_18_12_Ronly_Ecut1e-6MeV_reseed"],
+}
+
 # color by boundary energy: one fixed color per decade log10(E/MeV) = -6 (1 eV) ... 5 (100 GeV).
 # Repo palette (#19866B, #477E9E, #9772B5, #C2397F, #E6912E) as anchors, neighbours differ in hue AND lightness
 # (a continuous colormap made 1 MeV and 10 MeV indistinguishable, Maria 15.12.).
@@ -89,15 +98,22 @@ def finished(run):
     return True
 
 
-def record(run, *pieces):
+def _record_one(run, *pieces):
     with contextlib.redirect_stdout(io.StringIO()):
         setup(folder=str(BASE / run / "out"))
         return mergefks(*[sigma(p) for p in pieces]) * conv
 
 
-def value(run, *pieces):
-    """(cross section, error) in ub."""
-    rec = record(run, *pieces)
+def record(run, *pieces, combine=True):
+    """FKS-merged record in ub; with combine=True the finished repeats of the run (REPEATS) are merged in."""
+    runs = [run] + [r for r in REPEATS.get(run, []) if finished(r)] if combine else [run]
+    recs = [_record_one(r, *pieces) for r in runs]
+    return recs[0] if len(recs) == 1 else type(recs[0]).merge(*recs)
+
+
+def value(run, *pieces, combine=True):
+    """(cross section, error) in ub (repeats merged in unless combine=False)."""
+    rec = record(run, *pieces, combine=combine)
     return float(rec["value"][0]), float(rec["value"][1])
 
 

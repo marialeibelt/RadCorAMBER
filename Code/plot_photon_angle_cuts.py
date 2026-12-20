@@ -40,7 +40,7 @@ from plot_style import apply_style, COLORS  # noqa: E402
 import softphoton_runs as S  # noqa: E402
 
 apply_style()
-OUT = S.BASE / "McMule_Results/Figures/15_12_soft_photon"
+OUT = S.BASE / "McMule_Results/Figures/15_12_soft_photon/PhotonAngle"   # Maria moved them there (20.12.)
 M_MU, E_MU = 0.1056584, 100.0  # GeV
 VARS = [("logth5", "beam", r"photon angle to the incoming muon ($= z$ axis), lab", r"$\theta_{\gamma\mu}$  (log scale)"),
         ("logth35", "muon", "photon angle to the outgoing muon, lab", r"$\theta_{\gamma\mu'}$  (log scale)")]

@@ -81,7 +81,7 @@ def main():
         for xi_, yi, ei, ui in zip(x, y, e, use):
             pull = (yi - (p[0] * xi_ + p[1])) / ei
             lines.append(f"    x = {xi_:+.3f}  y = {yi:+.5f} +- {ei:.5f} ub  pull {pull:+.2f}" + ("" if ui else "  (not in fit)"))
-    for panel in (None, "pulls", "residuals"):
+    for panel in (None, "residuals"):                 # pulls version dropped (Maria deleted it, 20.12.)
         draw(series, fits, xc, xx, panel)
     (OUT / "15_12_soft_photon_crosscheck_energy.txt").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
