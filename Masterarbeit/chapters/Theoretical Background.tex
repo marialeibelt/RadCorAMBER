@@ -2,12 +2,6 @@
 \label{chap:Theory}
 \acresetall
 
-Throughout this chapter, natural units with \(\hbar=c=1\) and the metric convention
-\[
-g^{\mu\nu}=\operatorname{diag}(1,-1,-1,-1)
-\]
-are used.
-
 \section{From Transition Rates to Scattering Cross Sections}
 
 The transition rate of a quantum mechanical process is described by Fermi's golden rule~\cite{Thomson2013}. It relates the probability of a transition between an initial and a final state to the interaction matrix element and the available phase space,
@@ -15,16 +9,16 @@ The transition rate of a quantum mechanical process is described by Fermi's gold
 \begin{equation}
     \Gamma_{i\rightarrow f}
     =
-    2\pi
+    \frac{2\pi}{\hbar}
     \left|\mathcal{M}_{fi}\right|^2
     \rho(E_f).
 \end{equation}
 
 Here, \(\mathcal{M}_{fi}\) is the transition matrix element, which describes the interaction itself. The factor \(\rho(E_f)\) is the density of accessible final states and depends only on the masses, energies, and momenta of the particles involved.
 
-In relativistic quantum field theory, the corresponding quantity is the invariant scattering amplitude \(\mathcal{M}\), which is obtained from the relevant Feynman diagrams. The nonrelativistic transition matrix element \(\mathcal{M}_{fi}\) and the relativistic invariant amplitude \(\mathcal{M}\) play similar roles, but are defined using different normalization conventions for the particle states.
+In relativistic quantum field theory, the corresponding quantity is the invariant scattering amplitude \(\mathcal{M}\), which is obtained from the relevant Feynman diagrams.\footnote{In evaluating the Feynman diagrams, the metric convention \(g^{\mu\nu}=\operatorname{diag}(1,-1,-1,-1)\) is used.} The nonrelativistic transition matrix element \(\mathcal{M}_{fi}\) and the relativistic invariant amplitude \(\mathcal{M}\) play similar roles, but are defined using different normalization conventions for the particle states.
 
-For a scattering process with two incoming particles with four-momenta \(p_1\) and \(p_2\), energies \(E_1\) and \(E_2\), and \(n\) final-state particles, the differential transition rate for a density of one incoming particle of each kind per unit volume is given by~\cite{Thomson2013}
+For a scattering process with two incoming particles with four-momenta \(p_1\) and \(p_2\), energies \(E_1\) and \(E_2\), and \(n\) final-state particles, the differential transition rate for a density of one incoming particle of each kind per unit volume is given by~\cite{Thomson2013}, in natural units with \(\hbar=c=1\), which are used from now on,
 
 \begin{equation}
     d\Gamma
@@ -396,14 +390,14 @@ The \(Q^2\) dependence of the two proton form factors is illustrated in \autoref
 \begin{figure}[htbp]
     \centering
 
-    \begin{subfigure}{0.4\textwidth}
+    \begin{subfigure}{0.35\textwidth}
         \centering
         \includegraphics[width=\textwidth]{figures/Theory/F1Protonq4.pdf}
         \caption{Dirac form factor \(F_1(Q^2)\).}
         \label{fig:F1}
     \end{subfigure}
     \hspace{0.04\textwidth}
-    \begin{subfigure}{0.4\textwidth}
+    \begin{subfigure}{0.35\textwidth}
         \centering
         \includegraphics[width=\textwidth]{figures/Theory/F2Protonq4.pdf}
         \caption{Pauli form factor \(F_2(Q^2)\).}
@@ -458,14 +452,14 @@ This leads to \(r_p^2\equiv\langle r^2\rangle\) and thus to \autoref{eq:rp}. The
 \begin{figure}[htbp]
     \centering
 
-    \begin{subfigure}{0.4\textwidth}
+    \begin{subfigure}{0.35\textwidth}
         \centering
         \includegraphics[width=\textwidth]{figures/Theory/GEprotonq4.pdf}
         \caption{Electric Sachs form factor \(G_E(Q^2)\).}
         \label{fig:GE}
     \end{subfigure}
     \hspace{0.04\textwidth}
-    \begin{subfigure}{0.4\textwidth}
+    \begin{subfigure}{0.35\textwidth}
         \centering
         \includegraphics[width=\textwidth]{figures/Theory/GMprotonq4.pdf}
         \caption{Magnetic Sachs form factor \(G_M(Q^2)\).}
@@ -979,7 +973,7 @@ In the kinematic range of the AMBER measurement, \(10^{-3}\,\mathrm{GeV}^2<Q^2<4
 
 
 \section{Radiative Corrections}
-The Born approximation developed in the preceding sections describes elastic muon--proton scattering by the exchange of a single virtual photon. For a measurement of the proton charge radius, however, the measured distributions must also account for higher-order electromagnetic effects. In particular, photons can occur as virtual particles inside loop diagrams or be emitted as real particles in the final state. The contributing processes are shown in \autoref{fig:processes}. These processes modify both the probability of a scattering event and the relation between the measured muon kinematics and the momentum transfer to the proton. The discussion in this section follows primarily the treatment of QED radiative corrections by Vanderhaeghen et al.~\cite{Vanderhaeghen2000}, especially their Appendix A on elastic lepton--nucleon scattering and their discussion of the radiative tail in Section IV. The expressions are adapted to muon--proton scattering, retaining the finite muon mass. Unlike the principal reaction considered in that work, namely $ep \rightarrow ep\gamma$ with an observed photon at lowest order, the Born process considered here is $\mu p \rightarrow \mu p$. Consequently, the perturbative order and the set of diagrams to be included must be defined relative to the elastic two-body reaction.
+The Born approximation developed in the preceding sections describes elastic muon--proton scattering by the exchange of a single virtual photon. For a measurement of the proton charge radius, however, the measured distributions must also account for higher-order electromagnetic effects. In particular, photons can occur as virtual particles inside loop diagrams or be emitted as real particles in the final state. The contributing processes are shown in \autoref{fig:processes}. These processes modify both the probability of a scattering event and the relation between the measured muon kinematics and the momentum transfer to the proton. This section is an adapted version of the treatment of QED radiative corrections by Vanderhaeghen et al.~\cite{Vanderhaeghen2000}, in particular of their Appendix A on elastic lepton--nucleon scattering and of their discussion of the radiative tail in Section IV. The expressions are adapted to muon--proton scattering and to the notation of this thesis, retaining the finite muon mass. Where an expression or a statement is taken over from Ref.~\cite{Vanderhaeghen2000}, the corresponding equation or section of that reference is given in parentheses, e.g., (cf.~Eq.~(A10)) or (cf.~Sec.~IV). Other sources are cited separately. Unlike the principal reaction considered in that work, namely $ep \rightarrow ep\gamma$ with an observed photon at lowest order, the Born process considered here is $\mu p \rightarrow \mu p$. Consequently, the perturbative order and the set of diagrams to be included must be defined relative to the elastic two-body reaction.
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=1.\textwidth]{figures/Processes_Mehran.pdf}
@@ -1005,10 +999,10 @@ The term $|\mathcal{M}_{\mathrm{virt}}|^2$ is beyond NLO and is not included. Af
       +\mathrm d\sigma_{\mathrm{real}}.
   \label{eq:nlo_symbolic}
 \end{equation}
-The final two terms must not, in general, be interpreted as separately finite physical observables. Both virtual corrections and real-photon emission give rise to so-called infrared divergences. These divergences arise from the behavior of propagator denominators when the photon four-momentum approaches zero, causing the corresponding integrals to diverge. Photons with very low energies are referred to as soft photons. Although the virtual and real-emission contributions are individually infrared divergent, each contains a finite and a divergent part. The divergent terms have opposite signs and cancel when both contributions are combined, leaving an overall finite result~\cite{BlochNordsieck1937,Vanderhaeghen2000}.
+The final two terms must not, in general, be interpreted as separately finite physical observables. Both virtual corrections and real-photon emission give rise to so-called infrared divergences. These divergences arise from the behavior of propagator denominators when the photon four-momentum approaches zero, causing the corresponding integrals to diverge. Photons with very low energies are referred to as soft photons. Although the virtual and real-emission contributions are individually infrared divergent, each contains a finite and a divergent part. The divergent terms have opposite signs and cancel when both contributions are combined, leaving an overall finite result~\cite{BlochNordsieck1937}.
 
 \subsection{Virtual One-Loop Corrections}
-At one-loop order, the virtual corrections comprise corrections to the muon and proton electromagnetic vertices, charged-particle self-energies, photon vacuum polarization, and direct and crossed two-photon-exchange diagrams. It is useful to distinguish between corrections that can be calculated within QED without introducing additional assumptions about the internal proton structure and those that require further hadronic input. The former include the leptonic vertex corrections, the lepton self-energy corrections, and the photon vacuum polarization by lepton loops. The hadronic contribution to the vacuum polarization cannot be calculated in perturbation theory and is instead determined from measured \(e^+e^-\rightarrow\text{hadrons}\) cross sections~\cite{Jegerlehner2019}. In contrast, corrections involving the proton, such as proton vertex corrections, proton self-energy contributions, and two-photon exchange (TPE), generally require additional information about the proton's internal structure, particularly when intermediate proton states are off-shell~\cite{Vanderhaeghen2000}.
+At one-loop order, the virtual corrections comprise corrections to the muon and proton electromagnetic vertices, charged-particle self-energies, photon vacuum polarization, and direct and crossed two-photon-exchange diagrams. It is useful to distinguish between corrections that can be calculated within QED without introducing additional assumptions about the internal proton structure and those that require further hadronic input. The former include the leptonic vertex corrections, the lepton self-energy corrections, and the photon vacuum polarization by lepton loops. The hadronic contribution to the vacuum polarization cannot be calculated in perturbation theory and is instead determined from measured \(e^+e^-\rightarrow\text{hadrons}\) cross sections~\cite{Jegerlehner2019}. In contrast, corrections involving the proton, such as proton vertex corrections, proton self-energy contributions, and two-photon exchange (TPE), generally require additional information about the proton's internal structure, particularly when intermediate proton states are off-shell.
 
 \subsubsection{Muon Vertex Correction}
 The muon vertex correction is a one-loop diagram in which a virtual photon is emitted and reabsorbed by the muon, thereby modifying the muon--photon vertex. The electromagnetic muon current now contains a corrected vertex $\Lambda^\mu(p_3,p_1)$,
@@ -1025,7 +1019,7 @@ The on-shell vertex of \autoref{eq:nlo_corrected_muon_current} can be expressed 
 \end{equation}
 Here, \(F(Q^2)\) and \(G(Q^2)\) are the one-loop correction functions describing the electromagnetic interaction of the muon. The function \(F(Q^2)\) modifies the Dirac contribution proportional to \(\gamma^\mu\), while \(G(Q^2)\) introduces an additional Pauli-type contribution. These functions should not be confused with the proton form factors \(F_1(Q^2)\) and \(F_2(Q^2)\) introduced in \autoref{eq:proton_vertex}. At Born level, both correction functions vanish, and the original muon vertex is recovered. The minus sign in front of $G(Q^2)$ follows from the convention $q=p_1-p_3$ used throughout this chapter.
 
-The momentum of the additional virtual photon is not fixed by the external kinematics, so the loop integral runs over all its values. Using the QED Feynman rules in Feynman gauge, the unrenormalized vertex through one-loop order is~\cite[Eq.~(A9)]{Vanderhaeghen2000}
+The momentum of the additional virtual photon is not fixed by the external kinematics, so the loop integral runs over all its values. Using the QED Feynman rules in Feynman gauge, the unrenormalized vertex through one-loop order is (cf.~Eq.~(A9))
 \begin{equation}
 \begin{split}
   \Lambda^\mu(p_3,p_1)
@@ -1040,7 +1034,7 @@ The momentum of the additional virtual photon is not fixed by the external kinem
 \end{split}
 \label{eq:nlo_muon_vertex_integral}
 \end{equation}
-The loop integral is evaluated using dimensional regularization (DR)~\cite{Vanderhaeghen2000}, in which the number of spacetime dimensions is extended from four to \(D\). The deviation from four dimensions is described by the regularization parameter \(\varepsilon\equiv2-D/2\), written as \(\varepsilon_{\mathrm{UV}}\) or \(\varepsilon_{\mathrm{IR}}\) below, depending on the type of divergence, while \(\mu_{\mathrm{DR}}\) is an auxiliary mass scale introduced to preserve the correct mass dimension of the electromagnetic coupling. It should not be confused with the muon mass \(m_\mu\). By evaluating the integral in \(D\) dimensions, divergences can be isolated as terms proportional to \(1/\varepsilon\), which become singular in the limit \(\varepsilon\rightarrow 0\).
+The loop integral is evaluated using dimensional regularization (DR), in which the number of spacetime dimensions is extended from four to \(D\). The deviation from four dimensions is described by the regularization parameter \(\varepsilon\equiv2-D/2\), written as \(\varepsilon_{\mathrm{UV}}\) or \(\varepsilon_{\mathrm{IR}}\) below, depending on the type of divergence, while \(\mu_{\mathrm{DR}}\) is an auxiliary mass scale introduced to preserve the correct mass dimension of the electromagnetic coupling. It should not be confused with the muon mass \(m_\mu\). By evaluating the integral in \(D\) dimensions, divergences can be isolated as terms proportional to \(1/\varepsilon\), which become singular in the limit \(\varepsilon\rightarrow 0\).
 
 To obtain finite physical predictions, the ultraviolet (UV) divergences arising from large loop momenta must be removed through a procedure called "renormalization". This is achieved by redefining the parameters and fields of the theory and introducing additional terms, known as "counterterms", which cancel the UV-divergent contributions from the loop integrals. In the on-shell renormalization scheme, the counterterms are chosen such that the masses and electric charges appearing in the renormalized theory correspond to their experimentally measured values, with the effects of loop corrections consistently taken into account. The remaining infrared (IR) divergences are not removed by renormalization but cancel when the virtual corrections are combined with the corresponding real soft-photon emission contributions.
 
@@ -1051,7 +1045,7 @@ The expression can be simplified using the on-shell conditions already employed 
  \label{eq:nlo_vertex_onshell_denominators}
 \end{align}
 
-Solving the integral in \autoref{eq:nlo_muon_vertex_integral} and identifying the coefficients of the two structures in the on-shell vertex gives the functions $F(Q^2)$ and $G(Q^2)$. To write the results compactly, the following abbreviations are used~\cite[Eq.~(A12)]{Vanderhaeghen2000},
+Solving the integral in \autoref{eq:nlo_muon_vertex_integral} and identifying the coefficients of the two structures in the on-shell vertex gives the functions $F(Q^2)$ and $G(Q^2)$. To write the results compactly, the following abbreviations are used (cf.~Eq.~(A12)),
 \begin{equation}
   v=\sqrt{1+\frac{4m_\mu^2}{Q^2}},
   \qquad L_v=\ln\!\left(\frac{v+1}{v-1}\right).
@@ -1064,9 +1058,9 @@ The ultraviolet and infrared poles are collected in the terms
   +\ln\!\left(\frac{4\pi\mu_{\mathrm{DR}}^2}{m_\mu^2}\right),
   \label{eq:nlo_vertex_regulator_terms}
 \end{equation}
-where $\gamma_E$ is the Euler--Mascheroni constant. In the dimensional-regularization convention of Ref.~\cite{Vanderhaeghen2000}, $\varepsilon_{\mathrm{UV}}>0$ corresponds to $D<4$, whereas $\varepsilon_{\mathrm{IR}}<0$ corresponds to $D>4$.
+where $\gamma_E$ is the Euler--Mascheroni constant. In this convention, $\varepsilon_{\mathrm{UV}}>0$ corresponds to $D<4$, whereas $\varepsilon_{\mathrm{IR}}<0$ corresponds to $D>4$.
 
-With the notation introduced above, the one-loop correction function $F(Q^2)$ is~\cite[Eq.~(A10)]{Vanderhaeghen2000}
+With the notation introduced above, the one-loop correction function $F(Q^2)$ is (cf.~Eq.~(A10))
 \begin{equation}
 \begin{split}
   F(Q^2)=\frac{\alpha}{4\pi}\Bigg\{&R_{\mathrm{UV}}
@@ -1075,20 +1069,20 @@ With the notation introduced above, the one-loop correction function $F(Q^2)$ is
     \ln\!\left(\frac{v^2-1}{4v^2}\right)
   +\frac{2v^2+1}{v}L_v\\
   &+\frac{v^2+1}{v}\left[
-  \operatorname{Sp}\!\left(\frac{v+1}{2v}\right)
-  -\operatorname{Sp}\!\left(\frac{v-1}{2v}\right)
+  \operatorname{Li}_2\!\left(\frac{v+1}{2v}\right)
+  -\operatorname{Li}_2\!\left(\frac{v-1}{2v}\right)
   \right]\Bigg\},
 \end{split}
 \label{eq:nlo_muon_F_unrenormalized}
 \end{equation}
 where
 \begin{equation}
-  \operatorname{Sp}(z)
-  =-\int_0^z\mathrm{d}t\,\frac{\ln(1-t)}{t}.
+  \operatorname{Li}_2(z)
+  =-\int_0^z\mathrm{d}t\,\frac{\ln(1-t)}{t}
 \end{equation}
-is the so-called Spence function~\cite[Eq.~(A13)]{Vanderhaeghen2000}.
+is the dilogarithm, which is referred to as Spence function \(\operatorname{Sp}\) in Ref.~\cite{Vanderhaeghen2000} (cf.~Eq.~(A13)).
 
-The Pauli-type correction function \(G(Q^2)\) is given by~\cite[Eq.~(A11)]{Vanderhaeghen2000}
+The Pauli-type correction function \(G(Q^2)\) is given by (cf.~Eq.~(A11))
 \begin{equation}
   G(Q^2)=\frac{\alpha}{4\pi}
   \frac{v^2-1}{v}L_v.
@@ -1096,7 +1090,7 @@ The Pauli-type correction function \(G(Q^2)\) is given by~\cite[Eq.~(A11)]{Vande
 \end{equation}
 The expression for $F(Q^2)$ contains both UV and IR divergent terms, while $G(Q^2)$ is finite. These expressions retain the full muon-mass dependence and do not assume $Q^2\gg m_\mu^2$.
 
-As described above, the UV divergence is removed by on-shell renormalization. For the vertex, the counterterm is \((Z_1-1)\gamma^\mu\), where \(Z_1\) is the vertex renormalization constant. In the on-shell scheme, \(Z_1\) is fixed by requiring that the corrected vertex reproduces the physical muon charge at \(Q^2=0\), which gives \(Z_1=1-F(0)\)~\cite[Eqs.~(A15), (A16)]{Vanderhaeghen2000}. Besides the UV divergence, \(F(0)\) also contains an IR-divergent and a finite part, so the counterterm removes the $R_{\mathrm{UV}}$ term in \autoref{eq:nlo_muon_F_unrenormalized} and in addition shifts the IR-divergent and the finite terms. The renormalized vertex correction function is \(F_{\mathrm R}(Q^2)=F(Q^2)-F(0)\)~\cite[Eq.~(A17)]{Vanderhaeghen2000},
+As described above, the UV divergence is removed by on-shell renormalization. For the vertex, the counterterm is \((Z_1-1)\gamma^\mu\), where \(Z_1\) is the vertex renormalization constant. In the on-shell scheme, \(Z_1\) is fixed by requiring that the corrected vertex reproduces the physical muon charge at \(Q^2=0\), which gives \(Z_1=1-F(0)\) (cf.~Eqs.~(A15), (A16)). Besides the UV divergence, \(F(0)\) also contains an IR-divergent and a finite part, so the counterterm removes the $R_{\mathrm{UV}}$ term in \autoref{eq:nlo_muon_F_unrenormalized} and in addition shifts the IR-divergent and the finite terms. The renormalized vertex correction function is \(F_{\mathrm R}(Q^2)=F(Q^2)-F(0)\) (cf.~Eq.~(A17)),
 \begin{equation}
 \begin{split}
   F_{\mathrm R}(Q^2)=\frac{\alpha}{2\pi}\Bigg\{&
@@ -1106,8 +1100,8 @@ As described above, the UV divergence is removed by on-shell renormalization. Fo
     \ln\!\left(\frac{v^2-1}{4v^2}\right)
     +\frac{2v^2+1}{2v}L_v-2\\
   &+\frac{v^2+1}{2v}\left[
-    \operatorname{Sp}\!\left(\frac{v+1}{2v}\right)
-    -\operatorname{Sp}\!\left(\frac{v-1}{2v}\right)
+    \operatorname{Li}_2\!\left(\frac{v+1}{2v}\right)
+    -\operatorname{Li}_2\!\left(\frac{v-1}{2v}\right)
     \right]\Bigg\}.
 \end{split}
 \label{eq:nlo_muon_F_renormalized_explicit}
@@ -1143,10 +1137,10 @@ This results in the equation for the NLO vertex amplitude
 
 
 \subsubsection{Self-Energies}
-A self-energy diagram describes a charged particle that emits and reabsorbs a virtual photon on one of its lines. For the muon, the one-loop self-energy \(\Sigma(p)\) is ultraviolet divergent~\cite[Eqs.~(A22), (A23)]{Vanderhaeghen2000}. It is renormalized by the field renormalization constant \(Z_2\), defined through \(\psi_{\mathrm B}=Z_2^{1/2}\psi\) for the bare muon field \(\psi_{\mathrm B}\), and by the mass renormalization constant \(Z_m\), defined through \(m_{\mathrm B}=Z_m m_\mu\)~\cite[Eq.~(A3)]{Vanderhaeghen2000}. In the on-shell scheme, both constants are fixed by requiring that the full muon propagator has its pole at the physical muon mass with residue one~\cite[Eqs.~(A26), (A27)]{Vanderhaeghen2000}. As a consequence, the renormalized self-energy vanishes for an on-shell muon~\cite[Eq.~(A30)]{Vanderhaeghen2000}, so that self-energy insertions on the external muon lines do not contribute. Their effect enters only through \(Z_2\). Gauge invariance relates \(Z_2\) to the vertex renormalization constant, \(Z_1=Z_2\) (Ward identity)~\cite[Eqs.~(A16), (A28)]{Vanderhaeghen2000}, so that this contribution is already contained in the subtraction of \(F(0)\) in \autoref{eq:nlo_muon_F_renormalized_explicit}. Since elastic muon--proton scattering at one loop contains no internal muon lines, the muon self-energy gives no further contribution. The self-energy of the exchanged photon is the vacuum polarization discussed in the following.
+A self-energy diagram describes a charged particle that emits and reabsorbs a virtual photon on one of its lines. For the muon, the one-loop self-energy \(\Sigma(p)\) is ultraviolet divergent (cf.~Eqs.~(A22), (A23)). It is renormalized by the field renormalization constant \(Z_2\), defined through \(\psi_{\mathrm B}=Z_2^{1/2}\psi\) for the bare muon field \(\psi_{\mathrm B}\), and by the mass renormalization constant \(Z_m\), defined through \(m_{\mathrm B}=Z_m m_\mu\) (cf.~Eq.~(A3)). In the on-shell scheme, both constants are fixed by requiring that the full muon propagator has its pole at the physical muon mass with residue one (cf.~Eqs.~(A26), (A27)). As a consequence, the renormalized self-energy vanishes for an on-shell muon (cf.~Eq.~(A30)), so that self-energy insertions on the external muon lines do not contribute. Their effect enters only through \(Z_2\). Gauge invariance relates \(Z_2\) to the vertex renormalization constant, \(Z_1=Z_2\) (Ward identity; cf.~Eqs.~(A16), (A28)), so that this contribution is already contained in the subtraction of \(F(0)\) in \autoref{eq:nlo_muon_F_renormalized_explicit}. Since elastic muon--proton scattering at one loop contains no internal muon lines, the muon self-energy gives no further contribution. The self-energy of the exchanged photon is the vacuum polarization discussed in the following.
 
 \subsubsection{Vacuum Polarization}
-In the vacuum polarization diagram, the exchanged photon fluctuates into a virtual lepton--antilepton pair, which subsequently annihilates again. To order \(e^2\), the vacuum polarization tensor for a lepton loop with mass \(m_l\) is~\cite[Eq.~(A33)]{Vanderhaeghen2000}
+In the vacuum polarization diagram, the exchanged photon fluctuates into a virtual lepton--antilepton pair, which subsequently annihilates again. To order \(e^2\), the vacuum polarization tensor for a lepton loop with mass \(m_l\) is (cf.~Eq.~(A33))
 \begin{equation}
   -i\Pi^{\mu\nu}(q)
   =
@@ -1155,20 +1149,20 @@ In the vacuum polarization diagram, the exchanged photon fluctuates into a virtu
   \frac{\operatorname{Tr}\left[\gamma^\mu(\slashed\ell+\slashed q+m_l)\gamma^\nu(\slashed\ell+m_l)\right]}
   {\bigl[(\ell+q)^2-m_l^2\bigr]\bigl[\ell^2-m_l^2\bigr]}.
 \end{equation}
-Gauge invariance requires \(q_\mu\Pi^{\mu\nu}(q)=0\), so that the tensor can be written as~\cite[Eq.~(A34)]{Vanderhaeghen2000}
+Gauge invariance requires \(q_\mu\Pi^{\mu\nu}(q)=0\), so that the tensor can be written as (cf.~Eq.~(A34))
 \begin{equation}
   \Pi^{\mu\nu}(q)
   =
   \left(-g^{\mu\nu}q^2+q^\mu q^\nu\right)\Pi(q^2).
 \end{equation}
-Summing the repeated insertions of the loop into the photon propagator gives~\cite[Eq.~(A35)]{Vanderhaeghen2000}
+Summing the repeated insertions of the loop into the photon propagator gives (cf.~Eq.~(A35))
 \begin{equation}
   D^{\mu\nu}(q)
   =
   \frac{-g^{\mu\nu}}{q^2\left[1-\Pi(q^2)\right]}
   +\text{terms}\propto q^\mu q^\nu ,
 \end{equation}
-where the terms proportional to \(q^\mu q^\nu\) do not contribute when the propagator is contracted with the conserved currents. The function \(\Pi(q^2)\) contains a logarithmic UV divergence, which is removed by the photon field renormalization constant \(Z_3\). In the on-shell scheme, \(Z_3\) is fixed by requiring that the photon propagator has its pole at \(q^2=0\) with residue one, which gives \(Z_3=1+\Pi(0)\)~\cite[Eq.~(A39)]{Vanderhaeghen2000}. The renormalized vacuum polarization is then~\cite[Eq.~(A40)]{Vanderhaeghen2000}
+where the terms proportional to \(q^\mu q^\nu\) do not contribute when the propagator is contracted with the conserved currents. The function \(\Pi(q^2)\) contains a logarithmic UV divergence, which is removed by the photon field renormalization constant \(Z_3\). In the on-shell scheme, \(Z_3\) is fixed by requiring that the photon propagator has its pole at \(q^2=0\) with residue one, which gives \(Z_3=1+\Pi(0)\) (cf.~Eq.~(A39)). The renormalized vacuum polarization is then (cf.~Eq.~(A40))
 \begin{equation}
   \widetilde{\Pi}(Q^2)
   =
@@ -1182,7 +1176,7 @@ where the terms proportional to \(q^\mu q^\nu\) do not contribute when the propa
   v_l=\sqrt{1+\frac{4m_l^2}{Q^2}} .
   \label{eq:vac_pol_renormalized}
 \end{equation}
-It vanishes for \(Q^2\rightarrow0\), as required by the renormalization condition. To first order in \(\alpha\), the vacuum polarization changes the cross section by the factor \(1+\delta_{\mathrm{vac}}\) with \(\delta_{\mathrm{vac}}=2\widetilde{\Pi}(Q^2)\)~\cite[Eq.~(A69)]{Vanderhaeghen2000}. Loops of all charged leptons contribute, each with its own mass \(m_l\) in \(v_l\). For \(Q^2\gg m_l^2\), the correction becomes~\cite[Eq.~(A70)]{Vanderhaeghen2000}
+It vanishes for \(Q^2\rightarrow0\), as required by the renormalization condition. To first order in \(\alpha\), the vacuum polarization changes the cross section by the factor \(1+\delta_{\mathrm{vac}}\) with \(\delta_{\mathrm{vac}}=2\widetilde{\Pi}(Q^2)\) (cf.~Eq.~(A69)). Loops of all charged leptons contribute, each with its own mass \(m_l\) in \(v_l\). For \(Q^2\gg m_l^2\), the correction becomes (cf.~Eq.~(A70))
 \begin{equation}
   \delta_{\mathrm{vac}}
   \rightarrow
@@ -1196,7 +1190,7 @@ For the electron loop at \(Q^2=10^{-3}\,\mathrm{GeV}^2\), this gives \(\delta_{\
 In addition, the exchanged photon can fluctuate into virtual quark--antiquark pairs. At low energies, the strong coupling is large, and this hadronic contribution cannot be calculated in perturbation theory. It is instead obtained from the measured cross section of \(e^+e^-\rightarrow\text{hadrons}\) by means of a dispersion relation~\cite{Jegerlehner2019}.
 
 \subsubsection{Proton-Side Corrections and Two-Photon Exchange}
-Further corrections originate from the proton side: the proton vertex correction, photon emission from the proton (see \autoref{subsec:real_emission}), and the direct and crossed two-photon-exchange (box) diagrams, in which two virtual photons are exchanged between the muon and the proton. In these loop diagrams, the intermediate proton is off its mass shell. Its coupling to the photon is then not fixed by the on-shell form factors of \autoref{eq:proton_vertex}, and a model for the internal structure of the proton is required~\cite[App.~A~7]{Vanderhaeghen2000}. These corrections are therefore model dependent, in contrast to the lepton-side corrections and the leptonic vacuum polarization, which follow from QED alone. In electron scattering, the radiative corrections from the proton side are generally suppressed compared with those from the electron, due to the much larger proton mass~\cite[Sec.~III~D]{Vanderhaeghen2000}. The IR divergences of the interference between photon emission from the lepton and from the proton and of the two-photon-exchange diagrams cancel in their sum at the cross-section level~\cite[Sec.~III~D]{Vanderhaeghen2000}. For \(Q^2\gg m_e^2\), the lepton-side corrections and the vacuum polarization are the dominant radiative corrections in electron scattering, since they contain large logarithms of \(Q^2/m_e^2\)~\cite[Sec.~III~D]{Vanderhaeghen2000}.
+Further corrections originate from the proton side: the proton vertex correction, photon emission from the proton (see \autoref{subsec:real_emission}), and the direct and crossed two-photon-exchange (box) diagrams, in which two virtual photons are exchanged between the muon and the proton. In these loop diagrams, the intermediate proton is off its mass shell. Its coupling to the photon is then not fixed by the on-shell form factors of \autoref{eq:proton_vertex}, and a model for the internal structure of the proton is required (cf.~App.~A~7). These corrections are therefore model dependent, in contrast to the lepton-side corrections and the leptonic vacuum polarization, which follow from QED alone. In electron scattering, the radiative corrections from the proton side are generally suppressed compared with those from the electron, due to the much larger proton mass (cf.~Sec.~III~D). The IR divergences of the interference between photon emission from the lepton and from the proton and of the two-photon-exchange diagrams cancel in their sum at the cross-section level. For \(Q^2\gg m_e^2\), the lepton-side corrections and the vacuum polarization are the dominant radiative corrections in electron scattering, since they contain large logarithms of \(Q^2/m_e^2\).
 
 \subsection{Real-Photon Emission}
 \label{subsec:real_emission}
@@ -1223,10 +1217,10 @@ Q^2_{\mathrm{lep}}
 
 The virtual and real contributions must be combined using the same definition of the measured observable. Their sum is infrared finite, while the resulting numerical correction depends on the experimental phase-space definition, acceptance requirements, and photon-energy cuts. For AMBER, the radiative corrections therefore have to be evaluated fully differentially, with the same event selection as in the measurement.
 
-The photon can be emitted from the muon or from the proton. Emission from the muon is referred to as the Bethe--Heitler process~\cite{Vanderhaeghen2000}. In both cases, the photon can be emitted from either the incoming or the outgoing particle. In the following, this is referred to as initial-state radiation (ISR) and final-state radiation (FSR), respectively.
+The photon can be emitted from the muon or from the proton. Emission from the muon is referred to as the Bethe--Heitler process. In both cases, the photon can be emitted from either the incoming or the outgoing particle. In the following, this is referred to as initial-state radiation (ISR) and final-state radiation (FSR), respectively.
 
 \subsubsection{Soft-Photon Emission}
-For a photon energy that is small compared with the energies of the charged particles, the bremsstrahlung cross section factorizes into the Born cross section and a factor that depends only on the momenta of the radiating particle. For emission from the muon, the photon momentum can be neglected everywhere except in the denominators of the muon propagators, and the bremsstrahlung cross section becomes~\cite[Eq.~(A43)]{Vanderhaeghen2000}
+For a photon energy that is small compared with the energies of the charged particles, the bremsstrahlung cross section factorizes into the Born cross section and a factor that depends only on the momenta of the radiating particle. For emission from the muon, the photon momentum can be neglected everywhere except in the denominators of the muon propagators, and the bremsstrahlung cross section becomes (cf.~Eq.~(A43))
 \begin{equation}
   \left(\frac{d\sigma}{d\Omega}\right)_{\mathrm{soft}}
   =
@@ -1240,7 +1234,7 @@ For a photon energy that is small compared with the energies of the charged part
   \right)^2 .
   \label{eq:soft_emission}
 \end{equation}
-Here, \(\Delta E_s\) is the maximum energy of the soft photon, which is related to the resolution of the detector. The integral is evaluated in the center-of-mass system of the recoiling proton and the soft photon, in which the integration volume is spherical~\cite[App.~A~5]{Vanderhaeghen2000}. For \(|\mathbf{k}|\rightarrow0\), the expression in parentheses behaves like \(1/|\mathbf{k}|\), whereas the phase-space element is proportional to \(|\mathbf{k}|\,d|\mathbf{k}|\,d\Omega_\gamma\). The integral therefore contains \(\int d|\mathbf{k}|/|\mathbf{k}|\), which diverges logarithmically at zero photon energy. This is the infrared divergence of the real-emission contribution.
+Here, \(\Delta E_s\) is the maximum energy of the soft photon, which is related to the resolution of the detector. The integral is evaluated in the center-of-mass system of the recoiling proton and the soft photon, in which the integration volume is spherical (cf.~App.~A~5). For \(|\mathbf{k}|\rightarrow0\), the expression in parentheses behaves like \(1/|\mathbf{k}|\), whereas the phase-space element is proportional to \(|\mathbf{k}|\,d|\mathbf{k}|\,d\Omega_\gamma\). The integral therefore contains \(\int d|\mathbf{k}|/|\mathbf{k}|\), which diverges logarithmically at zero photon energy. This is the infrared divergence of the real-emission contribution.
 
 The angular distribution of the soft photons follows from the expression in parentheses in \autoref{eq:soft_emission}. It depends only on the velocities and directions of the incoming and the outgoing muon, not on the photon energy. For a single muon line with velocity \(\beta\), and with the photon emission angle \(\theta_\gamma\) measured relative to the direction of flight, the emitted intensity is proportional to~\cite{Jackson1999}
 \begin{equation}
@@ -1250,7 +1244,7 @@ The angular distribution of the soft photons follows from the expression in pare
 This can be pictured as a boosted Hertz dipole: the sudden change of the velocity of the charge produces a dipole pattern \(\propto\sin^2\theta_\gamma\), and the factor \((1-\beta\cos\theta_\gamma)^{-2}\) from the fast motion of the muon concentrates it into a narrow cone around the direction of flight. The intensity vanishes exactly in the direction of flight and is maximal at \(\theta_\gamma\approx1/\gamma_\mu\), with the Lorentz factor \(\gamma_\mu=E_\mu/m_\mu\). For a \SI{100}{GeV} muon, \(1/\gamma_\mu\approx\SI{1.06}{mrad}\). The amplitudes of the incoming and the outgoing muon interfere, as indicated by the relative sign in \autoref{eq:soft_emission}. For scattering angles \(\theta_\mu\gg1/\gamma_\mu\), two separate cones around the incoming and the outgoing muon direction appear. For \(\theta_\mu\ll1/\gamma_\mu\), the two contributions largely cancel, since an undeflected charge does not radiate; the radiation is then suppressed, and the minimum in the forward direction disappears.
 
 \subsubsection{Cancellation of Infrared Divergences}
-Evaluated in dimensional regularization, the soft-photon integral in \autoref{eq:soft_emission} yields~\cite[Eq.~(A63)]{Vanderhaeghen2000}
+Evaluated in dimensional regularization, the soft-photon integral in \autoref{eq:soft_emission} yields (cf.~Eq.~(A63))
 \begin{equation}
   \left(\frac{d\sigma}{d\Omega}\right)_{\mathrm{soft}}
   =
@@ -1264,7 +1258,7 @@ Evaluated in dimensional regularization, the soft-photon integral in \autoref{eq
     +\delta_R
   \right\},
 \end{equation}
-where \(\delta_R\) is a finite term that depends on \(\Delta E_s\)~\cite[Eq.~(A64)]{Vanderhaeghen2000}. The vertex correction enters the cross section through the interference term \(2\operatorname{Re}(\mathcal{M}_{\mathrm B}^*\mathcal{M}_{\mathrm{vertex}})\), i.e., with \(2F_{\mathrm R}(Q^2)\). According to \autoref{eq:nlo_muon_F_renormalized_explicit}, its IR-divergent part has the same coefficient as above, but the opposite sign. In the sum of the virtual and the soft real contributions, the IR divergences therefore cancel exactly~\cite{BlochNordsieck1937}, and to first order in \(\alpha\)~\cite[Eq.~(A71)]{Vanderhaeghen2000}
+where \(\delta_R\) is a finite term that depends on \(\Delta E_s\) (cf.~Eq.~(A64)). The vertex correction enters the cross section through the interference term \(2\operatorname{Re}(\mathcal{M}_{\mathrm B}^*\mathcal{M}_{\mathrm{vertex}})\), i.e., with \(2F_{\mathrm R}(Q^2)\). According to \autoref{eq:nlo_muon_F_renormalized_explicit}, its IR-divergent part has the same coefficient as above, but the opposite sign. In the sum of the virtual and the soft real contributions, the IR divergences therefore cancel exactly~\cite{BlochNordsieck1937}, and to first order in \(\alpha\) (cf.~Eq.~(A71))
 \begin{equation}
   \left(\frac{d\sigma}{d\Omega}\right)_{\mathrm{virt}}
   +\left(\frac{d\sigma}{d\Omega}\right)_{\mathrm{soft}}
@@ -1272,12 +1266,12 @@ where \(\delta_R\) is a finite term that depends on \(\Delta E_s\)~\cite[Eq.~(A6
   \left(\frac{d\sigma}{d\Omega}\right)_{\mathrm{Born}}
   \left(1+\delta_{\mathrm{vac}}+\delta_{\mathrm{vertex}}+\delta_R\right),
 \end{equation}
-where \(\delta_{\mathrm{vertex}}\) is the finite part of the vertex correction~\cite[Eq.~(A68)]{Vanderhaeghen2000}. In this expression, the interference of the Pauli-type term \(G(Q^2)\) with the Born amplitude is neglected. In Ref.~\cite[Eq.~(A67)]{Vanderhaeghen2000}, this is justified by \(G(Q^2)\rightarrow0\) for \(Q^2\gg m^2\). For muon scattering at small momentum transfers, \(Q^2<m_\mu^2\), this argument does not apply, since \(G(Q^2)\) then approaches \(\alpha/(2\pi)\) (see \autoref{eq:nlo_muon_G}). The interference term is nevertheless negligible for a high-energy muon beam: a direct evaluation of the spin-averaged interference with the Born amplitude at \(E_\mu=\SI{100}{GeV}\) gives a relative contribution below \(10^{-9}\) for \(10^{-4}\,\mathrm{GeV}^2\leq Q^2\leq0.16\,\mathrm{GeV}^2\), decreasing as \(1/E_\mu^2\) at fixed \(Q^2\). The remaining finite correction depends on \(\Delta E_s\) and thus on the definition of the measured observable.
+where \(\delta_{\mathrm{vertex}}\) is the finite part of the vertex correction (cf.~Eq.~(A68)). In this expression, the interference of the Pauli-type term \(G(Q^2)\) with the Born amplitude is neglected. In Ref.~\cite{Vanderhaeghen2000}, this is justified by \(G(Q^2)\rightarrow0\) for \(Q^2\gg m^2\) (cf.~Eq.~(A67)). For muon scattering at small momentum transfers, \(Q^2<m_\mu^2\), this argument does not apply, since \(G(Q^2)\) then approaches \(\alpha/(2\pi)\) (see \autoref{eq:nlo_muon_G}). The interference term is nevertheless negligible for a high-energy muon beam: a direct evaluation of the spin-averaged interference with the Born amplitude at \(E_\mu=\SI{100}{GeV}\) gives a relative contribution below \(10^{-9}\) for \(10^{-4}\,\mathrm{GeV}^2\leq Q^2\leq0.16\,\mathrm{GeV}^2\), decreasing as \(1/E_\mu^2\) at fixed \(Q^2\). The remaining finite correction depends on \(\Delta E_s\) and thus on the definition of the measured observable.
 
-Higher-order corrections can be taken into account approximately by exponentiating the first-order vertex and real-emission corrections and by resumming the vacuum polarization~\cite[Eq.~(A73)]{Vanderhaeghen2000}. In this thesis, radiative corrections are considered at first order in \(\alpha\).
+Higher-order corrections can be taken into account approximately by exponentiating the first-order vertex and real-emission corrections and by resumming the vacuum polarization (cf.~Eq.~(A73)). In this thesis, radiative corrections are considered at first order in \(\alpha\).
 
 \subsubsection{Radiative Tail}
-The soft-photon approximation holds only as long as \(\Delta E_s\) is small compared with the energies of the particles in the process. Photons with larger energies form the radiative tail~\cite[Sec.~IV]{Vanderhaeghen2000}. The distinction between soft photons and the radiative tail is not a fundamental one: the photon-emission integral can be split at a small energy \(\Delta E_s\) into a soft part, treated analytically as above, and a part above \(\Delta E_s\), which is finite and can be evaluated numerically~\cite[App.~A~5]{Vanderhaeghen2000}. In this part, the full bremsstrahlung matrix element and the exact three-body kinematics have to be used, since the photon changes the muon kinematics and the momentum transfer to the proton (see \autoref{eq:Q2_had}). In addition, the acceptance of the detector can depend on the energy loss of the muon, so that the radiative tail is preferably simulated with a Monte Carlo event generator~\cite[Sec.~IV]{Vanderhaeghen2000}.
+The soft-photon approximation holds only as long as \(\Delta E_s\) is small compared with the energies of the particles in the process. Photons with larger energies form the radiative tail (cf.~Sec.~IV). The distinction between soft photons and the radiative tail is not a fundamental one: the photon-emission integral can be split at a small energy \(\Delta E_s\) into a soft part, treated analytically as above, and a part above \(\Delta E_s\), which is finite and can be evaluated numerically (cf.~App.~A~5). In this part, the full bremsstrahlung matrix element and the exact three-body kinematics have to be used, since the photon changes the muon kinematics and the momentum transfer to the proton (see \autoref{eq:Q2_had}). In addition, the acceptance of the detector can depend on the energy loss of the muon, so that the radiative tail is preferably simulated with a Monte Carlo event generator.
 
 \subsubsection{Dependence on the Lepton Mass}
 The size of the lepton-side corrections is governed by the coefficient
@@ -1287,7 +1281,7 @@ The size of the lepton-side corrections is governed by the coefficient
   \frac{v^2+1}{2v}L_v-1,
   \label{eq:B_coefficient}
 \end{equation}
-which multiplies the IR-divergent terms of the vertex correction and of the soft-photon emission as well as the logarithm of the maximum soft-photon energy \(\Delta E_s\) in \(\delta_R\)~\cite[Eqs.~(A17), (A63), (A64)]{Vanderhaeghen2000}. For \(Q^2\gg m^2\), \(B(Q^2)\rightarrow\ln(Q^2/m^2)-1\)~\cite[Eq.~(A65)]{Vanderhaeghen2000}. In elastic electron scattering at the momentum transfers of AMBER, this logarithm is large: \(B=7.3\) at \(Q^2=10^{-3}\,\mathrm{GeV}^2\) and \(B=10.9\) at \(Q^2=4\times10^{-2}\,\mathrm{GeV}^2\). For muons, \(Q^2\) is of the order of or smaller than \(m_\mu^2=0.0112\,\mathrm{GeV}^2\), and the coefficient is strongly suppressed: \(B=0.03\) at \(Q^2=10^{-3}\,\mathrm{GeV}^2\) and \(B=0.81\) at \(Q^2=4\times10^{-2}\,\mathrm{GeV}^2\), i.e., smaller by factors of about 250 and 14, respectively. The logarithmically enhanced part of the vertex correction and of the photon emission from the lepton is therefore strongly reduced in muon--proton scattering compared with electron--proton scattering at the same \(Q^2\). This suppression does not apply to the vacuum polarization: the electron loop contributes independently of the mass of the scattered lepton (see \autoref{eq:vac_pol_renormalized}).
+which multiplies the IR-divergent terms of the vertex correction and of the soft-photon emission as well as the logarithm of the maximum soft-photon energy \(\Delta E_s\) in \(\delta_R\) (cf.~Eqs.~(A17), (A63), (A64)). For \(Q^2\gg m^2\), \(B(Q^2)\rightarrow\ln(Q^2/m^2)-1\) (cf.~Eq.~(A65)). In elastic electron scattering at the momentum transfers of AMBER, this logarithm is large: \(B=7.3\) at \(Q^2=10^{-3}\,\mathrm{GeV}^2\) and \(B=10.9\) at \(Q^2=4\times10^{-2}\,\mathrm{GeV}^2\). For muons, \(Q^2\) is of the order of or smaller than \(m_\mu^2=0.0112\,\mathrm{GeV}^2\), and the coefficient is strongly suppressed: \(B=0.03\) at \(Q^2=10^{-3}\,\mathrm{GeV}^2\) and \(B=0.81\) at \(Q^2=4\times10^{-2}\,\mathrm{GeV}^2\), i.e., smaller by factors of about 250 and 14, respectively. The logarithmically enhanced part of the vertex correction and of the photon emission from the lepton is therefore strongly reduced in muon--proton scattering compared with electron--proton scattering at the same \(Q^2\). This suppression does not apply to the vacuum polarization: the electron loop contributes independently of the mass of the scattered lepton (see \autoref{eq:vac_pol_renormalized}).
 
 Which of the contributions discussed in this section are included in the simulation of this thesis, and how the cancellation of the infrared divergences is carried out numerically, is described in \autoref{chap:SimMcMule}.
 
