@@ -8,6 +8,8 @@
 # If both are set, N runs first and CU only starts after N succeeded.
 # CU does NOT need the N output: both only read the .mcmule integration files.
 set -euo pipefail
+NPIECES="${NPIECES:-2}"   # 1 = only the NLO0 integration (SINGLE_PIECE=1 in submit_nlo_sge.sh, since 21.12.2026)
+[[ "$NPIECES" == 1 || "$NPIECES" == 2 ]] || { echo "ERROR: NPIECES must be 1 or 2" >&2; exit 1; }
 
 for key in RUN_DIR MODE RUN_N RUN_CU RUN_C NENTER ITMX SEED N_SEED OUT_REL_N OUT_REL_CU OUT_REL_C LOG_FILE_N LOG_FILE_CU LOG_FILE_C GENERATOR INPUT_NLO0 INPUT_R xi; do
     [[ -n "${!key:-}" ]] || { echo "ERROR: Missing job parameter $key" >&2; exit 1; }
@@ -15,7 +17,9 @@ done
 [[ -d "$RUN_DIR" && -x "$GENERATOR" && -f "$RUN_DIR/user.so" ]] || {
     echo "ERROR: Missing generator, working directory or user.so" >&2; exit 1;
 }
-for f in "$INPUT_NLO0" "$INPUT_R"; do
+INPUTS=("$INPUT_NLO0")
+[[ "$NPIECES" == 2 ]] && INPUTS+=("$INPUT_R")
+for f in "${INPUTS[@]}"; do
     [[ -r "$RUN_DIR/input/$f" ]] || { echo "ERROR: Missing input/$f" >&2; exit 1; }
 done
 
@@ -26,6 +30,7 @@ export OMP_NUM_THREADS=1
 
 echo "START $(date -Is) host=$(hostname) job=${JOB_ID:-unknown} NSLOTS=${NSLOTS:-1}"
 echo "Directory: $RUN_DIR"
+echo "Pieces=$NPIECES: ${INPUTS[*]}"
 echo "Mode=$MODE nenter=$NENTER itmx=$ITMX xi=$xi MCMULE_JOBS=$MCMULE_JOBS"
 [[ "$RUN_N" -eq 1 ]] && echo "N seed=$N_SEED"
 [[ "$RUN_CU" -eq 1 ]] && echo "CU seed=$SEED"
@@ -42,7 +47,7 @@ run_stage() {
     }
 
     echo "BEGIN ${stage} $(date -Is): seed=$stage_seed output=$stage_out"
-    runcard=("$NENTER" "$ITMX" "$stage_seed" "2" "$stage_out")
+    runcard=("$NENTER" "$ITMX" "$stage_seed" "$NPIECES" "$stage_out")
     if [[ "$stage" == "N" ]]; then
         runcard+=("V")
     elif [[ "$stage" == "C" ]]; then
@@ -58,7 +63,7 @@ run_stage() {
         echo "ERROR: unknown stage $stage" >&2
         return 1
     fi
-    runcard+=("$RUN_DIR/input/$INPUT_NLO0" "$RUN_DIR/input/$INPUT_R")
+    runcard+=("${INPUTS[@]/#/$RUN_DIR/input/}")
 
     # Keep pipeline status even when tee succeeds and generator fails.
     set +e

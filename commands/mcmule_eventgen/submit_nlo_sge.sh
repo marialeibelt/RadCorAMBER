@@ -9,6 +9,10 @@
 #
 # Every seed is checked against and recorded in inputs/used_seeds_evtgen.txt,
 # so a seed can never be used twice for event generation.
+#
+# SINGLE_PIECE=1 (in the config or the environment, since 21.12.2026): only the NLO0 integration is used
+# (npieces = 1), e.g. for the production rest sample = NLO0 only (R(E_gamma <= eps) dropped, ToDo KW52 point 10).
+# Default 0: NLO0 + R as before.
 set -euo pipefail
 
 REPO="/nfs/freenas/tuph/e18/project/prm/mleibelt/AMBER_Repo/AMBER_RadCor"
@@ -26,6 +30,9 @@ command -v qsub >/dev/null 2>&1 || { echo "ERROR: qsub not available" >&2; exit 
 # Existing configuration supplies the xi-dependent integration filenames and source folder.
 # shellcheck source=/dev/null
 source "$CONFIG"
+
+SINGLE_PIECE="${SINGLE_PIECE:-0}"
+[[ "$SINGLE_PIECE" == 0 || "$SINGLE_PIECE" == 1 ]] || { echo "ERROR: SINGLE_PIECE must be 0 or 1" >&2; exit 1; }
 
 MODE="${1:-CU}"
 NENTER="${2:-50000}"
@@ -74,15 +81,23 @@ RUN_DIR="$basefolder/$ANA_FOLDER"
 nlo0_var="mcmuleNLO0_xi${xi}"; r_var="mcmuleR_xi${xi}"
 INPUT_NLO0="${!nlo0_var:-}"
 INPUT_R="${!r_var:-}"
-[[ -n "$INPUT_NLO0" && -n "$INPUT_R" ]] || { echo "ERROR: Config needs $nlo0_var and $r_var for xi='$xi'" >&2; exit 1; }
+if [[ "$SINGLE_PIECE" == 1 ]]; then
+    [[ -n "$INPUT_NLO0" ]] || { echo "ERROR: Config needs $nlo0_var for xi='$xi'" >&2; exit 1; }
+    INPUT_R="none"; NPIECES=1          # "none": placeholder, the job then passes only the NLO0 file
+    INPUTS=("$INPUT_NLO0")
+else
+    [[ -n "$INPUT_NLO0" && -n "$INPUT_R" ]] || { echo "ERROR: Config needs $nlo0_var and $r_var for xi='$xi'" >&2; exit 1; }
+    NPIECES=2
+    INPUTS=("$INPUT_NLO0" "$INPUT_R")
+fi
 
-for f in "$INPUT_NLO0" "$INPUT_R"; do
+for f in "${INPUTS[@]}"; do
     [[ -f "$SRC_DIR/input/$f" ]] || { echo "ERROR: Missing integration: $SRC_DIR/input/$f" >&2; exit 1; }
 done
 
 mkdir -p "$RUN_DIR/input" "$RUN_DIR/out" "$RUN_DIR/log/sge"
 # Keep the exact compiled userfile and integration data as in the original run.
-for f in "user.so" "input/$INPUT_NLO0" "input/$INPUT_R"; do
+for f in "user.so" "${INPUTS[@]/#/input/}"; do
     if [[ -e "$RUN_DIR/$f" ]]; then
         cmp -s "$SRC_DIR/$f" "$RUN_DIR/$f" || {
             echo "ERROR: Existing $RUN_DIR/$f differs from the source (refusing to overwrite)." >&2; exit 1;
@@ -124,10 +139,11 @@ if [[ -n "${SGE_MEMORY_REQUEST:-}" ]]; then
     qsub_args+=(-l "$SGE_MEMORY_REQUEST")
 fi
 
+export NPIECES
 export RUN_DIR MODE RUN_N RUN_CU RUN_C NENTER ITMX SEED N_SEED OUT_REL_N OUT_REL_CU OUT_REL_C LOG_FILE_N LOG_FILE_CU LOG_FILE_C GENERATOR INPUT_NLO0 INPUT_R xi
 # qsub -V passes these variables from the submission shell to the job.
 echo "Submitting NLO job: mode=$MODE, nenter=$NENTER, itmx=$ITMX, seed=$SEED, xi=$xi"
-echo "Integration: $SRC_DIR/input/{$INPUT_NLO0,$INPUT_R}"
+echo "Integration ($NPIECES piece(s)): ${INPUTS[*]/#/$SRC_DIR/input/}"
 [[ "$RUN_N" -eq 1 ]] && echo "STAGE N : seed=$N_SEED, LHE=$RUN_DIR/$OUT_REL_N"
 [[ "$RUN_CU" -eq 1 ]] && echo "STAGE CU: seed=$SEED, LHE=$RUN_DIR/$OUT_REL_CU"
 [[ "$RUN_C" -eq 1 ]] && echo "STAGE C : seed=$SEED, LHE=$RUN_DIR/$OUT_REL_C (weighted, parse with mode=C)"

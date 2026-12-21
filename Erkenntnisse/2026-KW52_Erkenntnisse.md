@@ -31,6 +31,21 @@ Gesammelt aus den Gespraechen ab 21.12. Alle Zahlen fuer E_μ = 100 GeV, sofern 
   falls doch einmal ein negatives Event auftritt.
 - Die Integration haengt nicht von der Distanz ab: NLO0 „neu“ = „alt“ = 26340.5 µb, R „neu“ = „alt“ = 0.00100125 µb (gleicher Seed).
 
+## CU-Events: Mittelwert der Gewichte liegt unter dem Integral → absolute Normierung aus dem Integral nehmen (21.12. abends, Kettentest)
+
+- Rest-Sample (nur NLO0, Grid `EDtest_new`, Integral 26,340 µb = `<init>`-Zeile im LHE, 6.7647·10⁻⁵ MeV⁻²):
+  - gewichtet (Features `V`): Mittelwert der Event-Gewichte 26,205 µb (nenter 10) bzw. 26,317 µb (nenter 200) → passt;
+  - nach `VCU`: jede Iteration bekommt ein eigenes, festes Gewicht (bekannt, KW50). Diese Werte liegen 5–8 % unter dem Integral
+    (Kettentest, nenter 10, itmx 5: 24,374–25,081 µb in allen 20 Iterationen; lokal nenter 200: 26,357 / 24,104 / 24,162 µb).
+  - Einmal (lokal, nenter 10, itmx 3) bekam eine ganze Iteration (2712 Events) das Gewicht 0.4 µb. Diese Events wirft der Konverter
+    beim zweiten Accept/Reject praktisch alle weg; die Form bleibt richtig, es kostet nur Events.
+- Alte Produktion (24.11., NLO0 + R, mit negativen Events): Mittelwert 22,143 µb gegen `<init>` 26,207 µb (dort nicht direkt
+  vergleichbar, weil die Gegen-Events den Mittelwert senken).
+- **Folge:** `lhe_to_root.cpp` schreibt in `RunInfo` σ = Mittelwert der Gewichte. Fuer CU-Samples ist das um einige Prozent zu klein.
+  Die Form der Verteilungen ist nicht betroffen (nach dem zweiten Accept/Reject haben alle Events dasselbe Gewicht).
+  **Vorschlag:** absolute Normierung aus dem Integral (bzw. `<init>`) / Zahl der Events. Ursache in McMules `UNWEIGHT` noch nicht
+  verstanden; mit Maria besprechen, ggf. Marco/McMule fragen. Mehr Punkte pro Iteration verringern den Effekt vermutlich.
+
 ## Zweite Wahrheitsgroesse relativ zum TGEANT-Strahl (21.12.)
 
 - Gibt es schon im u300 (`Code/phast_user/u300_PRM_mu_p.cc` Z. 1197–1198): `theta_mu_TGEANT_MC_beam_mrad` = Winkel zwischen Myon

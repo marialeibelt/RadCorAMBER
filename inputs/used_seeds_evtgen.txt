@@ -61,3 +61,7 @@
 75474	CU	2026-12-21T16:29:30+01:00	/nfs/momos/user/mleibelt/McMule_Runs/evtgen_19_12_EDtest_new/evtgen_CU_2x5000_seed75473/part_2
 75475	CU	2026-12-21T16:29:30+01:00	/nfs/momos/user/mleibelt/McMule_Runs/evtgen_19_12_EDtest_old/evtgen_CU_2x5000_seed75475/part_1
 75476	CU	2026-12-21T16:29:30+01:00	/nfs/momos/user/mleibelt/McMule_Runs/evtgen_19_12_EDtest_old/evtgen_CU_2x5000_seed75475/part_2
+75477	CU	2026-12-21T19:13:38+01:00	/nfs/momos/user/mleibelt/McMule_Runs/evtgen_21_12_prod_rest_NLO0/chaintest_CU_4x10_it5/part_1
+75478	CU	2026-12-21T19:13:38+01:00	/nfs/momos/user/mleibelt/McMule_Runs/evtgen_21_12_prod_rest_NLO0/chaintest_CU_4x10_it5/part_2
+75479	CU	2026-12-21T19:13:38+01:00	/nfs/momos/user/mleibelt/McMule_Runs/evtgen_21_12_prod_rest_NLO0/chaintest_CU_4x10_it5/part_3
+75480	CU	2026-12-21T19:13:38+01:00	/nfs/momos/user/mleibelt/McMule_Runs/evtgen_21_12_prod_rest_NLO0/chaintest_CU_4x10_it5/part_4

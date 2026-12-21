@@ -3,7 +3,7 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-CONFIG="${SCRIPT_DIR}/../inputs/input_coral_phast.conf"
+CONFIG="${CORALPHAST_CONFIG:-${SCRIPT_DIR}/../inputs/input_coral_phast.conf}"   # override for tests via CORALPHAST_CONFIG (21.12.2026)
 JOBFILE="${SCRIPT_DIR}/coral_phast.job"
 
 if [ ! -f "$CONFIG" ]; then
