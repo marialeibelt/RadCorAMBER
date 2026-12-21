@@ -16,6 +16,7 @@ Usage: python3 Code/plot_thetafix_ecal_view.py
 Output: McMule_Results/Figures/21_12_thetafix_ecal_view/21_12_thetafix_<TH0>mrad_ecal_<band>.png
 """
 import subprocess
+from concurrent.futures import ProcessPoolExecutor
 import sys
 import tempfile
 from pathlib import Path
@@ -35,7 +36,8 @@ apply_style()
 OUT = S.BASE / "McMule_Results/Figures/21_12_thetafix_ecal_view"
 GEN = "/nfs/freenas/tuph/e18/project/prm/mleibelt/AMBER_Repo/mcmule-event-generator/build/src/mcmule"
 D = 36.452                       # target -> ECAL2 [m]
-ITMX, SEED = 2, 777001
+ITMX, SEED0 = 2, 777001
+NSEEDS = {"full": 16, "soft": 4, "e95": 4}       # independent seeds per run, combined (Maria 21.12.: a bit more statistics)
 NENTER = {"full": 10000, "soft": 300, "e95": 2000}   # x1000 calls per iteration; ~0.1-0.3 M weighted events each
 # (label, run key, E_gamma range [MeV] applied to the generated photons, file tag)
 BANDS = [
@@ -46,16 +48,16 @@ BANDS = [
 ]
 
 
-def generate(key, run):
+def generate(key, run, seed):
     """Photon positions at ECAL2 [cm] (rotated x, y; unrotated x, y) and lab energies [MeV]; cached as npz."""
     folder = S.RUNS / run
-    cache = folder / "ecal_view" / f"photons_w_seed{SEED}.npz"
+    cache = folder / "ecal_view" / f"photons_w_seed{seed}.npz"
     if cache.exists():
         return dict(np.load(cache))
     grid = sorted((folder / "out").glob("*.mcmule"))[0]
     with tempfile.TemporaryDirectory() as tmp:          # honours TMPDIR (LHE files are a few 100 MB)
         lhe = Path(tmp) / "ev.lhe"
-        card = "\n".join(map(str, [NENTER[key], ITMX, SEED, 1, lhe, "VCu", "1.", grid])) + "\n"
+        card = "\n".join(map(str, [NENTER[key], ITMX, seed, 1, lhe, "VCu", "1.", grid])) + "\n"
         subprocess.run([GEN, "--gen", str(folder / "user.so")], input=card, text=True, check=True,
                        stdout=subprocess.DEVNULL, cwd=tmp)
         mu, ph, w, pin = [], [], [], None
@@ -94,8 +96,17 @@ def generate(key, run):
     return res
 
 
+def combine(key, run, pool):
+    """All seeds of one run concatenated; same calls per seed, so the weights can simply be pooled."""
+    seeds = [SEED0 + i for i in range(NSEEDS[key])]
+    parts = list(pool.map(generate, [key] * len(seeds), [run] * len(seeds), seeds))
+    return {k: np.concatenate([p[k] for p in parts]) for k in parts[0]}
+
+
 def draw(th0, label, tag, d):
     m = (d["E"] >= d["band"][0]) & (d["E"] < d["band"][1])
+    w = d["w"][m]
+    neff = w.sum() ** 2 / (w * w).sum()                 # effective number of equally weighted events
     rmu = 100 * D * np.tan(th0 * 1e-3)                  # muon hit radius [cm]
     rg = 100 * D * R.INV_GAMMA * 1e-3                   # D/gamma [cm]
     lim = 1.5 * rmu
@@ -116,7 +127,7 @@ def draw(th0, label, tag, d):
         if "unrotated" in title:
             ax.add_patch(plt.Circle((0, 0), rmu, fill=False, color="red", ls=(0, (4, 2)), lw=1.2))
     fig.suptitle(rf"Photon hits on the ECAL2 plane ({D} m behind the target), $\theta_{{\mu'}}$ = {th0} mrad, {label}, "
-                 rf"{m.sum():,} weighted events" "\n"
+                 rf"{m.sum():,} weighted events (effective {neff:,.0f})" "\n"
                  rf"red +: beam spot (0, 0) and muon hit ({rmu:.1f} cm); dashed: $D/\gamma$ = {rg:.1f} cm around them"
                  r" and the muon circle; straight lines, no magnet, no detector", fontsize=14)
     fig.tight_layout()
@@ -129,7 +140,8 @@ def draw(th0, label, tag, d):
 
 def main():
     for th0, runs in R.ANGLES.items():
-        data = {k: generate(k, r) for k, r in runs.items() if S.finished(r)}
+        with ProcessPoolExecutor(max_workers=4) as pool:      # 16 in parallel thrashed the node (killed after 1 h, 21.12.)
+            data = {k: combine(k, r, pool) for k, r in runs.items() if S.finished(r)}
         for label, key, band, tag in BANDS:
             if key in data:
                 print(draw(th0, label, tag, dict(data[key], band=band)))

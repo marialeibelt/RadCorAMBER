@@ -78,6 +78,15 @@ Gesammelt aus den Gespraechen ab 21.12. Alle Zahlen fuer E_μ = 100 GeV, sofern 
   davon nur ~1 % (erster Versuch: 64 Events bei 10 mrad). Mit Feature `u` (kein Unweighting) werden alle Events mit Gewicht benutzt.
   Check: Anteil 1–100 MeV im Sample 0.3251 gegen 0.3250 aus der Integration (3 mrad); 0.059 gegen 0.071 bei 10 mrad (dort nur
   ~2700 effektive Events, Gewichte sehr ungleich).
+- **Mehr Statistik (21.12. abends):** 16 Seeds fuer die vollen Laeufe, 4 fuer die weichen, je ~0.2–0.8 M gewichtete Events pro Seed.
+  10 mrad alle: 2.8 M Events, effektiv 38,400, Anteil 1–100 MeV 0.0711 (Integration 0.0713). 3 mrad alle: 12.2 M, effektiv 525,000.
+  10 mrad weich: 1.6 M, effektiv 536,000. 3 mrad weich: 1.4 M, effektiv nur 16,800, weil einzelne Events bis 1.6 % von σ tragen
+  (weit aussen, x = 13–20 cm, wo das Grid kaum Punkte setzt; Summen der Gewichte pro Seed stimmen auf ~2 %).
+- **Warum gewichtet besser ist als ungewichtet (fuer Plots):** Entgewichten behaelt jedes Event mit Wahrscheinlichkeit w/w_max →
+  zufaellige Teilmenge, weniger Information. Aus denselben Events blieben ungewichtet nur ~850 (10 mrad alle), ~7000 (3 mrad alle),
+  ~26,000 (10 mrad weich), ~240 (3 mrad weich). Ungewichtet braucht man fuer TGEANT (jedes Event kostet gleich viel Rechenzeit).
+- Technisch: 16 parallele Generator-Prozesse auf einem Knoten haben sich blockiert (1 h, 66 min Systemzeit, ein Prozess mit SIGKILL
+  beendet); mit 4 parallelen dauert alles 6.6 min.
 - **Geometrie:** Abstand der Ringmitten auf ECAL2 = D·tan θ_μ' = 36.5 cm (10 mrad), 10.9 cm (3 mrad); Ringradius ≈ D/γ = 3.9 cm.
   Die Ringe beruehren sich erst bei θ_μ' ≈ 2/γ ≈ 2.1 mrad (bzw. ~2.5 mrad mit dem tatsaechlichen Maximum der weichen Photonen bei
   ~1.27 mrad, KW51). Bei 10 mrad war also nie eine Ueberlappung zu erwarten.
