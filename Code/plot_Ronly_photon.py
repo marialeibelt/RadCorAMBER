@@ -26,6 +26,7 @@ from plot_style import apply_style, COLORS  # noqa: E402
 apply_style()
 
 BASE = Path("/nfs/momos/user/mleibelt")
+RUNS = BASE / "McMule_Runs"   # all McMule run folders (moved there 21.12.2026)
 TAG = "01_12_Ronly_photon"
 OUTFIG = BASE / "McMule_Results" / "Figures" / TAG
 OUTVAL = BASE / "McMule_Results" / "Vals" / TAG
@@ -45,7 +46,7 @@ HISTS = [
 
 
 def load(run):
-    setup(folder=str(BASE / run / "out"))
+    setup(folder=str(RUNS / run / "out"))
     rec = mergefks(sigma("mp2mpR")) * conv
     return rec
 

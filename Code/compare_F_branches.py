@@ -36,6 +36,7 @@ from plot_style import apply_style, COLORS, PAIR
 apply_style()
 
 BASE = Path("/nfs/momos/user/mleibelt")
+RUNS = BASE / "McMule_Runs"   # all McMule run folders (moved there 21.12.2026)
 MOMOS = BASE / "McMule_Results"
 TAG = "26_11_meeting"
 
@@ -64,7 +65,7 @@ OBS = {  # key: (scale, x label)  raw/scale -> display, density*scale
 
 
 def load(run, piece, factor):
-    setup(folder=str(BASE / run / "out"))
+    setup(folder=str(RUNS / run / "out"))
     xs = sigma(piece)
     meta = []
     for key, rec in xs._children.items():

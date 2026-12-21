@@ -35,6 +35,7 @@ from plot_style import apply_style, COLORS  # noqa: E402
 apply_style()
 
 BASE = Path("/nfs/momos/user/mleibelt")
+RUNS = BASE / "McMule_Runs"   # all McMule run folders (moved there 21.12.2026)
 OUT = BASE / "McMule_Results/Figures/07_12_xic_comparison"
 VALS = BASE / "McMule_Results/Vals/07_12_xic_comparison"
 RUNS = [("1", "evtgen_24_11_NLO0corrected", COLORS["F"]),
@@ -53,7 +54,7 @@ HISTS = {  # userfile units: angles in rad, energies in MeV, Q2 in MeV^2 -> scal
 def load(run):
     """NLO0, R and NLO0 + R records (ub) of one run."""
     with contextlib.redirect_stdout(io.StringIO()):
-        setup(folder=str(BASE / run / "out"))
+        setup(folder=str(RUNS / run / "out"))
         nlo0 = mergefks(sigma("mp2mpNLO0")) * conv
         r = mergefks(sigma("mp2mpR")) * conv
         tot = mergefks(sigma("mp2mpNLO0"), sigma("mp2mpR")) * conv

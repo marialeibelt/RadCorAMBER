@@ -29,7 +29,8 @@ apply_style()
 ROOT.EnableImplicitMT(4)
 
 BASE = Path("/nfs/momos/user/mleibelt")
-RUN = BASE / "evtgen_24_11_NLO0corrected"
+RUNS = BASE / "McMule_Runs"   # all McMule run folders (moved there 21.12.2026)
+RUN = RUNS / "evtgen_24_11_NLO0corrected"
 TAG = "01_12_photon_N_C_CU"
 OUTFIG = BASE / "McMule_Results" / "Figures" / TAG
 OUTVAL = BASE / "McMule_Results" / "Vals" / TAG

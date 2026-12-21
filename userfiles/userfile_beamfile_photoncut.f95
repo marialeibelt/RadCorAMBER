@@ -224,7 +224,7 @@ module user
   !             = 1: photon sample, keep only E_gamma > eps_cut (removes all counter-events; integrate R only)
   !             = 2: rest sample, keep E_gamma <= eps_cut incl. E_gamma = 0 (NLO0 + R)
   integer, parameter :: photon_mode = 0
-  real(kind=prec), parameter :: eps_cut = 1.e-4_prec  ! [MeV]  PLACEHOLDER (0.1 keV) - final value after the scan
+  real(kind=prec), parameter :: eps_cut = 1._prec     ! [MeV]  final: eps = 1 MeV with xi_c = 1e-5 (Jan/Maria 18.12.2026)
   ! ---- EVENT_DISTANCE scales ----
   real(kind=prec), parameter :: dist_E = 5._prec      ! [MeV]  outgoing muon energy and beam energy
   real(kind=prec), parameter :: dist_th = 15._prec    ! [murad] muon angle

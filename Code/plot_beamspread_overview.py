@@ -29,8 +29,9 @@ apply_style()
 ROOT.gROOT.SetBatch(True)
 
 BASE = Path("/nfs/momos/user/mleibelt")
-BS = sorted(glob.glob(str(BASE / "evtgen_30_11_beamspread_NLO0R/evtgen_CU_2x5000_seed75467/part_*/out/*.root")))
-NOBS = sorted(glob.glob(str(BASE / "evtgen_24_11_NLO0corrected/evtgen_CU_1x5000_seed75466/part_*/out/*.root")))
+RUNS = BASE / "McMule_Runs"   # all McMule run folders (moved there 21.12.2026)
+BS = sorted(glob.glob(str(RUNS / "evtgen_30_11_beamspread_NLO0R/evtgen_CU_2x5000_seed75467/part_*/out/*.root")))
+NOBS = sorted(glob.glob(str(RUNS / "evtgen_24_11_NLO0corrected/evtgen_CU_1x5000_seed75466/part_*/out/*.root")))
 BEAMFILE = "/nfs/freenas/tuph/e18/project/prm/nretza/old/Input/output_compass_mu100new.root"
 OUT = BASE / "McMule_Results/Figures/07_12_beamspread_overview"
 E0, SIG = 100.0, 3.8

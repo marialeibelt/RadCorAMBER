@@ -27,6 +27,7 @@ from plot_style import apply_style, COLORS  # noqa: E402
 apply_style()
 
 BASE = Path("/nfs/momos/user/mleibelt")
+RUNS = BASE / "McMule_Runs"   # all McMule run folders (moved there 21.12.2026)
 OUT = BASE / "McMule_Results/Figures/07_12_soft_photon_crosscheck"
 CUTS = [(10.0, "evtgen_03_12_Ronly_Ecut10MeV"), (1.0, "evtgen_30_11_Ronly_Ecut1MeV"),
         (0.1, "evtgen_03_12_Ronly_Ecut1e-1MeV"), (1e-2, "evtgen_03_12_Ronly_Ecut1e-2MeV"),
@@ -37,7 +38,7 @@ XIC = [(1.0, "evtgen_24_11_NLO0corrected"), (0.1, "evtgen_25_11_xi01_NLO0correct
 
 def val(run, *pieces):
     with contextlib.redirect_stdout(io.StringIO()):
-        setup(folder=str(BASE / run / "out"))
+        setup(folder=str(RUNS / run / "out"))
         rec = mergefks(*[sigma(p) for p in pieces]) * conv
     return np.array(rec["value"][:2], dtype=float)
 

@@ -20,6 +20,7 @@ from matplotlib.colors import LinearSegmentedColormap
 from pymule import setup, sigma, mergefks, conv
 
 BASE = Path("/nfs/momos/user/mleibelt")
+RUNS = BASE / "McMule_Runs"   # all McMule run folders (moved there 21.12.2026)
 E_PER_XI = 100469.1  # MeV: lab energy of a forward photon per unit xi
 
 CUT_RUNS = [  # (eps in MeV, label, run)
@@ -89,7 +90,7 @@ def color_for(energy_mev):
 
 def finished(run):
     """True if the run has .mcmule output and every worker log says 'Job finished'."""
-    folder = BASE / run
+    folder = RUNS / run
     if not list((folder / "out").glob("*.mcmule")):
         return False
     for w in folder.glob("worker-*.txt"):
@@ -100,7 +101,7 @@ def finished(run):
 
 def _record_one(run, *pieces):
     with contextlib.redirect_stdout(io.StringIO()):
-        setup(folder=str(BASE / run / "out"))
+        setup(folder=str(RUNS / run / "out"))
         return mergefks(*[sigma(p) for p in pieces]) * conv
 
 

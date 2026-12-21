@@ -26,6 +26,7 @@ from plot_style import apply_style, COLORS  # noqa: E402
 
 apply_style()
 BASE = Path("/nfs/momos/user/mleibelt")
+RUNS = BASE / "McMule_Runs"   # all McMule run folders (moved there 21.12.2026)
 OUT = BASE / "McMule_Results/Figures/08_12_ebeam_integration"
 QUANTILES = Path(__file__).resolve().parent.parent / "inputs/beamfile_mu100_energy_quantiles.txt"  # beam file, flag 2 (validated: KS p = 0.85)
 RUNS = [("evtgen_30_11_beamspread_NLO0R", r"integration, Gaussian $\sigma/E_0$ = 3.8 %", COLORS["F"]),
@@ -34,7 +35,7 @@ RUNS = [("evtgen_30_11_beamspread_NLO0R", r"integration, Gaussian $\sigma/E_0$ =
 
 def ebeam(run):
     with contextlib.redirect_stdout(io.StringIO()):
-        setup(folder=str(BASE / run / "out"))
+        setup(folder=str(RUNS / run / "out"))
         rec = mergefks(sigma("mp2mpNLO0"), sigma("mp2mpR")) * conv
     h = np.asarray(rec["Ebeam"], dtype=float)[:, :3]
     h = h[np.isfinite(h[:, 0])]

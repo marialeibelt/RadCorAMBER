@@ -2,7 +2,7 @@
 """McMule integration result (one run folder) -> ROOT file, so the big .mcmule/vegas files can be deleted later.
 
 Usage (system python3, where pymule lives; ROOT is taken from the LCG view automatically):
-    python3 Code/mcmule_to_root.py /nfs/momos/user/mleibelt/<run> [--userfile userfiles/<file>.f95] [-o out.root]
+    python3 Code/mcmule_to_root.py /nfs/momos/user/mleibelt/McMule_Runs/<run> [--userfile userfiles/<file>.f95] [-o out.root]
 Default output: <run>/<run-name>_integration.root
 
 Contents

@@ -26,7 +26,7 @@ from plot_style import apply_style, COLORS  # noqa: E402
 
 apply_style()
 
-RUN = Path("/nfs/momos/user/mleibelt/evtgen_24_11_NLO0corrected")
+RUN = Path("/nfs/momos/user/mleibelt/McMule_Runs/evtgen_24_11_NLO0corrected")
 OUT = Path("/nfs/momos/user/mleibelt/McMule_Results/Figures/01_12_photon_N_C_CU")
 VALS = Path("/nfs/momos/user/mleibelt/McMule_Results/Vals/01_12_photon_N_C_CU")
 SAMPLES = [

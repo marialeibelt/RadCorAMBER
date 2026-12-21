@@ -29,6 +29,7 @@ from plot_style import apply_style, COLORS  # noqa: E402
 apply_style()
 
 BASE = Path("/nfs/momos/user/mleibelt")
+RUNS = BASE / "McMule_Runs"   # all McMule run folders (moved there 21.12.2026)
 OUT = BASE / "McMule_Results/Figures/07_12_xic_photon_noise"
 RUNS = [
     ("evtgen_30_11_Ronly_nocut", r"R, $\xi_c$ = 1 (40 M points/iteration)", COLORS["F"], 1.0),
@@ -39,7 +40,7 @@ REF = ("evtgen_03_12_Ronly_Ecut1e-4MeV", r"reference: R with $E_\gamma$ > 0.1 ke
 
 def load(run):
     with contextlib.redirect_stdout(io.StringIO()):
-        setup(folder=str(BASE / run / "out"))
+        setup(folder=str(RUNS / run / "out"))
         rec = mergefks(sigma("mp2mpR")) * conv
     h = np.asarray(rec["logEph"], dtype=float)[:, :3]
     return h[np.isfinite(h[:, 0])]

@@ -9,7 +9,7 @@
 
 # Copy of submit_mcmule_gen4vecs.sh (2026-12-15). Only difference: USERFILE and OUTPUTFOLDER can be
 # passed at submission, so several jobs can be queued without editing the conf in between:
-#   qsub -v USERFILE=userfile_X.f95,OUTPUTFOLDER=/nfs/momos/user/mleibelt/<run> submit_mcmule_gen4vecs_env.sh
+#   qsub -v USERFILE=userfile_X.f95,OUTPUTFOLDER=/nfs/momos/user/mleibelt/McMule_Runs/<run> submit_mcmule_gen4vecs_env.sh
 # Without them, the conf is read as before.
 
 set -e

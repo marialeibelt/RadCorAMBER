@@ -33,6 +33,7 @@ from plot_style import apply_style, COLORS  # noqa: E402
 apply_style()
 
 BASE = Path("/nfs/momos/user/mleibelt")
+RUNS = BASE / "McMule_Runs"   # all McMule run folders (moved there 21.12.2026)
 OUT = BASE / "McMule_Results/Figures/07_12_photon_cut_scan"
 VALS = BASE / "McMule_Results/Vals/07_12_photon_cut_scan"
 NOCUT = "evtgen_30_11_Ronly_nocut"
@@ -48,7 +49,7 @@ CUTS = [  # (cut in MeV, label, run)
 
 def load(run):
     with contextlib.redirect_stdout(io.StringIO()):
-        setup(folder=str(BASE / run / "out"))
+        setup(folder=str(RUNS / run / "out"))
         rec = mergefks(sigma("mp2mpR")) * conv
     h = np.asarray(rec["logEph"], dtype=float)[:, :3]
     return rec["value"], h[np.isfinite(h[:, 0])]

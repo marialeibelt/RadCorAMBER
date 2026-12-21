@@ -34,6 +34,7 @@ from plot_style import apply_style, COLORS, PAIR
 apply_style()
 
 BASE = Path("/nfs/momos/user/mleibelt")
+RUNS = BASE / "McMule_Runs"   # all McMule run folders (moved there 21.12.2026)
 MOMOS = BASE / "McMule_Results"
 TAG = "26_11_meeting"
 F_RUN, R_RUN = "evtgen_24_11_F_devel", "evtgen_18_11_NLO0R0"
@@ -49,14 +50,14 @@ WINDOW = 31
 
 
 def load(run, piece, factor=1.0):
-    setup(folder=str(BASE / run / "out"))
+    setup(folder=str(RUNS / run / "out"))
     rec = mergefks(sigma(piece)) * (conv * factor)
     return rec
 
 
 def worker_header(run, piece):
     """Build + userfile cut lines printed by McMule in the worker log."""
-    files = sorted((BASE / run).glob(f"worker-{piece}-*.txt"))
+    files = sorted((RUNS / run).glob(f"worker-{piece}-*.txt"))
     if not files:
         return ["no worker log found"]
     keep, inside = [], False
