@@ -1,2 +1,6 @@
 05_08_evtgen/
 __pycache__/
+
+# SGE job logs (never committed; kept in logs/, 21.12.2026)
+logs/
+McMule_Gen4vecs.o*

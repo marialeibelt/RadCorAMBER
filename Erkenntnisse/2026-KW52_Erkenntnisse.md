@@ -1,0 +1,108 @@
+# Erkenntnisse KW52 (21.–27.12.2026)
+
+Gesammelt aus den Gespraechen ab 21.12. Alle Zahlen fuer E_μ = 100 GeV, sofern nicht anders angegeben. Entscheidungen stehen in
+`meetings/2026-KW52_ToDo.md` (Abschnitt „Entscheidungen Gespraech mit Jan“); hier steht, was wir dabei gelernt haben.
+
+## Finale AMBER-Kinematik (Strahldatei, ξ_c = 10⁻⁵): Groesse der Korrektur (21.12.)
+
+- LO 252.277 µb; A (virtuell, Vakuumpolarisation) +2.95769 µb (+1.17 %); F −1.25092 µb; R +1.49885 ± 0.00029 µb;
+  F + R = +0.248 µb (+0.10 %). **NLO = 255.483 µb → +1.27 % gegenueber LO.**
+- Vorlaeufiger Check: LO + A + F = 253.984 µb gegen den laufenden NLO0-Lauf 253.982 µb (Job 4880552, Endwert folgt).
+- Photonrate relativ zu σ_NLO: E_γ > 100 MeV 0.38 %, > 207 MeV 0.35 %, > 1 GeV 0.28 %, > 10 GeV 0.16 %.
+
+## R(E_γ ≤ ε) im Rest-Sample: warum McMule es nicht erzeugen kann und warum man es weglassen darf (21.12.)
+
+- Der Generator verteilt die Aufrufe proportional zum Betrag des Integrals auf die Pieces:
+  `ncall_i = int(ncall · |avgi_i| / Σ|avgi|)` (`src/mcmule_header.f95` Z. 360–365). R(E_γ ≤ 1 MeV) ist 3.8·10⁻⁸ von NLO0 → **0 Aufrufe**.
+- In `PREPARE_VEGAS` (`src/vegas_m.f95` Z. 155) wird dann `ng = int((ncall/50)**(1/ndim)) = 0`, daraus `k = 0` und `ncall/k`
+  → Division durch null (SIGFPE). Alle vier Testjobs (EDtest alt/neu) sind genau daran gestorben; lokal mit gdb bestaetigt.
+- Beitrag: 3.8·10⁻⁸ von σ_NLO, also ~27 von 700 M Events (+0.0010 µb). **Weglassen ist gut begruendbar und muss in die Arbeit**
+  (Maria 21.12.). σ_NLO selbst bleibt exakt, weil es als NLO0 + R ohne Photon-Schnitt gerechnet wird.
+- Der Generator kann auch ein einzelnes Piece (`npieces = 1`, 4. Zeile der Runcard) → Rest-Sample = nur NLO0.
+
+## Getrennte Samples haben keine negativen Gewichte → `EVENT_DISTANCE` hat nichts mehr zu tun (21.12.)
+
+- Lokal getestet: 2.2 M NLO0-Events (Grid `evtgen_19_12_EDtest_new`, 3 Iterationen) → schlechtestes Gewicht +1.2·10⁻⁷;
+  1.8 M Events R mit E_γ > 100 MeV → schlechtestes Gewicht ~10⁻¹⁷, ebenfalls positiv.
+- Cell Resampling verrechnet nur negative mit positiven Events in der Nachbarschaft. Ohne negative Events aendert es nichts,
+  egal wie die Distanz definiert ist. Wichtig war die Distanz nur bei der gemeinsamen Erzeugung NLO0 + R mit Gegen-Events
+  (402 gegen 70 zu grosse Zellen).
+- Die neue Distanz (5 MeV, 15 µrad, 0.1 Dekaden in log E_γ, plus Strahlenergie-Term) **bleibt im Produktions-Userfile eingebaut**,
+  falls doch einmal ein negatives Event auftritt.
+- Die Integration haengt nicht von der Distanz ab: NLO0 „neu“ = „alt“ = 26340.5 µb, R „neu“ = „alt“ = 0.00100125 µb (gleicher Seed).
+
+## Zweite Wahrheitsgroesse relativ zum TGEANT-Strahl (21.12.)
+
+- Gibt es schon im u300 (`Code/phast_user/u300_PRM_mu_p.cc` Z. 1197–1198): `theta_mu_TGEANT_MC_beam_mrad` = Winkel zwischen Myon
+  und TGEANT-Strahl am Vertex, `Q2_TGEANT_MC = −(p_beam − p_μ')²` mit diesem Strahl.
+- Bedeutung: was ein perfekter Detektor in dieser Simulation messen wuerde. Generator-Wahrheit: `Q2_mcmule_lep_MC`,
+  `Q2_mcmule_had_MC`, `E_beam_mcmule_MC`.
+- Auswertung: rekonstruiert − strahlrelativ = Detektoraufloesung; strahlrelativ − McMule = Effekt der Strahlneigung.
+  Die Simulation selbst aendert sich dadurch nicht.
+
+## Warum der ξ_c-Scan fuer das Spektrum bis 10⁻¹⁰ MeV neu laufen muss (21.12.)
+
+- Das `logEph`-Histogramm in `userfile.f95` beginnt bei log10(E_γ/MeV) = −4. Alles darunter landet in einem Unterlauf-Bin,
+  deshalb bricht der Plot bei 10⁻⁴ MeV ab. Neues Userfile `userfile_xiscan_logE-10.f95` (nur die Grenze −10), nur R neu.
+
+## Nebenstudie festes θ_μ': schmale Photonenergie-Baender (21.12.)
+
+- 95–100 MeV mit Standard-Statistik (20000 Vorlauf-Punkte): VEGAS findet den Phasenraum nicht (NaN, „unable to find the phase
+  space“, STOP 9). Das Band ist im Verhaeltnis zum ganzen Phasenraum zu schmal. 95–105 MeV mit 10× Punkten laeuft; 95–100 MeV
+  laeuft mit 25× Punkten.
+- θ_γ wird nie geschnitten (Jan 21.12.).
+
+## Nebenstudie festes θ_μ': Vulkan und Dip-Tiefe (21.12.)
+
+- Ohne Drehung ist die Photonverteilung azimutsymmetrisch → dσ/dΩ = (dσ/dθ_γ)/(2π θ_γ) direkt aus dem th5-Histogramm, ohne Events.
+  Plots `Code/plot_thetafix_volcano.py` → `McMule_Results/Figures/21_12_thetafix_volcano/`.
+- Dip-Tiefe = dσ/dΩ im innersten Bin / Maximum des Kraterrands:
+
+  | θ_μ'    | weich 1–100 MeV | alle > 1 MeV | sichtbar > 200 MeV |
+  |---------|-----------------|--------------|--------------------|
+  | 10 mrad | 0.046           | 0.70         | 0.70               |
+  | 3 mrad  | 0.27            | 0.52         | 0.58               |
+
+- Weiche Photonen: tiefer Krater, Rand bei ~1 mrad. Harte Photonen: Krater fast aufgefuellt, Rand enger (0.4–0.7 mrad).
+- **Vermutung, nicht belegt:** Im eikonalen (weichen) Grenzfall ist die Abstrahlung genau in Myonrichtung exakt null. Bei harten
+  Photonen fuellt ein Helizitaetsflip-Anteil (∝ m_μ², waechst mit dem Energieanteil des Photons) den Dip auf. Quelle noch suchen.
+- Bei 3 mrad ist der weiche Dip flacher, vermutlich weil sich die Kegel um ein- und auslaufendes Myon (3 mrad ≈ 2.8/γ) ueberlappen.
+
+## Nebenstudie festes θ_μ': Ringe aus Sicht des ECAL2 (21.12.)
+
+- Fuer die gedrehte 2D-Karte braucht man Events (McMule fuellt nur 1D-Histogramme). Sie kommen direkt aus den vorhandenen
+  Integrations-Grids (Generator, ein Piece, keine neue Integration, ~2 min). Photonen werden ins Labor geboostet und geradlinig auf die
+  ECAL2-Ebene projiziert (D = 36.452 m, kein Magnet, kein Detektor). `Code/plot_thetafix_ecal_view.py` →
+  `McMule_Results/Figures/21_12_thetafix_ecal_view/`.
+- **Gewichtete statt ungewichteter Events:** Nur ~1 % der Aufrufe liegen im Winkelfenster ±0.1 mrad, und das Entgewichten behaelt
+  davon nur ~1 % (erster Versuch: 64 Events bei 10 mrad). Mit Feature `u` (kein Unweighting) werden alle Events mit Gewicht benutzt.
+  Check: Anteil 1–100 MeV im Sample 0.3251 gegen 0.3250 aus der Integration (3 mrad); 0.059 gegen 0.071 bei 10 mrad (dort nur
+  ~2700 effektive Events, Gewichte sehr ungleich).
+- **Geometrie:** Abstand der Ringmitten auf ECAL2 = D·tan θ_μ' = 36.5 cm (10 mrad), 10.9 cm (3 mrad); Ringradius ≈ D/γ = 3.9 cm.
+  Die Ringe beruehren sich erst bei θ_μ' ≈ 2/γ ≈ 2.1 mrad (bzw. ~2.5 mrad mit dem tatsaechlichen Maximum der weichen Photonen bei
+  ~1.27 mrad, KW51). Bei 10 mrad war also nie eine Ueberlappung zu erwarten.
+- **Beobachtung 3 mrad weich:** keine zwei sauberen Ringe, sondern ein Fleck mit Maximum zwischen den beiden Richtungen und zwei
+  Loechern. Die Loecher liegen nicht genau auf Strahl und Myon, sondern ~1.2 cm nach aussen verschoben (bei −1.2 cm und ~12 cm).
+  Vermutung (nicht belegt): Interferenz der Abstrahlung von ein- und auslaufendem Myon schiebt die Nullstellen auseinander.
+- **Beobachtung 10 mrad alle Photonen:** dominiert von harten Photonen (93 % > 200 MeV), Streifen in der Streuebene auf der
+  Gegenseite zum Myon bis ~−20 cm (~5 mrad). Vermutung (nicht nachgerechnet): Das Photon nimmt den Transversalimpuls auf, das Proton
+  bekommt fast keinen Impulsuebertrag → kleines Q², σ ∝ 1/Q⁴ bevorzugt das.
+
+## Referenz fuer das Aussehen der Plots: Doktorarbeit Jan Friedrich (21.12., Maria)
+
+- J. M. Friedrich, „Messung der Virtuellen Comptonstreuung an MAMI zur Bestimmung Generalisierter Polarisierbarkeiten des Protons“,
+  Diss. Mainz 2000, https://download.uni-mainz.de/fb08-kpha1/doctor/friedrich.pdf (Begleitpaper arXiv:hep-ex/0007053).
+- **Seine Diagramme sind die Referenz, wie meine Plots aussehen sollen** (Maria 21.12.):
+  - Abb. 2.3 (S. 28): 3D-Gitter des Peaks um das einlaufende Elektron, bei θ = 0 aufgeschnitten, Dip „auf praktisch 0“ (~0.02°);
+  - Abb. 2.6 (S. 32): 2D-Graustufenkarten, MC gegen exakt, Ring mit Loch;
+  - Abb. C.1 (S. 78): 3D-Gitter ueber 4π, log z, zwei Spitzen (ein- und auslaufendes Elektron);
+  - Abb. C.2 (S. 79): Zoom, Vulkan mit flacher Spitze, linear.
+- Eine physikalische Ursache fuer den Dip (Helizitaet, Masse) nennt die Arbeit nicht.
+
+## Technisches (21.12.)
+
+- Alle `evtgen_*`-Laufordner liegen jetzt in `/nfs/momos/user/mleibelt/McMule_Runs/`; Skripte nutzen `RUNS = BASE / "McMule_Runs"`.
+- SGE-Logs `McMule_Gen4vecs.o<job>` gehen nach `logs/McMule_Gen4vecs/` (nicht im Git). Inhalt: Knoten, Start/Ende, Userfile,
+  Zielordner, McMule-Ausgabe (Iterationen, χ², Fehlermeldungen). Die eigentlichen Ergebnisse stehen in den Laufordnern.
+- Claude-Installation liegt per Link auf momos (`~/.local/share/claude → /nfs/momos/user/mleibelt/.local_share_claude`).
+- Echtzeit TGEANT: ~190,000 CPU-h / 600 Slots ≈ 13 Tage, CORAL ~1 Tag → ~14 Tage, geteilt durch die Effizienz der Kette.

@@ -6,6 +6,8 @@
 #$ -wd /nfs/freenas/tuph/e18/project/prm/mleibelt/AMBER_Repo/AMBER_RadCor
 #$ -V
 #$ -j y
+# job logs go to logs/McMule_Gen4vecs (moved out of the repo root 21.12.2026)
+#$ -o /nfs/freenas/tuph/e18/project/prm/mleibelt/AMBER_Repo/AMBER_RadCor/logs/McMule_Gen4vecs/
 
 set -e
 
