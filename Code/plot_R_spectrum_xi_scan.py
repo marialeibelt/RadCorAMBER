@@ -159,13 +159,32 @@ def sigma_panel(ax, runs, sig, events, style):
     ax.spines["right"].set_visible(True)
 
 
+def underflow_panel(ax, runs, sig, events):
+    """Underflow bin of logEph (E_gamma below the histogram range): counter-events at E_gamma = 0 (negative) plus real
+    photons below 1e-10 MeV. A sum in ub (no width), so it gets its own panel (Maria 22.12.: show the negative values)."""
+    yscale = N_TOT / sig if events else 1.0
+    for r in runs:
+        c = S.color_for(r["xc"] * S.E_PER_XI)
+        ax.errorbar(np.log10(r["xc"]), r["uf"][0] * yscale, yerr=r["uf"][1] * yscale, fmt="o", ms=9, color=c, capsize=3)
+    ax.axhline(0, color="black", lw=0.8)
+    ax.set_xlabel(r"$\log_{10}\xi_c$")
+    ax.set_ylabel("events in the underflow bin" if events else r"underflow bin [$\mu$b]")
+    if events:
+        ax.yaxis.set_major_formatter(mticker.FuncFormatter(lambda v, _: f"{v / 1e3:.0f}k" if v else "0"))
+    ax.set_title(r"$E_\gamma < 10^{-10}$ MeV" "\n" r"(counter-events at $E_\gamma = 0$)", fontsize=14)
+    ax.grid(True, alpha=0.7, lw=0.9)
+
+
 def draw(runs, events, sig, left=None):
     lo, hi = runs[0]["x"][0] - 0.1, runs[0]["x"][-1] + 0.1
     yscale = BIN * N_TOT / sig if events else 1.0     # ub/decade -> events per BIN decades
     if left:
         fig = plt.figure(figsize=(19, 8.5))
         gs = fig.add_gridspec(1, 2, width_ratios=[1.0 if left == "stack" else 1.35, 5], wspace=0.2)
-        sigma_panel(fig.add_subplot(gs[0, 0]), runs, sig, events, left)
+        if left == "underflow":
+            underflow_panel(fig.add_subplot(gs[0, 0]), runs, sig, events)
+        else:
+            sigma_panel(fig.add_subplot(gs[0, 0]), runs, sig, events, left)
         ax = fig.add_subplot(gs[0, 1])
     else:
         fig, ax = plt.subplots(figsize=(15, 8.5))
@@ -219,7 +238,7 @@ def draw(runs, events, sig, left=None):
     else:
         ax.set_title(title, fontsize=17, pad=45)
     out = OUT / (("19_12_R_spectrum_xi_scan_events" if events else "19_12_R_spectrum_xi_scan")
-                 + {None: "", "points": "_sigmaR", "stack": "_sigmaR_stack"}[left] + ("_E10" if E10 else "") + ".png")
+                 + {None: "", "points": "_sigmaR", "stack": "_sigmaR_stack", "underflow": "_underflow"}[left] + ("_E10" if E10 else "") + ".png")
     fig.savefig(out, bbox_inches="tight")
     plt.close(fig)
     print(f"Saved {out}")
@@ -264,7 +283,10 @@ def main():
     runs = load()
     sig = S.value(S.XI_RUNS[0][1], "mp2mpNLO0", "mp2mpR")[0]       # sigma_NLO (xi_c = 1)
     # only the plots Maria kept (20.12.): both spectra without side panel, events spectrum with the stack
-    for events, left in ((False, None), (True, None), (True, "stack")):
+    plots = ((False, None), (True, None), (True, "stack"))
+    if E10:
+        plots += ((False, "underflow"), (True, "underflow"))
+    for events, left in plots:
         draw(runs, events, sig, left)
     for r in runs:
         print(f"xi_c {r['xc']:8.0e}  {r['run']:38s} sigma_R {r['tot'][0]:+9.4f} +- {r['tot'][1]:.4f} ub"
