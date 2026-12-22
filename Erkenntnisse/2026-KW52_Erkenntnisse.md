@@ -125,8 +125,15 @@ Gesammelt aus den Gespraechen ab 21.12. Alle Zahlen fuer E_μ = 100 GeV, sofern 
 
 - Genau im Analysebereich (θ ≳ 0.32 mrad ↔ Q² ≳ 10⁻³ GeV²) fehlt meist der Vertex: von 484 Events mit wahrem Q² im Bereich haben 157
   einen Vertex, 13 ein rekonstruiertes Q² im Bereich. Die Effizienz fuer „700 M rekonstruiert“ ist so nicht bestimmbar.
-- Vermutung (ungeprueft): Vertex-Optionen in `phast/coral/PRM_production/PRM_MC.opt` (`CsKalmanFitting RefPlane 100`, `RefBeam -100` [mm],
-  `CsAverPattern CUTS 1600 10`) – die PRM-Targetmitte liegt bei z ≈ −3200 mm. Fast parallele Spuren (kleines θ) fallen nicht auf.
+- **Ursache (geprueft 22.12.):** Tracking-Zone 1 in `PRM_MC.opt` ist `define zone -7700 -1700 before the target`, das Target liegt
+  aber bei z = −3200 mm. Damit liegen auch die Detektoren HINTER dem Target (SP03/FT03, z = −2020 … −1775 mm) in der Strahl-Zone: die
+  „Strahlspur“ geht in 100 % der Events von −7600 bis −1775 mm, nimmt also die ersten Treffer des gestreuten Myons mit. Bei kleinem θ
+  merkt der gerade Fit den Knick nicht, bei groesserem θ steigt χ²/ndf der Strahlspur (0.8 bei θ < 0.1 mrad, 5.8 bei 0.3–0.4, 22.6 bei
+  0.6–1 mrad). Der Vertex-Finder sucht den naechsten Annaeherungspunkt nur zwischen Ende Strahlspur − 20 cm und Anfang Myonspur + 20 cm
+  (`coral/src/vertex/Kalman/FindPrimary.cc`), also bei z > −1975 mm; der wahre Vertex (≈ −3200 mm) liegt ausserhalb. Auch gefundene
+  Vertices liegen in z median 0.4–1.5 m daneben. Herkunft: `PRM_MC.opt` ist Martin Hoffmanns `coral/src/pkopt/trafdic.tg.p2022_withoutRich_twoZones.opt`
+  (Jan./Feb. 2026); dessen Block am Ende (Zonen neu fuer Target bei −43 m, RefPlane/RefBeam) wurde am 13.10. auskommentiert, weil
+  unsere Geometrie das Target bei −3.2 m hat – ohne die Zonen an −3.2 m anzupassen. Klaeren mit Martin.
 
 ## Kleinere Ergebnisse (22.12.)
 
