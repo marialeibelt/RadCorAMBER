@@ -112,6 +112,31 @@ Gesammelt aus den Gespraechen ab 21.12. Alle Zahlen fuer E_μ = 100 GeV, sofern 
   Gegenseite zum Myon bis ~−20 cm (~5 mrad). Vermutung (nicht nachgerechnet): Das Photon nimmt den Transversalimpuls auf, das Proton
   bekommt fast keinen Impulsuebertrag → kleines Q², σ ∝ 1/Q⁴ bevorzugt das.
 
+## Kettentest Rest-Sample: Kette laeuft, aber Vertex-Effizienz bricht im Analysebereich ein (22.12.)
+
+- Rest-Sample (nur NLO0, Produktions-Userfile, 52,055 Events) durch die ganze Kette: TGEANT 54/54, tgeant_to_root 54/54 (jedes Event
+  genau ein Partner), CORAL/PHAST 54/54 → 52,055 Eintraege in `UserEvent300/PRM`. Event-IDs eindeutig, McMule-Wahrheit ueberall gefuellt,
+  rekonstruiertes Myon = MC-Myon in 99.9 %. Strahlrekonstruktion: Steigung reco − MC im Mittel 0, rms 0.08 mrad (x), 0.04 mrad (y).
+- **Vertex-Effizienz gegen den wahren Myonwinkel** (alle Events haben 2 rekonstruierte Spuren):
+
+  | θ_wahr [mrad] | < 0.2 | 0.2–0.25 | 0.25–0.3 | 0.3–0.4 | 0.4–0.6 | 0.6–1 | 1–2 |
+  |---|---|---|---|---|---|---|---|
+  | Vertex gefunden | 98–99 % | 96 % | 85 % | 58 % | 27 % | 3 % | 5 % |
+
+- Genau im Analysebereich (θ ≳ 0.32 mrad ↔ Q² ≳ 10⁻³ GeV²) fehlt meist der Vertex: von 484 Events mit wahrem Q² im Bereich haben 157
+  einen Vertex, 13 ein rekonstruiertes Q² im Bereich. Die Effizienz fuer „700 M rekonstruiert“ ist so nicht bestimmbar.
+- Vermutung (ungeprueft): Vertex-Optionen in `phast/coral/PRM_production/PRM_MC.opt` (`CsKalmanFitting RefPlane 100`, `RefBeam -100` [mm],
+  `CsAverPattern CUTS 1600 10`) – die PRM-Targetmitte liegt bei z ≈ −3200 mm. Fast parallele Spuren (kleines θ) fallen nicht auf.
+
+## Kleinere Ergebnisse (22.12.)
+
+- **Finaler AMBER-Lauf, Endcheck:** NLO0 = 253.9825 µb, LO + A + F = 253.9842 µb (−6.9·10⁻⁶ relativ, ~13 VEGAS-Fehler → die Fehler sind
+  eher unterschaetzt). Korrektur (NLO − LO)/LO = +1.270 %.
+- **ξ_c-Scan bis 10⁻¹⁰ MeV:** Spektrum fuer kleine ξ_c flach bei ~0.69 µb/Dekade; kein Bin negativ, weil die Gegen-Events (E_γ = 0) im
+  Unterlauf-Bin landen.
+- **θ-fix, 95–105 MeV:** Dip-Tiefe und Ringform wie bei 1–100 MeV → Photonen um 100 MeV strahlen noch eikonal.
+- **Photon-Sample-Integration (Produktion):** σ(R, E_γ > 1 MeV, ξ_c = 10⁻⁵) = 4.0222 ± 0.0013 µb.
+
 ## Referenz fuer das Aussehen der Plots: Doktorarbeit Jan Friedrich (21.12., Maria)
 
 - J. M. Friedrich, „Messung der Virtuellen Comptonstreuung an MAMI zur Bestimmung Generalisierter Polarisierbarkeiten des Protons“,

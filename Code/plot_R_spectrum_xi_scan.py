@@ -39,18 +39,23 @@ REBIN = 5                      # 5 x 0.018 = 0.09 decade
 N_TOT = 700e6                  # planned production (as in plot_photon_spectrum_nlo0.py)
 BIN = 0.1                      # decades per bin for the events version
 R_ONLY_RERUNS = {1.0: "evtgen_19_12_xi1_Ronly", 0.1: "evtgen_19_12_xi1e-1_Ronly"}
+# --e10 (Jan/Maria 21.12., ToDo KW52 point 16): R-only reruns whose logEph histogram starts at 1e-10 MeV instead of 1e-4 MeV
+# (userfile_xiscan_logE-10.f95); output files get the suffix _E10
+E10 = "--e10" in sys.argv
+def e10_run(xc):
+    return "evtgen_21_12_xiscanE10_xi" + ("1" if xc == 1.0 else f"1e{int(round(np.log10(xc)))}") + "_R"
 
 
 def ename(e_mev):
     k = int(round(np.log10(e_mev)))
-    return {-6: "1 eV", -5: "10 eV", -4: "0.1 keV", -3: "1 keV", -2: "10 keV", -1: "0.1 MeV", 0: "1 MeV",
+    return {-10: "0.1 meV", -9: "1 meV", -8: "10 meV", -7: "0.1 eV", -6: "1 eV", -5: "10 eV", -4: "0.1 keV", -3: "1 keV", -2: "10 keV", -1: "0.1 MeV", 0: "1 MeV",
             1: "10 MeV", 2: "100 MeV", 3: "1 GeV", 4: "10 GeV", 5: "100 GeV"}.get(k, f"{e_mev:.3g} MeV")
 
 
 def load():
     runs = []
     for xc, run in S.XI_RUNS:
-        run = R_ONLY_RERUNS.get(xc, run)
+        run = e10_run(xc) if E10 else R_ONLY_RERUNS.get(xc, run)
         if not S.finished(run):
             continue
         rec = S.record(run, "mp2mpR")
@@ -172,7 +177,12 @@ def draw(runs, events, sig, left=None):
         ax.axvline(np.log10(r["xc"] * S.E_PER_XI), color=c, ls=(0, (4, 2)), lw=1.3, zorder=4)
 
     ymax = 1.05 * max(np.max(r["y"]) for r in runs) * yscale         # nothing clipped, including the noise spikes
-    ax.set_ylim(0, ymax)
+    ymin = 0.0
+    if E10:
+        ymin = min(0.0, 1.05 * min(np.min(r["y"]) for r in runs) * yscale)   # show negative bins (ToDo KW52 point 17)
+        ymax *= 1.5                                                    # room for the legend above the spikes
+        ax.axhline(0, color="black", lw=0.8, zorder=1)
+    ax.set_ylim(ymin, ymax)
     ax.set_xlim(lo, hi)
     if events:
         ax.set_ylabel("events per bin")
@@ -186,9 +196,10 @@ def draw(runs, events, sig, left=None):
     ax.spines["right"].set_visible(True)
     ax.grid(True, alpha=0.7, lw=0.9)
     topx = ax.secondary_xaxis("top", functions=(lambda v: v, lambda v: v))
-    ks = [k for k in range(-6, 6) if lo <= k <= hi]
+    ks = [k for k in range(-10, 6) if lo <= k <= hi]
     topx.set_xticks(ks)
-    topx.set_xticklabels([ename(10.0 ** k) for k in ks], fontsize=14)
+    topx.set_xticklabels([ename(10.0 ** k) for k in ks], fontsize=11 if E10 else 14, rotation=45 if E10 else 0,
+                         ha="left" if E10 else "center")
 
     # legend inside the empty upper middle (between the noise spikes on the left and the peak on the right)
     ncol, fs = 3, 15
@@ -208,7 +219,7 @@ def draw(runs, events, sig, left=None):
     else:
         ax.set_title(title, fontsize=17, pad=45)
     out = OUT / (("19_12_R_spectrum_xi_scan_events" if events else "19_12_R_spectrum_xi_scan")
-                 + {None: "", "points": "_sigmaR", "stack": "_sigmaR_stack"}[left] + ".png")
+                 + {None: "", "points": "_sigmaR", "stack": "_sigmaR_stack"}[left] + ("_E10" if E10 else "") + ".png")
     fig.savefig(out, bbox_inches="tight")
     plt.close(fig)
     print(f"Saved {out}")
