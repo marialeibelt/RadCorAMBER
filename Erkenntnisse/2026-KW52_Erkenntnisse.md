@@ -112,6 +112,24 @@ Gesammelt aus den Gespraechen ab 21.12. Alle Zahlen fuer E_μ = 100 GeV, sofern 
   Gegenseite zum Myon bis ~−20 cm (~5 mrad). Vermutung (nicht nachgerechnet): Das Photon nimmt den Transversalimpuls auf, das Proton
   bekommt fast keinen Impulsuebertrag → kleines Q², σ ∝ 1/Q⁴ bevorzugt das.
 
+## θ-fix: der „Komet“ – dritter Effekt neben Peaking und Spin-Flip (Maria/Jan 23.12.)
+
+- Beobachtung: In der ECAL-Karte (gedreht, Myon bei +x) liegt bei **θ_μ' = 3 mrad** ein schmaler Streifen („Komet“) auf der
+  **−x-Achse** (y ≈ 0), von ~−1 cm bis ueber den Bildrand (−15 cm). Bei **10 mrad ist er nicht zu sehen.**
+- Erklaerung (Maria/Jan): Konfiguration, in der das **Proton (fast) in Ruhe bleibt** und das Photon den Transversalimpuls des
+  Myons ausgleicht. Das Myon kommt von links, trifft das ruhende Proton und geht unter dem festen Winkel θ_μ' raus; das Photon
+  fliegt auf die Gegenseite, so dass die y-Komponenten sich aufheben (E_μ' sin θ_μ' = E_γ sin θ_γ) und die x-Projektionen zusammen
+  die Laenge des einlaufenden Myons ergeben (E_μ' + E_γ ≈ E_μ). Das ist neben dem Peaking (Photon parallel zu ein-/auslaufendem
+  Myon) und dem Spin-Flip (Loch in der Mitte) der **dritte Effekt**.
+- Daraus folgt bei festem θ_μ': θ_γ ≈ θ_μ' · E_μ'/E_γ = θ_μ' · E_μ'/(E_μ − E_μ'). **Grosse Photonenergie ↔ kleiner Photonwinkel**
+  (Kometenkopf nahe der Strahlachse), kleine Photonenergie ↔ grosser Winkel (Schweif nach aussen). Bei 3 mrad: x = −1 cm ↔
+  θ_γ = 0.27 mrad ↔ E_γ ≈ 92 GeV; x = −15 cm ↔ θ_γ = 4.1 mrad ↔ E_γ ≈ 42 GeV. (Claude: in der Besprechungsnotiz stand „groessere
+  Myonenergie ↔ kleinerer Photonwinkel“; nach der Formel ist es umgekehrt – grosse **Myon**energie = kleine Photonenergie =
+  **grosser** Photonwinkel. Mit Maria klaeren; wird mit Events geprueft, ToDo Punkt 19.)
+- Warum bei 10 mrad nicht sichtbar: offen (ToDo Punkt 19, Winkel-Scan 2–15 mrad). Vermutung Claude (ungeprueft): Der kleinste
+  Impulsuebertrag aufs Proton waechst etwa mit θ_μ'⁴ (Laengsimpuls-Bilanz), der elastische nur mit θ_μ'², der Komet wird also mit
+  wachsendem Winkel relativ schwaecher.
+
 ## Kettentest Rest-Sample: Kette laeuft, aber Vertex-Effizienz bricht im Analysebereich ein (22.12.)
 
 - Rest-Sample (nur NLO0, Produktions-Userfile, 52,055 Events) durch die ganze Kette: TGEANT 54/54, tgeant_to_root 54/54 (jedes Event

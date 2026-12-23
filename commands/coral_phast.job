@@ -390,11 +390,17 @@ echo "Starting standalone PHAST UserEvent${PHAST_USER} at $(date)"
 echo "Input mDST:  $PHAST_INPUT"
 echo "Output ROOT: $LOCAL_PHAST"
 
+# optional SAMPLE_TAG from the config (since 23.12.2026, e.g. "rest" or "photon") -> PHAST -T, stored as sample_tag in the tree
+PHAST_TAG_OPT=()
+[ -n "${SAMPLE_TAG:-}" ] && PHAST_TAG_OPT=(-T"$SAMPLE_TAG")
+echo "Sample tag:  ${SAMPLE_TAG:-<none>}"
+
 set +e
 (
     cd "$PHASTDIR"
     /usr/bin/time -v "$PHAST_EXE" \
         -u"$PHAST_USER" \
+        ${PHAST_TAG_OPT[@]+"${PHAST_TAG_OPT[@]}"} \
         -h"$LOCAL_PHAST" \
         "$PHAST_INPUT"
 )

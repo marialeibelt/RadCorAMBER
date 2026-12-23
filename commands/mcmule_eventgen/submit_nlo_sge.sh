@@ -12,6 +12,8 @@
 #
 # SINGLE_PIECE=1 (in the config or the environment, since 21.12.2026): only the NLO0 integration is used
 # (npieces = 1), e.g. for the production rest sample = NLO0 only (R(E_gamma <= eps) dropped, ToDo KW52 point 10).
+# SINGLE_PIECE=R (since 23.12.2026): only the R integration (mcmuleR_xi<label>), e.g. for the production photon sample
+# (R with E_gamma > eps). SINGLE_PIECE=NLO0 is the same as 1.
 # Default 0: NLO0 + R as before.
 set -euo pipefail
 
@@ -32,7 +34,8 @@ command -v qsub >/dev/null 2>&1 || { echo "ERROR: qsub not available" >&2; exit 
 source "$CONFIG"
 
 SINGLE_PIECE="${SINGLE_PIECE:-0}"
-[[ "$SINGLE_PIECE" == 0 || "$SINGLE_PIECE" == 1 ]] || { echo "ERROR: SINGLE_PIECE must be 0 or 1" >&2; exit 1; }
+[[ "$SINGLE_PIECE" == NLO0 ]] && SINGLE_PIECE=1
+[[ "$SINGLE_PIECE" == 0 || "$SINGLE_PIECE" == 1 || "$SINGLE_PIECE" == R ]] || { echo "ERROR: SINGLE_PIECE must be 0, 1 (= NLO0) or R" >&2; exit 1; }
 
 MODE="${1:-CU}"
 NENTER="${2:-50000}"
@@ -85,6 +88,10 @@ if [[ "$SINGLE_PIECE" == 1 ]]; then
     [[ -n "$INPUT_NLO0" ]] || { echo "ERROR: Config needs $nlo0_var for xi='$xi'" >&2; exit 1; }
     INPUT_R="none"; NPIECES=1          # "none": placeholder, the job then passes only the NLO0 file
     INPUTS=("$INPUT_NLO0")
+elif [[ "$SINGLE_PIECE" == R ]]; then
+    [[ -n "$INPUT_R" ]] || { echo "ERROR: Config needs $r_var for xi='$xi'" >&2; exit 1; }
+    INPUT_NLO0="none"; NPIECES=1       # "none": placeholder, the job then passes only the R file
+    INPUTS=("$INPUT_R")
 else
     [[ -n "$INPUT_NLO0" && -n "$INPUT_R" ]] || { echo "ERROR: Config needs $nlo0_var and $r_var for xi='$xi'" >&2; exit 1; }
     NPIECES=2
