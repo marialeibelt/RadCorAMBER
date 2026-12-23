@@ -62,7 +62,13 @@ fi
 converted=0
 skipped_not_ready=0
 skipped_existing=0
-for ((i=1; i<=n_runs; i++)); do
+# Optional parallel use (since 23.12.2026): PART_STRIDE=k PART_OFFSET=j processes only parts j+1, j+1+k, ... so k instances
+# with j = 0..k-1 share the parts without overlap (set LHE2ROOT_BIN to a compiled converter so they do not all recompile).
+PART_STRIDE="${PART_STRIDE:-1}"; PART_OFFSET="${PART_OFFSET:-0}"
+[[ "$PART_STRIDE" =~ ^[1-9][0-9]*$ && "$PART_OFFSET" =~ ^[0-9]+$ && "$PART_OFFSET" -lt "$PART_STRIDE" ]] || {
+    echo "ERROR: need PART_STRIDE >= 1 and 0 <= PART_OFFSET < PART_STRIDE" >&2; exit 1;
+}
+for ((i=1+PART_OFFSET; i<=n_runs; i+=PART_STRIDE)); do
     seed=$((base_seed + i - 1))
     part="$RUN_ROOT/part_$i"
     lhe="$part/out/gen-${mode}-1-${xi}-${seed}.lhe"
