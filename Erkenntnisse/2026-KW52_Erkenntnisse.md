@@ -115,7 +115,8 @@ Gesammelt aus den Gespraechen ab 21.12. Alle Zahlen fuer E_μ = 100 GeV, sofern 
 ## θ-fix: der „Komet“ – dritter Effekt neben Peaking und Spin-Flip (Maria/Jan 23.12.)
 
 - Beobachtung: In der ECAL-Karte (gedreht, Myon bei +x) liegt bei **θ_μ' = 3 mrad** ein schmaler Streifen („Komet“) auf der
-  **−x-Achse** (y ≈ 0), von ~−1 cm bis ueber den Bildrand (−15 cm). Bei **10 mrad ist er nicht zu sehen.**
+  **−x-Achse** (y ≈ 0), von ~−1 cm bis ueber den Bildrand (−15 cm). Zuerst hiess es „bei 10 mrad nicht zu sehen“; Maria hat
+  nochmal geschaut (23.12.): **er ist in beiden Faellen da**, seine Lage haengt von der Photonenergie ab.
 - Erklaerung (Maria/Jan): Konfiguration, in der das **Proton (fast) in Ruhe bleibt** und das Photon den Transversalimpuls des
   Myons ausgleicht. Das Myon kommt von links, trifft das ruhende Proton und geht unter dem festen Winkel θ_μ' raus; das Photon
   fliegt auf die Gegenseite, so dass die y-Komponenten sich aufheben (E_μ' sin θ_μ' = E_γ sin θ_γ) und die x-Projektionen zusammen
@@ -126,9 +127,11 @@ Gesammelt aus den Gespraechen ab 21.12. Alle Zahlen fuer E_μ = 100 GeV, sofern 
   θ_γ = 0.27 mrad ↔ E_γ ≈ 92 GeV; x = −15 cm ↔ θ_γ = 4.1 mrad ↔ E_γ ≈ 42 GeV. (Claude: in der Besprechungsnotiz stand „groessere
   Myonenergie ↔ kleinerer Photonwinkel“; nach der Formel ist es umgekehrt – grosse **Myon**energie = kleine Photonenergie =
   **grosser** Photonwinkel. Mit Maria klaeren; wird mit Events geprueft, ToDo Punkt 19.)
-- Warum bei 10 mrad nicht sichtbar: offen (ToDo Punkt 19, Winkel-Scan 2–15 mrad). Vermutung Claude (ungeprueft): Der kleinste
-  Impulsuebertrag aufs Proton waechst etwa mit θ_μ'⁴ (Laengsimpuls-Bilanz), der elastische nur mit θ_μ'², der Komet wird also mit
-  wachsendem Winkel relativ schwaecher.
+- Gemessen (23.12., gewichtete Events aus den Grids, `Code/thetafix_events.py`): Anteil an σ mit Proton fast in Ruhe
+  (Q²_p = 2 M T_p < 1 % des elastischen Q² zum Myonwinkel): **3 mrad 15 %, 10 mrad 59 %** (elastisch-artig, Q²_p = 0.9–1.1 Q²_el:
+  63 % bzw. 13 %). Photonenergie dieser Events (10/50/90 %): 3 mrad 48/68/83 GeV, 10 mrad 76/86/93 GeV. Die Photonen liegen wie
+  erwartet gegenueber dem Myon (θ_γ,x ≈ −θ_μ' E_μ'/E_γ; Abweichung im Median 0.1 mrad bei 3, 0.6 mrad bei 10 mrad, weil das
+  Proton nicht exakt ruht). Abhaengigkeit von θ_μ' und E_γ: ToDo Punkt 19 (Winkel-Scan 2–15 mrad).
 
 ## Kettentest Rest-Sample: Kette laeuft, aber Vertex-Effizienz bricht im Analysebereich ein (22.12.)
 
