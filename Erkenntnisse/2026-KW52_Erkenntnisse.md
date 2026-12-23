@@ -149,6 +149,14 @@ Gesammelt aus den Gespraechen ab 21.12. Alle Zahlen fuer E_μ = 100 GeV, sofern 
 - Bei 15 mrad liegt im Ringplot (gedreht, |θ_γ,y| < 0.3 mrad) das Maximum nahe θ_γ,x ≈ −1 mrad, also nahe der Strahlachse auf der
   Gegenseite des Myons, nicht am Myon (15 mrad). Das passt zum Kometenkopf; nicht weiter geprueft.
 
+## θ-fix: Band 200–300 MeV – der Uebergang liegt viel hoeher (23.12.)
+
+- Bei 10 und 15 mrad hat das Band E_γ = 200–300 MeV dieselbe Form wie 1–100 und 95–105 MeV (Ringe um beide Myonen, tiefes Loch):
+  Dip-Tiefe 0.047 (10 mrad; weiche Baender 0.046) bzw. 0.029 (15 mrad). „Sichtbar, > 200 MeV“ dagegen 0.70 bzw. 0.81.
+- Folgerung: Die Form von „> 200 MeV“ kommt nicht von Photonen knapp ueber 200 MeV, sondern von harten Photonen (Komet,
+  Median-E_γ 84 bzw. 89 GeV). Der Uebergang weich → sichtbar ist also kein Effekt um 200 MeV. Wo genau er liegt (GeV-Bereich?),
+  ist noch nicht gemessen – dafuer braeuchte es Baender bei einigen GeV bis zig GeV. 3 mrad folgt (~18 Uhr).
+
 ## θ-fix: Rotation mit φ_μ' = 1 ± 0.05 rad geprueft (23.12.)
 
 - Laeufe `evtgen_23_12_thetafix{3,10}mrad_phi1rad_R`: nur Events mit Myon bei φ = 1 ± 0.05 rad, Drehung um festes 1 rad
