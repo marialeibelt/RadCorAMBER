@@ -133,6 +133,17 @@ Gesammelt aus den Gespraechen ab 21.12. Alle Zahlen fuer E_μ = 100 GeV, sofern 
   erwartet gegenueber dem Myon (θ_γ,x ≈ −θ_μ' E_μ'/E_γ; Abweichung im Median 0.1 mrad bei 3, 0.6 mrad bei 10 mrad, weil das
   Proton nicht exakt ruht). Abhaengigkeit von θ_μ' und E_γ: ToDo Punkt 19 (Winkel-Scan 2–15 mrad).
 
+## Produktion: Generierung und Unweighting (23.12.)
+
+- Rest-Sample (nur NLO0): 34 % der Punkte ueberleben das Unweighting, ~195,000 Events pro Iteration bei nenter 760;
+  730 Jobs à 1:40 min → 711 M erzeugt, 690 M nach der zweiten Annahme/Verwerfung im Konverter (97 %).
+- Photon-Sample (R, E_γ > 1 MeV): Die Gewichte haben einen sehr langen Auslaeufer; das Unweighting pro Iteration richtet sich nach
+  dem groessten Gewicht der Iteration. Grosse Iterationen sind deshalb ineffizient (1 M Punkte: 0.01 % ueberleben), kleine viel
+  besser (8,500 Punkte: 0.2–0.7 %). Gewaehlt: nenter 10, itmx 2000 → ~16,000 Events pro Job in 2 min; Konverter behaelt 28 %.
+- Warum die Formen trotzdem stimmen: Jede Iteration gibt ihren Events das Gewicht Σw/n (n = angenommene Events); die zweite
+  Annahme/Verwerfung im Konverter gegen das groesste dieser Gewichte macht die Events gleich schwer, im Erwartungswert ∝ |M|².
+  Nur die Normierung aus dem Mittel der Gewichte ist verzerrt (Photon −10 %, Rest −6 %) → immer σ_Integral/N verwenden.
+
 ## Kettentest Rest-Sample: Kette laeuft, aber Vertex-Effizienz bricht im Analysebereich ein (22.12.)
 
 - Rest-Sample (nur NLO0, Produktions-Userfile, 52,055 Events) durch die ganze Kette: TGEANT 54/54, tgeant_to_root 54/54 (jedes Event
