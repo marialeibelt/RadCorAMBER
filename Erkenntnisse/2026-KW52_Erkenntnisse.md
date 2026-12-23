@@ -149,6 +149,19 @@ Gesammelt aus den Gespraechen ab 21.12. Alle Zahlen fuer E_μ = 100 GeV, sofern 
 - Bei 15 mrad liegt im Ringplot (gedreht, |θ_γ,y| < 0.3 mrad) das Maximum nahe θ_γ,x ≈ −1 mrad, also nahe der Strahlachse auf der
   Gegenseite des Myons, nicht am Myon (15 mrad). Das passt zum Kometenkopf; nicht weiter geprueft.
 
+## θ-fix: Rotation mit φ_μ' = 1 ± 0.05 rad geprueft (23.12.)
+
+- Laeufe `evtgen_23_12_thetafix{3,10}mrad_phi1rad_R`: nur Events mit Myon bei φ = 1 ± 0.05 rad, Drehung um festes 1 rad
+  (`Code/plot_thetafix_phicheck.py`, Plots in `23_12_thetafix_phicheck/`).
+- Drehunabhaengige Profile stimmen mit dem Standardlauf ueberein: Winkel zur Strahlachse χ²/ndf = 102/100 (3 mrad) und 103/100
+  (10 mrad); Winkel zum auslaufenden Myon 107/100 (3 mrad) und 179/100 (10 mrad). Bei 10 mrad kommt der hohe Wert von einzelnen
+  Spitzen im **Standardlauf** (bei 2 und 2.7 mrad), die φ-Kurve ist dort glatt; nach Augenmass kein systematischer Unterschied.
+- Schnitt in der Streuebene: 436/100 (3 mrad), 215/100 (10 mrad). Erwartet, weil bei fester Drehung das Myon bis 0.05 rad neben
+  der x-Achse liegt (0.15 bzw. 0.5 mrad in y, vergleichbar mit dem Schnitt |θ_y| < 0.3 mrad); die Formen sehen gleich aus.
+- Laborbild (Events aus dem Grid, nicht gedreht): Myon bei φ = 0.950–1.050 rad (Mittel 1.000); das ganze Photonmuster – Ring um
+  das Myon mit Loch, Ring um die Strahlachse und der Komet auf der Gegenseite (φ = 1 + π) – liegt entlang φ = 1 rad.
+  → Das Spektrum dreht sich als Ganzes mit; die Drehung pro Event im Standardlauf ist richtig.
+
 ## Produktion: Generierung und Unweighting (23.12.)
 
 - Rest-Sample (nur NLO0): 34 % der Punkte ueberleben das Unweighting, ~195,000 Events pro Iteration bei nenter 760;
