@@ -18,28 +18,22 @@
 \contentsline {section}{\numberline {3.2}Non-Radiative Kinematics}{12}{section.3.2}%
 \contentsline {section}{\numberline {3.3}Differential Cross Section for Elastic Muon--Proton Scattering}{13}{section.3.3}%
 \contentsline {section}{\numberline {3.4}Born Approximation}{15}{section.3.4}%
-\contentsline {subsection}{\numberline {3.4.1}Ultrarelativistic Limit}{21}{subsection.3.4.1}%
-\contentsline {section}{\numberline {3.5}Radiative Corrections}{23}{section.3.5}%
+\contentsline {subsection}{\numberline {3.4.1}Ultrarelativistic Limit}{20}{subsection.3.4.1}%
+\contentsline {section}{\numberline {3.5}Radiative Corrections}{22}{section.3.5}%
 \contentsline {subsection}{\numberline {3.5.1}Perturbative Expansion}{23}{subsection.3.5.1}%
-\contentsline {subsection}{\numberline {3.5.2}Virtual One-Loop correction}{24}{subsection.3.5.2}%
+\contentsline {subsection}{\numberline {3.5.2}Virtual One-Loop Corrections}{24}{subsection.3.5.2}%
 \contentsline {subsubsection}{\nonumberline Muon Vertex Correction}{24}{subsubsection*.24}%
-\contentsline {subsubsection}{\nonumberline Self Energies}{27}{subsubsection*.26}%
+\contentsline {subsubsection}{\nonumberline Self-Energies}{27}{subsubsection*.26}%
 \contentsline {subsubsection}{\nonumberline Vacuum Polarization}{27}{subsubsection*.28}%
-\contentsline {subsubsection}{\nonumberline Two-Photon Exchange}{27}{subsubsection*.30}%
-\contentsline {subsection}{\numberline {3.5.3}Real-Photon Emission}{27}{subsection.3.5.3}%
-\contentsline {section}{\numberline {3.6}Radiative Corrections to Elastic Muon--Proton Scattering}{27}{section.3.6}%
-\contentsline {subsubsection}{\nonumberline Self-energies, ultraviolet divergences and renormalization}{27}{subsubsection*.32}%
-\contentsline {subsubsection}{\nonumberline Vacuum polarization}{28}{subsubsection*.34}%
-\contentsline {subsubsection}{\nonumberline Corrections associated with the proton and two-photon exchange}{29}{subsubsection*.36}%
-\contentsline {subsection}{\numberline {3.6.1}Real-Photon Emission}{29}{subsection.3.6.1}%
-\contentsline {subsubsection}{\nonumberline Emission from the muon line}{29}{subsubsection*.38}%
-\contentsline {subsubsection}{\nonumberline Spin sums for the radiative matrix element}{30}{subsubsection*.40}%
-\contentsline {subsubsection}{\nonumberline Soft-photon approximation}{31}{subsubsection*.42}%
-\contentsline {subsubsection}{\nonumberline Origin of the infrared logarithm}{32}{subsubsection*.44}%
-\contentsline {subsubsection}{\nonumberline Hard bremsstrahlung and three-body phase space}{32}{subsubsection*.46}%
-\contentsline {chapter}{\numberline {4}Simulation with McMule}{34}{chapter.4}%
-\contentsline {chapter}{\numberline {5}Results}{35}{chapter.5}%
-\contentsline {chapter}{\numberline {6}Discussion}{36}{chapter.6}%
-\contentsline {chapter}{\numberline {7}Conclusion and Outlook}{37}{chapter.7}%
-\contentsline {chapter}{\nonumberline Bibliography}{38}{chapter*.47}%
+\contentsline {subsubsection}{\nonumberline Proton-Side Corrections and Two-Photon Exchange}{28}{subsubsection*.30}%
+\contentsline {subsection}{\numberline {3.5.3}Real-Photon Emission}{28}{subsection.3.5.3}%
+\contentsline {subsubsection}{\nonumberline Soft-Photon Emission}{29}{subsubsection*.32}%
+\contentsline {subsubsection}{\nonumberline Cancellation of Infrared Divergences}{30}{subsubsection*.34}%
+\contentsline {subsubsection}{\nonumberline Radiative Tail}{31}{subsubsection*.36}%
+\contentsline {subsubsection}{\nonumberline Dependence on the Lepton Mass}{31}{subsubsection*.38}%
+\contentsline {chapter}{\numberline {4}Simulation with McMule}{32}{chapter.4}%
+\contentsline {chapter}{\numberline {5}Results}{33}{chapter.5}%
+\contentsline {chapter}{\numberline {6}Discussion}{34}{chapter.6}%
+\contentsline {chapter}{\numberline {7}Conclusion and Outlook}{35}{chapter.7}%
+\contentsline {chapter}{\nonumberline Bibliography}{36}{chapter*.39}%
 \providecommand \tocbasic@end@toc@file {}\tocbasic@end@toc@file 
