@@ -27,7 +27,7 @@ import plot_thetafix_rings as R  # noqa: E402   (same runs and bands)
 
 apply_style()
 OUT = S.BASE / "McMule_Results/Figures/21_12_thetafix_volcano"
-BAND_TAGS = ["all", "soft1-100MeV", "E95-105MeV", "vis200MeV"]
+BAND_TAGS = ["all", "soft1-100MeV", "E95-105MeV", "E200-300MeV", "vis200MeV"]   # same order as R.BANDS
 
 
 def density(rec, name):

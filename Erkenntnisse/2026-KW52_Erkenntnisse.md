@@ -131,7 +131,23 @@ Gesammelt aus den Gespraechen ab 21.12. Alle Zahlen fuer E_μ = 100 GeV, sofern 
   (Q²_p = 2 M T_p < 1 % des elastischen Q² zum Myonwinkel): **3 mrad 15 %, 10 mrad 59 %** (elastisch-artig, Q²_p = 0.9–1.1 Q²_el:
   63 % bzw. 13 %). Photonenergie dieser Events (10/50/90 %): 3 mrad 48/68/83 GeV, 10 mrad 76/86/93 GeV. Die Photonen liegen wie
   erwartet gegenueber dem Myon (θ_γ,x ≈ −θ_μ' E_μ'/E_γ; Abweichung im Median 0.1 mrad bei 3, 0.6 mrad bei 10 mrad, weil das
-  Proton nicht exakt ruht). Abhaengigkeit von θ_μ' und E_γ: ToDo Punkt 19 (Winkel-Scan 2–15 mrad).
+  Proton nicht exakt ruht).
+- **Winkel-Scan 2–15 mrad (23.12. nachts, 8 × 10,000 nenter pro Winkel, `Code/plot_thetafix_comet.py`):** Es gibt **keine
+  Schwelle** – der Komet ist ab 2 mrad da, sein Anteil waechst stetig mit θ_μ', der elastisch-artige Anteil faellt:
+
+  | θ_μ' [mrad] | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 10 | 15 |
+  |---|---|---|---|---|---|---|---|---|---|
+  | Komet (Q²_p < 0.01 Q²_el) | 0.13 | 0.15 | 0.19 | 0.24 | 0.30 | 0.37 | 0.44 | 0.56 | 0.74 |
+  | elastisch-artig (0.9–1.1) | 0.67 | 0.64 | 0.58 | 0.51 | 0.43 | 0.35 | 0.27 | 0.15 | 0.02 |
+  | Median E_γ der Kometen-Events [GeV] | 54 | 63 | 70 | 74 | 77 | 80 | 82 | 84 | 89 |
+
+  (10 mrad jetzt 0.56 statt 0.59 – mehr Events als beim ersten Blick.) Die Kreuzung liegt bei ~7 mrad. Mit wachsendem θ_μ'
+  wandert der Komet zu hoeheren Photonenergien. Sichtbar im ECAL ist er also immer; ob er „auffaellt“, haengt vom Anteil und
+  davon ab, wie weit er bei der jeweiligen Photonenergie von der Strahlachse weg liegt.
+- **Maria Punkt 6 bestaetigt:** In `23_12_thetafix_{N}mrad_comet_vs_Egamma.png` liegen die Events bei allen Winkeln auf der Kurve
+  θ_γ,x = −θ_μ'(E_μ − E_γ)/E_γ: grosse E_γ ↔ kleiner Winkel (nahe Strahlachse), kleinere E_γ ↔ weiter nach −x.
+- Bei 15 mrad liegt im Ringplot (gedreht, |θ_γ,y| < 0.3 mrad) das Maximum nahe θ_γ,x ≈ −1 mrad, also nahe der Strahlachse auf der
+  Gegenseite des Myons, nicht am Myon (15 mrad). Das passt zum Kometenkopf; nicht weiter geprueft.
 
 ## Produktion: Generierung und Unweighting (23.12.)
 

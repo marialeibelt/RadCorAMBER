@@ -37,13 +37,14 @@ OUT = S.BASE / "McMule_Results/Figures/21_12_thetafix_ecal_view"
 GEN = "/nfs/freenas/tuph/e18/project/prm/mleibelt/AMBER_Repo/mcmule-event-generator/build/src/mcmule"
 D = 36.452                       # target -> ECAL2 [m]
 ITMX, SEED0 = 2, 777001
-NSEEDS = {"full": 16, "soft": 4, "e95": 4}       # independent seeds per run, combined (Maria 21.12.: a bit more statistics)
-NENTER = {"full": 10000, "soft": 300, "e95": 2000}   # x1000 calls per iteration; ~0.1-0.3 M weighted events each
+NSEEDS = {"full": 16, "soft": 4, "e95": 4, "e200": 4}       # independent seeds per run, combined (Maria 21.12.: a bit more statistics)
+NENTER = {"full": 10000, "soft": 300, "e95": 2000, "e200": 2000}   # x1000 calls per iteration; ~0.1-0.3 M weighted events each
 # (label, run key, E_gamma range [MeV] applied to the generated photons, file tag)
 BANDS = [
     (r"all, $E_\gamma > 1$ MeV", "full", (1.0, np.inf), "all"),
     (r"$E_\gamma = 1$–$100$ MeV", "soft", (1.0, 100.0), "soft1-100MeV"),
     (r"$E_\gamma = 95$–$105$ MeV", "e95", (95.0, 105.0), "E95-105MeV"),
+    (r"$E_\gamma = 200$–$300$ MeV", "e200", (200.0, 300.0), "E200-300MeV"),
     (r"visible, $E_\gamma > 200$ MeV", "full", (200.0, np.inf), "vis200MeV"),
 ]
 
