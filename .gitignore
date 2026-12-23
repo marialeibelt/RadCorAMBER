@@ -4,3 +4,6 @@ __pycache__/
 # SGE job logs (never committed; kept in logs/, 21.12.2026)
 logs/
 McMule_Gen4vecs.o*
+
+# Local test userfiles (not tracked, Maria 23.12.2026)
+userfiles/tests/
