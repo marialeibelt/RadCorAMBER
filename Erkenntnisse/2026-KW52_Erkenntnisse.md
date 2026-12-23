@@ -153,8 +153,8 @@ Gesammelt aus den Gespraechen ab 21.12. Alle Zahlen fuer E_μ = 100 GeV, sofern 
 
 - Bei 10 und 15 mrad hat das Band E_γ = 200–300 MeV dieselbe Form wie 1–100 und 95–105 MeV (Ringe um beide Myonen, tiefes Loch):
   Dip-Tiefe 0.047 (10 mrad; weiche Baender 0.046) bzw. 0.029 (15 mrad). „Sichtbar, > 200 MeV“ dagegen 0.70 bzw. 0.81.
-- Folgerung: Die Form von „> 200 MeV“ kommt nicht von Photonen knapp ueber 200 MeV, sondern von harten Photonen (Komet,
-  Median-E_γ 84 bzw. 89 GeV). Der Uebergang weich → sichtbar ist also kein Effekt um 200 MeV. Wo genau er liegt (GeV-Bereich?),
+- Folgerung: Die Form von „> 200 MeV“ kommt nicht von Photonen knapp ueber 200 MeV, sondern von Photonen > 300 MeV.
+  Vermutung (nicht geprueft): vor allem die harten Kometen-Photonen (Median-E_γ der Kometen-Events 84 bzw. 89 GeV). Der Uebergang weich → sichtbar ist also kein Effekt um 200 MeV. Wo genau er liegt (GeV-Bereich?),
   ist noch nicht gemessen – dafuer braeuchte es Baender bei einigen GeV bis zig GeV. 3 mrad folgt (~18 Uhr).
 
 ## θ-fix: Rotation mit φ_μ' = 1 ± 0.05 rad geprueft (23.12.)
